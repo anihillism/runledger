@@ -3,207 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RunLedger — Running Dashboard</title>
-<meta name="theme-color" content="#10291f">
-<meta name="description" content="Your personal running training dashboard.">
+<title>RunLedger — Training Dashboard</title>
+<meta name="theme-color" content="#101714">
+<meta name="description" content="Your personal running and race preparation dashboard.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RunLedger">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <style>
-:root{--bg:#f4f6f3;--panel:#fff;--ink:#17231e;--muted:#69766f;--line:#e4eae5;--green:#167b55;--green2:#dff2e8;--orange:#c87932;--red:#bd554d;--shadow:0 8px 26px rgba(28,55,40,.06)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
-header{background:#10291f;color:#f5fff8;padding:26px max(22px,calc((100vw - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.brand{font-size:23px;font-weight:800;letter-spacing:-.7px}.brand span{color:#7fe0a8}.sub{color:#b8c9bf;font-size:13px;margin-top:3px}
-.header-actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:10px 15px;font-weight:700;cursor:pointer;background:#e6f5eb;color:#153b2a}.btn.secondary{background:#244537;color:#f2fff6;border:1px solid #456454}.btn:disabled{opacity:.45;cursor:not-allowed}
-main{max-width:1200px;margin:26px auto;padding:0 20px 50px}.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
-.upload{border:1.5px dashed #9bb9a5;background:#fafffb;border-radius:14px;padding:15px 18px;display:flex;align-items:center;gap:12px;flex:1;min-width:260px}.upload strong{display:block}.upload small{color:var(--muted)}input[type=file]{max-width:220px}
-.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}select,input[type=date]{border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fff;color:var(--ink)}
-.notice{padding:12px 15px;border-radius:10px;background:#fff7e9;color:#76501d;margin:0 0 18px;border:1px solid #f1dfbd}.notice.good{background:#eaf7ef;color:#235d3d;border-color:#cfe8d7}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
-.metric{padding:17px 18px}.metric .label{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.7px}.metric .value{font-size:28px;font-weight:800;letter-spacing:-1px;margin:6px 0 1px}.metric .hint{font-size:12px;color:var(--muted)}
-.two{display:grid;grid-template-columns:1.35fr 1fr;gap:15px;margin-bottom:15px}.panel{padding:18px 19px;min-width:0}.panel h2{font-size:16px;margin:0 0 3px}.panel .desc{font-size:12px;color:var(--muted);margin-bottom:13px}
-.chart{width:100%;height:220px;display:block;overflow:visible}.chart text{font-size:10px;fill:#75827a}.chart .gridline{stroke:#edf1ed;stroke-width:1}.chart .line{fill:none;stroke:var(--green);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.chart .area{fill:#dff2e8;opacity:.7}.chart .dot{fill:#fff;stroke:var(--green);stroke-width:2}
-.insights{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.insight{padding:12px;background:#f7faf7;border-radius:11px;border:1px solid #e8eee9}.insight b{display:block;font-size:13px;margin-bottom:3px}.insight span{font-size:12px;color:var(--muted)}
-.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line)}th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}tbody tr:last-child td{border-bottom:0}
-.badge{display:inline-block;background:var(--green2);color:#236344;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:700}
-.empty{padding:38px 15px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:5px}
-.footer{font-size:11px;color:var(--muted);margin-top:16px;line-height:1.6}
-.goal{display:flex;align-items:center;gap:12px;margin:11px 0}.goal-name{width:120px;font-size:12px;color:var(--muted)}.track{height:9px;border-radius:10px;background:#edf1ed;flex:1;overflow:hidden}.fill{height:100%;background:var(--green);border-radius:10px}.goal-val{font-size:12px;font-weight:700;min-width:72px;text-align:right}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
-@media(max-width:520px){main{padding:0 12px 35px}.grid{gap:9px}.metric{padding:13px}.metric .value{font-size:23px}.panel{padding:14px}.toolbar{align-items:stretch}.upload{flex-wrap:wrap}.upload input{max-width:100%}.insights{grid-template-columns:1fr}}
+:root{color-scheme:dark;--bg:#0b100e;--panel:#131b17;--panel2:#18231d;--ink:#eef5ef;--muted:#91a198;--line:#28372f;--green:#8ce0a7;--green2:#234b34;--amber:#f0bd73;--red:#ee8d83;--blue:#8ebde8;--radius:17px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#1d3528 0,transparent 42%),var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{border-bottom:1px solid var(--line);background:#101714eF;padding:20px max(18px,calc((100vw - 1260px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:850;letter-spacing:-.8px}.brand span{color:var(--green)}.sub{font-size:12px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:var(--panel2);color:var(--ink);font-weight:700;cursor:pointer}.btn.primary{background:var(--green);color:#0b1a10;border-color:var(--green)}.btn:disabled{opacity:.4}
+main{max-width:1260px;margin:22px auto;padding:0 18px 48px}.topline{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:16px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;color:var(--green);font-weight:800}.h1{font-size:25px;letter-spacing:-.8px;font-weight:800;margin:3px 0}.muted{color:var(--muted)}.small{font-size:11px;color:var(--muted)}
+.importbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 15px;background:var(--panel);border:1px dashed #47634f;border-radius:13px;margin-bottom:14px}.importbar strong{display:block}.importbar input{max-width:240px;color:var(--muted);font-size:12px}.status{padding:10px 13px;border:1px solid #55462d;background:#2b2418;color:#f2d5a5;border-radius:10px;margin-bottom:15px;font-size:12px}.status.good{border-color:#315c3f;background:#14291c;color:#b5edc4}
+.race{display:grid;grid-template-columns:1.35fr 1fr;gap:13px;margin-bottom:14px}.racebox,.racegoal,.card,.panel{background:linear-gradient(145deg,#17221c,#111815);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 10px 30px #0002}.racebox{padding:19px;display:flex;justify-content:space-between;align-items:center;gap:15px}.racebox h2{font-size:17px;margin:4px 0}.count{font-size:42px;font-weight:850;letter-spacing:-2px;color:var(--green);line-height:1}.countlabel{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.racegoal{padding:18px}.goalrow{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:12px}.bar{height:7px;background:#29362e;border-radius:9px;overflow:hidden;margin-top:8px}.bar>i{display:block;height:100%;background:var(--green);border-radius:9px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:13px}.card{padding:15px}.klabel{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:1px;text-transform:uppercase}.kvalue{font-size:27px;font-weight:850;letter-spacing:-1px;margin:6px 0 0}.khint{font-size:11px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:13px;margin-bottom:13px}.panel{padding:17px;min-width:0}.panelhead{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:11px}.panel h2{font-size:15px;margin:0}.panel p{font-size:11px;color:var(--muted);margin:2px 0 0}.chart{width:100%;height:220px;display:block}.chart text{fill:#91a198;font-size:10px}.chart .gridline{stroke:#2b3931;stroke-width:1}.chart .line{fill:none;stroke:var(--green);stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}.chart .area{fill:#8ce0a7;opacity:.10}.chart .dot{fill:#131b17;stroke:var(--green);stroke-width:2}
+.statlist{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#1a261f;border:1px solid #29382f;border-radius:12px;padding:11px}.stat b{display:block;font-size:19px;letter-spacing:-.4px}.stat span{font-size:10px;color:var(--muted)}
+.insight{padding:11px 0;border-bottom:1px solid var(--line)}.insight:last-child{border:0}.insight b{display:block;font-size:12px}.insight span{font-size:11px;color:var(--muted)}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line)}th{font-size:9px;color:var(--muted);letter-spacing:.8px;text-transform:uppercase}tbody tr:last-child td{border:0}.pill{display:inline-block;border:1px solid #34543e;background:#1a3323;color:#b5edc4;border-radius:20px;padding:3px 7px;font-size:10px;font-weight:700}
+.pbrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.pbrow:last-child{border:0}.pbrow b{font-size:13px}.empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:12px}
+.footer{font-size:10px;color:var(--muted);line-height:1.7;margin-top:14px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.two,.race{grid-template-columns:1fr}}
+@media(max-width:520px){main{padding:0 11px 35px}.grid{gap:8px}.card{padding:12px}.kvalue{font-size:23px}.panel{padding:13px}.racebox{padding:15px}.count{font-size:36px}.importbar input{max-width:100%}}
 </style>
 </head>
 <body>
-<header>
- <div><div class="brand">Run<span>Ledger</span></div><div class="sub">Your training, made visible.</div></div>
- <div class="header-actions"><button class="btn secondary" id="sampleBtn">Load demo data</button><button class="btn" id="exportBtn" disabled>Export cleaned data</button></div>
-</header>
+<header><div><div class="brand">Run<span>Ledger</span></div><div class="sub">Training intelligence · personal running log</div></div><div class="actions"><button class="btn" id="demoBtn">Demo data</button><button class="btn primary" id="exportBtn" disabled>Export backup</button></div></header>
 <main>
- <div class="toolbar">
-  <div class="upload"><div style="font-size:25px">↥</div><div style="flex:1"><strong>Import Apple Health data</strong><small>Choose Apple Health export.xml or a compatible JSON file. Your data stays on this device.</small></div><input id="fileInput" type="file" accept=".json,.xml,application/json,text/xml,application/xml"></div>
-  <div class="filters"><label for="range">Period</label><select id="range"><option value="all">All time</option><option value="365">Last 12 months</option><option value="90">Last 90 days</option><option value="30">Last 30 days</option></select></div>
- </div>
- <div id="status" class="notice">No data loaded yet. Import Apple Health export.xml or JSON, or load demo data to preview the dashboard.</div>
+ <div class="topline"><div><div class="eyebrow">Performance overview</div><div class="h1">Your running dashboard</div><div class="small" id="updatedLabel">Import your activity history to get started</div></div><label class="small">View period&nbsp; <select id="range" class="btn"><option value="all">All time</option><option value="365">12 months</option><option value="90">90 days</option><option value="28">28 days</option></select></label></div>
+ <div class="importbar"><div style="font-size:22px">↥</div><div style="flex:1"><strong>Import Apple Health workouts</strong><span class="small">XML export or compatible JSON · imports merge with existing runs</span></div><input id="fileInput" type="file" accept=".json,.xml,application/json,text/xml,application/xml"></div>
+ <div id="status" class="status">No activity loaded yet. Choose your Apple Health export file, or load demo data.</div>
+ <section class="race">
+  <div class="racebox"><div><div class="eyebrow">Next race · 2 May 2027</div><h2>Half-marathon build</h2><div class="small">Target finish: 2:10–2:15 · approximately 6:10–6:24/km</div></div><div style="text-align:right"><div class="count" id="countdown">—</div><div class="countlabel">days to race</div></div></div>
+  <div class="racegoal"><div class="eyebrow">Training focus</div><h2 style="margin:3px 0;font-size:16px" id="phase">Base & consistency</h2><div class="small" id="phaseText">Build gradually and protect recovery between quality sessions.</div><div class="goalrow"><span class="muted">Goal distance</span><b>21.1 km</b></div><div class="bar"><i id="goalBar" style="width:0%"></i></div><div class="goalrow"><span class="muted">Longest run on record</span><b id="longestGoal">—</b></div></div>
+ </section>
  <section class="grid">
-  <div class="card metric"><div class="label">Total distance</div><div class="value" id="totalDist">—</div><div class="hint" id="totalDistHint">Across selected period</div></div>
-  <div class="card metric"><div class="label">Run activities</div><div class="value" id="runCount">—</div><div class="hint">Activities in selected period</div></div>
-  <div class="card metric"><div class="label">Average pace</div><div class="value" id="avgPace">—</div><div class="hint">Distance-weighted moving pace</div></div>
-  <div class="card metric"><div class="label">Longest run</div><div class="value" id="longest">—</div><div class="hint" id="longestDate">Best distance</div></div>
+  <div class="card"><div class="klabel">Total distance</div><div class="kvalue" id="totalDist">—</div><div class="khint" id="distHint">Selected period</div></div>
+  <div class="card"><div class="klabel">Activities</div><div class="kvalue" id="runCount">—</div><div class="khint">Runs in selected period</div></div>
+  <div class="card"><div class="klabel">Weighted pace</div><div class="kvalue" id="avgPace">—</div><div class="khint">Average minutes per kilometre</div></div>
+  <div class="card"><div class="klabel">Longest run</div><div class="kvalue" id="longest">—</div><div class="khint" id="longDate">All-time distance</div></div>
+  <div class="card"><div class="klabel">Last 7 days</div><div class="kvalue" id="seven">—</div><div class="khint">Kilometres</div></div>
+  <div class="card"><div class="klabel">Last 28 days</div><div class="kvalue" id="twentyeight">—</div><div class="khint">Kilometres</div></div>
+  <div class="card"><div class="klabel">Recent avg HR</div><div class="kvalue" id="avgHr">—</div><div class="khint">BPM · where recorded</div></div>
+  <div class="card"><div class="klabel">Recent cadence</div><div class="kvalue" id="avgCad">—</div><div class="khint">Steps/min · where recorded</div></div>
  </section>
  <div class="two">
-  <section class="panel"><h2>Weekly distance</h2><div class="desc">Kilometres per week · recent 16 weeks</div><svg id="weeklyChart" class="chart" viewBox="0 0 620 220" role="img" aria-label="Weekly distance chart"></svg></section>
-  <section class="panel"><h2>Training snapshot</h2><div class="desc">Useful signals from your recent training</div><div id="insights" class="insights"><div class="empty">Insights appear once data is loaded.</div></div></section>
+  <section class="panel"><div class="panelhead"><div><h2>Weekly training volume</h2><p>Distance by week · latest 16 weeks</p></div><span class="pill">KM / WEEK</span></div><svg id="weeklyChart" class="chart" viewBox="0 0 620 220" role="img" aria-label="Weekly running distance"></svg></section>
+  <section class="panel"><div class="panelhead"><div><h2>Training signals</h2><p>Recent consistency and effort context</p></div></div><div class="statlist" id="signals"></div><div id="insights"></div></section>
  </div>
  <div class="two">
-  <section class="panel"><h2>Long-run progression</h2><div class="desc">Your longest run in each week · kilometres</div><svg id="longChart" class="chart" viewBox="0 0 620 220" role="img" aria-label="Long run progression chart"></svg></section>
-  <section class="panel"><h2>Personal bests</h2><div class="desc">Fastest activity at or above each distance</div><div id="pbs"></div><div style="margin-top:17px"><h2 style="font-size:14px">Goal markers</h2>
-   <div class="goal"><span class="goal-name">5K PB</span><div class="track"><div class="fill" id="pb5bar" style="width:0%"></div></div><span class="goal-val" id="pb5val">—</span></div>
-   <div class="goal"><span class="goal-name">10K PB</span><div class="track"><div class="fill" id="pb10bar" style="width:0%"></div></div><span class="goal-val" id="pb10val">—</span></div>
-  </div></section>
+  <section class="panel"><div class="panelhead"><div><h2>Long-run progression</h2><p>Longest activity in each week</p></div><span class="pill">KM</span></div><svg id="longChart" class="chart" viewBox="0 0 620 220" role="img" aria-label="Long run progression"></svg></section>
+  <section class="panel"><div class="panelhead"><div><h2>Personal best estimates</h2><p>Fastest average pace for a run at or beyond distance</p></div></div><div id="pbs"></div><div class="small" style="margin-top:10px">Estimates use whole-activity pace, not split-level race equivalents.</div></section>
  </div>
- <section class="panel" style="margin-bottom:15px"><h2>Recent runs</h2><div class="desc">Newest activities first · up to 30 shown</div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Distance</th><th>Duration</th><th>Pace</th><th>Avg HR</th><th>Cadence</th><th>Elevation</th></tr></thead><tbody id="runRows"><tr><td colspan="7" class="empty">Import data to see your activities.</td></tr></tbody></table></div></section>
- <div class="footer">Privacy: this dashboard processes files locally in your browser and does not upload them. Apple Health XML import reads running workouts and basic duration/distance data. JSON import accepts common workout-record structures; exact field names vary by exporter. Heart-rate and cadence fields are optional. Pace and PB calculations use distance and duration; GPS-recorded workout distance may differ from route distance. This is a training tracker, not a medical assessment.</div>
+ <section class="panel"><div class="panelhead"><div><h2>Recent runs</h2><p>Newest activities first · latest 30</p></div><span class="pill" id="runBadge">0 RUNS</span></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Distance</th><th>Duration</th><th>Pace</th><th>Avg HR</th><th>Cadence</th><th>Elevation</th></tr></thead><tbody id="runRows"><tr><td colspan="7" class="empty">Import workouts to see your run history.</td></tr></tbody></table></div></section>
+ <div class="footer">Your activity data is processed locally in this browser and is not uploaded. Imports merge with saved activities using date, distance and duration matching to avoid duplicates. Keep regular JSON backups. Browser storage is device-specific and does not sync between devices. Apple Health XML generally provides workout date, distance and duration; heart rate and cadence are shown when present in the source. Training signals are descriptive, not medical advice or a proprietary training-load score.</div>
 </main>
 <script>
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id), STORAGE_KEY='runledger_workouts_v1';
 let allRuns=[];
-const fmtPace=s=>{if(!isFinite(s)||s<=0)return'—';let m=Math.floor(s/60),sec=Math.round(s%60);if(sec===60){m++;sec=0}return `${m}:${String(sec).padStart(2,'0')}`};
-const fmtDur=s=>{if(!isFinite(s)||s<=0)return'—';let h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=Math.round(s%60);return h?`${h}h ${m}m`:`${m}m ${sec}s`};
-const num=v=>{if(v===null||v===undefined||v==='')return null;let n=Number(v);return Number.isFinite(n)?n:null};
-function dateOf(v){if(!v)return null;if(typeof v==='number'){let d=new Date(v>1e12?v:v*1000);return isNaN(d)?null:d}let d=new Date(v);return isNaN(d)?null:d}
-function pick(o,keys){for(const k of keys){if(o&&o[k]!==undefined&&o[k]!==null)return o[k]}return null}
+const num=v=>{if(v===null||v===undefined||v==='')return null;const n=Number(v);return Number.isFinite(n)?n:null};
+function pick(o,keys){for(const k of keys)if(o&&o[k]!==undefined&&o[k]!==null)return o[k];return null}
+function dateOf(v){if(!v)return null;const d=typeof v==='number'?new Date(v>1e12?v:v*1000):new Date(v);return isNaN(d)?null:d}
+function pace(s){if(!isFinite(s)||s<=0)return'—';let m=Math.floor(s/60),z=Math.round(s%60);if(z===60){m++;z=0}return `${m}:${String(z).padStart(2,'0')}`}
+function duration(s){if(!isFinite(s)||s<=0)return'—';let h=Math.floor(s/3600),m=Math.floor(s%3600/60),z=Math.round(s%60);return h?`${h}h ${m}m`:`${m}m ${z}s`}
 function normalizeRecord(r){
- const name=String(pick(r,['workoutType','activityType','type','name','sport','activity'])||'').toLowerCase();
- if(name && !/(run|running|jog)/.test(name) && !/HKWorkoutActivityTypeRunning/i.test(name))return null;
- const start=dateOf(pick(r,['startDate','start_date','startTime','start_time','date','beginDate','start']));
- const end=dateOf(pick(r,['endDate','end_date','endTime','end_time','end']));
- if(!start)return null;
- let dist=num(pick(r,['totalDistance','distance','distanceKm','distance_km','meters','distance_m']));
+ const type=String(pick(r,['workoutType','activityType','type','name','sport','activity'])||'').toLowerCase();
+ if(type&&!/(run|running|jog)/.test(type))return null;
+ const start=dateOf(pick(r,['startDate','start_date','startTime','start_time','date','beginDate','start']));if(!start)return null;
+ let dist=num(pick(r,['totalDistance','distance','distanceKm','distance_km','meters','distance_m']));if(dist===null)return null;
  const unit=String(pick(r,['distanceUnit','unit','distance_unit'])||'').toLowerCase();
- if(dist===null)return null;
  if(unit.includes('mi')||unit==='mile'||unit==='miles')dist*=1.609344;
- else if(unit.includes('m')&&!unit.includes('km')||dist>1000)dist/=1000;
+ else if((unit==='m'||unit.includes('meter'))&&!unit.includes('km')||(!unit&&dist>1000))dist/=1000;
  if(dist<=0||dist>300)return null;
- let duration=num(pick(r,['duration','durationSeconds','duration_seconds','elapsedTime','movingTime','totalTime']));
- if(duration===null && end)duration=(end-start)/1000;
- if(duration===null||duration<=0)return null;
- if(duration>86400)duration/=1000;
-  let hr=num(pick(r,['averageHeartRate','avgHeartRate','avg_hr','heartRate','meanHeartRate']));
- if(hr===null && r.heartRate && typeof r.heartRate==='object')hr=num(r.heartRate.average);
- let cad=num(pick(r,['averageCadence','avgCadence','avg_cadence','cadence']));
- let elev=num(pick(r,['elevationGain','totalElevationGain','elevation','elevation_gain','totalAscent']));
- return {date:start.toISOString(),distance:dist,duration,hr,cad,elev,name:pick(r,['workoutType','activityType','type','name'])||'Running'};
+ const end=dateOf(pick(r,['endDate','end_date','endTime','end_time','end']));
+ let dur=num(pick(r,['duration','durationSeconds','duration_seconds','elapsedTime','movingTime','totalTime']));
+ if(dur===null&&end)dur=(end-start)/1000;
+ if(dur===null||dur<=0)return null;
+ if(dur>86400)dur/=1000;
+ let hr=num(pick(r,['averageHeartRate','avgHeartRate','avg_hr','heartRate','meanHeartRate']));
+ if(hr===null&&r.heartRate&&typeof r.heartRate==='object')hr=num(r.heartRate.average);
+ const cad=num(pick(r,['averageCadence','avgCadence','avg_cadence','cadence']));
+ const elev=num(pick(r,['elevationGain','totalElevationGain','elevation','elevation_gain','totalAscent']));
+ return {date:start.toISOString(),distance:dist,duration:dur,hr,cad,elev,name:pick(r,['workoutType','activityType','type','name'])||'Running'};
 }
 function findRecords(root){
- if(Array.isArray(root))return root;
- if(!root||typeof root!=='object')return [];
-  // Apple Health JSON export: sections -> Workouts -> workouts
- if(Array.isArray(root.sections)){
-  const section=root.sections.find(s=>String(s.dataType||'').toLowerCase()==='workouts');
-  if(section&&Array.isArray(section.workouts))return section.workouts;
- }
- const preferred=['workouts','Activities','activities','records','data','workout','Workout'];
- for(const k of preferred)if(Array.isArray(root[k]))return root[k];
- for(const v of Object.values(root)){if(Array.isArray(v)&&v.length&&v.some(x=>x&&typeof x==='object'&&(pick(x,['startDate','start_date','startTime','date','start'])!==null)))return v}
- return [];
+ if(Array.isArray(root))return root;if(!root||typeof root!=='object')return[];
+ if(Array.isArray(root.sections)){const s=root.sections.find(x=>String(x.dataType||'').toLowerCase()==='workouts');if(s&&Array.isArray(s.workouts))return s.workouts}
+ for(const k of ['workouts','Activities','activities','records','data','workout','Workout'])if(Array.isArray(root[k]))return root[k];
+ for(const v of Object.values(root))if(Array.isArray(v)&&v.some(x=>x&&typeof x==='object'&&pick(x,['startDate','start_date','startTime','date','start'])!==null))return v;
+ return[];
 }
-
-const STORAGE_KEY='runledger_workouts_v1';
-function saveRuns(){
- try{localStorage.setItem(STORAGE_KEY,JSON.stringify(allRuns));}
- catch(e){$('status').className='notice';$('status').textContent='Your browser storage is full or unavailable. Export a backup and clear some space.';}
+function recordKey(r){return `${new Date(r.date).toISOString().slice(0,19)}|${r.distance.toFixed(3)}|${Math.round(r.duration)}`}
+function mergeRuns(incoming){
+ const map=new Map(allRuns.map(r=>[recordKey(r),r]));
+ for(const r of incoming){const k=recordKey(r),old=map.get(k);map.set(k,old?{...old,hr:old.hr??r.hr,cad:old.cad??r.cad,elev:old.elev??r.elev}:r)}
+ allRuns=[...map.values()].sort((a,b)=>new Date(a.date)-new Date(b.date));saveRuns();
 }
-function loadSavedRuns(){
- try{
-  const saved=localStorage.getItem(STORAGE_KEY);
-  if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed)&&parsed.length){allRuns=parsed;render();$('exportBtn').disabled=false;$('status').className='notice good';$('status').textContent=`Restored ${allRuns.length} saved activities from this device.`;}}
- }catch(e){console.warn('Could not restore saved RunLedger data',e);}
+function saveRuns(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(allRuns))}catch(e){setStatus('Browser storage is full or unavailable. Export a backup and free some space.',false)}}
+function loadSaved(){try{const a=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');if(Array.isArray(a)){allRuns=a.filter(r=>r&&r.date&&num(r.distance)>0&&num(r.duration)>0);render();if(allRuns.length){setStatus(`Restored ${allRuns.length} saved activities from this device.`,true);$('exportBtn').disabled=false}}}catch(e){console.warn(e)}}
+function setStatus(s,good){$('status').textContent=s;$('status').className='status'+(good?' good':'')}
+function parseXML(txt){
+ const doc=new DOMParser().parseFromString(txt,'application/xml');if(doc.querySelector('parsererror'))throw Error('Could not parse this XML file.');
+ const out=[];for(const w of doc.getElementsByTagName('Workout')){
+  if(!/Running/i.test(w.getAttribute('workoutActivityType')||''))continue;
+  const start=w.getAttribute('startDate'),d=num(w.getAttribute('totalDistance')),du=num(w.getAttribute('duration'));if(!start||d===null||du===null)continue;
+  let km=d,unit=(w.getAttribute('totalDistanceUnit')||'km').toLowerCase();if(unit==='m'||unit.includes('meter'))km/=1000;else if(unit.includes('mile'))km*=1.609344;
+  let sec=du,tu=(w.getAttribute('durationUnit')||'min').toLowerCase();if(tu.startsWith('min'))sec*=60;else if(tu.startsWith('h'))sec*=3600;
+  let hr=null;for(const st of w.getElementsByTagName('WorkoutStatistics'))if(/HeartRate/i.test(st.getAttribute('type')||''))hr=num(st.getAttribute('average'));
+  out.push({startDate:start,distance:km,distanceUnit:'km',duration:sec,averageHeartRate:hr,workoutType:'Running'});
+ }if(!out.length)throw Error('No running workouts found in this XML export.');return out;
 }
-function parseAppleHealthXML(xmlText){
- const doc=new DOMParser().parseFromString(xmlText,'application/xml');
- if(doc.querySelector('parsererror'))throw new Error('This XML file could not be parsed. Please select the Apple Health export.xml file.');
- const records=[...doc.getElementsByTagName('Workout')];
- const converted=[];
- for(const w of records){
-  const activity=w.getAttribute('workoutActivityType')||'';
-  if(!/Running/i.test(activity))continue;
-  const start=w.getAttribute('startDate'),end=w.getAttribute('endDate');
-  const rawDistance=num(w.getAttribute('totalDistance'));
-  const distanceUnit=(w.getAttribute('totalDistanceUnit')||'km').toLowerCase();
-  const rawDuration=num(w.getAttribute('duration'));
-  const durationUnit=(w.getAttribute('durationUnit')||'min').toLowerCase();
-  if(!start||rawDistance===null||rawDuration===null)continue;
-  let distance=rawDistance;
-  if(distanceUnit==='m'||distanceUnit==='meter'||distanceUnit==='meters')distance/=1000;
-  else if(distanceUnit==='mi'||distanceUnit.includes('mile'))distance*=1.609344;
-  let duration=rawDuration;
-  if(durationUnit.startsWith('min'))duration*=60;
-  else if(durationUnit.startsWith('h'))duration*=3600;
-  const stats=[...w.getElementsByTagName('WorkoutStatistics')];
-  let hr=null,elev=null;
-  for(const st of stats){
-   const type=st.getAttribute('type')||'';
-   const avg=num(st.getAttribute('average'));
-   if(/HeartRate/i.test(type)&&avg!==null)hr=avg;
-   if(/DistanceWalkingRunning/i.test(type)&&avg!==null && distance<=0)distance=avg/1000;
-  }
-  converted.push({startDate:start,endDate:end,distance,distanceUnit:'km',duration,averageHeartRate:hr,workoutType:'Running',name:'Apple Health Running'});
- }
- if(!converted.length)throw new Error('No running workouts were found in this XML export. Make sure you selected the Apple Health export.xml file.');
- return converted;
-}
-
 function importObject(obj){
- let records=findRecords(obj);
- // Accept a single workout object as well as arrays and nested common wrappers.
- if(!records.length && obj&&typeof obj==='object'&&pick(obj,['startDate','start_date','startTime','date','start']))records=[obj];
- const normalized=records.map(normalizeRecord).filter(Boolean);
- if(!normalized.length)throw new Error('No usable running workouts found. Expected workout records with a date, distance and duration. Check that the file is JSON and share a small sample if its field names differ.');
- const map=new Map();normalized.forEach(r=>map.set(`${r.date}|${r.distance.toFixed(4)}|${Math.round(r.duration)}`,r));
- allRuns=[...map.values()].sort((a,b)=>new Date(a.date)-new Date(b.date));
- saveRuns();
- render();$('status').className='notice good';$('status').textContent=`Loaded ${allRuns.length} running activities. Your original file is not changed.`;
- $('exportBtn').disabled=false;
+ let records=findRecords(obj);if(!records.length&&obj&&typeof obj==='object'&&pick(obj,['startDate','start_date','startTime','date','start']))records=[obj];
+ const valid=records.map(normalizeRecord).filter(Boolean);if(!valid.length)throw Error('No usable running workouts found. Expected running records with date, distance and duration.');
+ const before=allRuns.length;mergeRuns(valid);const added=allRuns.length-before;
+ render();$('exportBtn').disabled=false;setStatus(`Import complete: ${valid.length} records read, ${added} new activities added, ${valid.length-added} duplicates matched. Total saved: ${allRuns.length}.`,true);
 }
-$('fileInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const content=await f.text();if(f.name.toLowerCase().endsWith('.xml')){importObject(parseAppleHealthXML(content));}else{importObject(JSON.parse(content));}}catch(err){$('status').className='notice';$('status').textContent=err.message||'Could not read that file.'}e.target.value='';});
+$('fileInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const txt=await f.text();importObject(f.name.toLowerCase().endsWith('.xml')?parseXML(txt):JSON.parse(txt))}catch(err){setStatus(err.message||'Could not read that file.',false)}e.target.value=''});
 $('range').addEventListener('change',render);
-$('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({workouts:allRuns},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='runledger-cleaned.json';a.click();URL.revokeObjectURL(a.href)});
-function weekStart(d){let x=new Date(d);x.setHours(0,0,0,0);let day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return x}
-function groupWeeks(runs){const m=new Map();runs.forEach(r=>{let w=weekStart(new Date(r.date)).toISOString().slice(0,10);if(!m.has(w))m.set(w,[]);m.get(w).push(r)});return [...m.entries()].sort((a,b)=>a[0].localeCompare(b[0]))}
-function drawChart(id,labels,values,suffix=' km'){
- const svg=$(id),W=620,H=220,L=42,R=12,T=10,B=32,iw=W-L-R,ih=H-T-B,max=Math.max(1,...values)*1.12;
- let s='';for(let i=0;i<4;i++){let y=T+ih*i/3,val=max*(1-i/3);s+=`<line class="gridline" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/><text x="${L-8}" y="${y+3}" text-anchor="end">${val.toFixed(0)}</text>`}
- if(values.length){let pts=values.map((v,i)=>[L+(values.length===1?iw/2:i*iw/(values.length-1)),T+ih-(v/max)*ih]);let line=pts.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' ');let area=line+` L${pts[pts.length-1][0]},${T+ih} L${pts[0][0]},${T+ih} Z`;s+=`<path class="area" d="${area}"/><path class="line" d="${line}"/>`;pts.forEach(p=>s+=`<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="3.5"/>`);labels.forEach((l,i)=>{if(i%Math.ceil(labels.length/8)===0||i===labels.length-1)s+=`<text x="${pts[i][0]}" y="${H-9}" text-anchor="middle">${l}</text>`})}
- else s+=`<text x="${W/2}" y="${H/2}" text-anchor="middle">No data for this period</text>`;
- svg.innerHTML=s;
-}
+$('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({workouts:allRuns},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='runledger-backup.json';a.click();URL.revokeObjectURL(a.href)});
+function monday(d){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function weeksOf(rs){const m=new Map();rs.forEach(r=>{const k=monday(new Date(r.date)).toISOString().slice(0,10);if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return [...m.entries()].sort((a,b)=>a[0].localeCompare(b[0]))}
+function draw(id,labels,vals){const svg=$(id),W=620,H=220,L=40,R=12,T=12,B=31,iw=W-L-R,ih=H-T-B,max=Math.max(1,...vals)*1.15;let s='';for(let i=0;i<4;i++){const y=T+ih*i/3;s+=`<line class="gridline" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/><text x="${L-8}" y="${y+3}" text-anchor="end">${(max*(1-i/3)).toFixed(0)}</text>`}
+ if(vals.length){const pts=vals.map((v,i)=>[L+(vals.length===1?iw/2:i*iw/(vals.length-1)),T+ih-v/max*ih]),line=pts.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' '),area=line+` L${pts.at(-1)[0]},${T+ih} L${pts[0][0]},${T+ih} Z`;s+=`<path class="area" d="${area}"/><path class="line" d="${line}"/>`;pts.forEach(p=>s+=`<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="3.5"/>`);labels.forEach((l,i)=>{if(i%Math.ceil(labels.length/8)===0||i===labels.length-1)s+=`<text x="${pts[i][0]}" y="${H-8}" text-anchor="middle">${l}</text>`})}else s+=`<text x="${W/2}" y="${H/2}" text-anchor="middle">No data yet</text>`;svg.innerHTML=s}
+function sumDist(rs){return rs.reduce((a,r)=>a+r.distance,0)}
 function render(){
- let runs=allRuns.slice(),days=Number($('range').value);if(days){let cutoff=new Date();cutoff.setDate(cutoff.getDate()-days);runs=runs.filter(r=>new Date(r.date)>=cutoff)}
- const dist=runs.reduce((a,r)=>a+r.distance,0),dur=runs.reduce((a,r)=>a+r.duration,0),longest=runs.reduce((a,r)=>r.distance>a.distance?r:a,{distance:0});
- $('totalDist').textContent=dist.toFixed(1)+' km';$('totalDistHint').textContent=`${dur?fmtDur(dur):'—'} total recorded time`;
- $('runCount').textContent=runs.length;$('avgPace').textContent=dist?fmtPace(dur/dist)+'/km':'—';$('longest').textContent=longest.distance?longest.distance.toFixed(1)+' km':'—';$('longestDate').textContent=longest.date?new Date(longest.date).toLocaleDateString():'Best distance';
- const weeks=groupWeeks(runs).slice(-16);drawChart('weeklyChart',weeks.map(x=>new Date(x[0]).toLocaleDateString(undefined,{day:'numeric',month:'short'})),weeks.map(x=>x[1].reduce((a,r)=>a+r.distance,0)));
- drawChart('longChart',weeks.map(x=>new Date(x[0]).toLocaleDateString(undefined,{day:'numeric',month:'short'})),weeks.map(x=>Math.max(0,...x[1].map(r=>r.distance))));
- const insights=[];
- if(weeks.length){let last=weeks.slice(-4).reduce((a,x)=>a+x[1].reduce((b,r)=>b+r.distance,0),0)/Math.min(4,weeks.length);let prev=weeks.slice(-8,-4);if(prev.length){let p=prev.reduce((a,x)=>a+x[1].reduce((b,r)=>b+r.distance,0),0)/prev.length;let pct=p?(last-p)/p*100:0;insights.push(['Recent volume',`${pct>=0?'Up':'Down'} ${Math.abs(pct).toFixed(0)}% vs the preceding 4-week block.`, 'Compare the trend with how fresh your legs feel.'])} }
- const recent=allRuns.slice(-6),hrs=recent.map(r=>r.hr).filter(Boolean),cads=recent.map(r=>r.cad).filter(Boolean);
- if(hrs.length)insights.push(['Heart-rate coverage',`Average HR recorded: ${(hrs.reduce((a,b)=>a+b,0)/hrs.length).toFixed(0)} bpm.`,`Based on ${hrs.length} of your last ${recent.length} runs.`]);
- if(cads.length)insights.push(['Cadence coverage',`Recent average: ${(cads.reduce((a,b)=>a+b,0)/cads.length).toFixed(0)} spm.`,`Cadence varies with pace, terrain and runner.`]);
- const longestAll=allRuns.reduce((a,r)=>Math.max(a,r.distance),0);insights.push(['Long-run milestone',`Longest recorded run: ${longestAll.toFixed(1)} km.`,`Build long runs gradually and keep easy days easy.`]);
- if(!insights.length)insights.push(['Getting started','Import more runs to reveal trends.','A few weeks of consistent data makes comparisons more useful.']);
- $('insights').innerHTML=insights.map(x=>`<div class="insight"><b>${x[0]}</b><span>${x[1]} ${x[2]}</span></div>`).join('');
- const pbs=[5,10,21.0975].map(target=>{let candidates=allRuns.filter(r=>r.distance>=target);let best=candidates.sort((a,b)=>a.duration/a.distance-b.duration/b.distance)[0];return {target,best}});
- $('pbs').innerHTML=pbs.map(p=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)"><span>${p.target===21.0975?'Half marathon':p.target+'K'}</span><b>${p.best?fmtPace(p.best.duration/p.best.distance)+'/km · '+fmtDur(p.best.duration*p.target/p.best.distance):'Not yet recorded'}</b></div>`).join('');
- const b5=pbs[0].best,b10=pbs[1].best;$('pb5val').textContent=b5?fmtPace(b5.duration/b5.distance)+'/km':'—';$('pb10val').textContent=b10?fmtPace(b10.duration/b10.distance)+'/km':'—';$('pb5bar').style.width=b5?'100%':'0%';$('pb10bar').style.width=b10?'100%':'0%';
- $('runRows').innerHTML=runs.slice().reverse().slice(0,30).map(r=>`<tr><td>${new Date(r.date).toLocaleDateString()}</td><td><b>${r.distance.toFixed(2)} km</b></td><td>${fmtDur(r.duration)}</td><td>${fmtPace(r.duration/r.distance)}/km</td><td>${r.hr?Math.round(r.hr)+' bpm':'—'}</td><td>${r.cad?Math.round(r.cad)+' spm':'—'}</td><td>${r.elev?Math.round(r.elev)+' m':'—'}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">No activities in this period.</td></tr>';
+ const now=new Date(),days=Number($('range').value);let rs=allRuns.slice();if(days){const cut=new Date(now);cut.setDate(cut.getDate()-days);rs=rs.filter(r=>new Date(r.date)>=cut)}
+ const total=sumDist(rs),secs=rs.reduce((a,r)=>a+r.duration,0),long=rs.reduce((a,r)=>r.distance>a.distance?r:a,{distance:0});
+ $('totalDist').textContent=total.toFixed(1)+' km';$('distHint').textContent=duration(secs)+' recorded';$('runCount').textContent=rs.length;$('avgPace').textContent=total?pace(secs/total):'—';$('longest').textContent=long.distance?long.distance.toFixed(1)+' km':'—';$('longDate').textContent=long.date?new Date(long.date).toLocaleDateString():'All-time distance';
+ const since=n=>{const d=new Date();d.setDate(d.getDate()-n);return allRuns.filter(r=>new Date(r.date)>=d)};
+ $('seven').textContent=sumDist(since(7)).toFixed(1)+' km';$('twentyeight').textContent=sumDist(since(28)).toFixed(1)+' km';
+ const recent=allRuns.slice(-8),hr=recent.map(r=>r.hr).filter(x=>x>0),cad=recent.map(r=>r.cad).filter(x=>x>0);
+ $('avgHr').textContent=hr.length?Math.round(hr.reduce((a,b)=>a+b,0)/hr.length)+' bpm':'—';$('avgCad').textContent=cad.length?Math.round(cad.reduce((a,b)=>a+b,0)/cad.length)+' spm':'—';
+ const wk=weeksOf(rs).slice(-16),labels=wk.map(x=>new Date(x[0]).toLocaleDateString(undefined,{day:'numeric',month:'short'}));draw('weeklyChart',labels,wk.map(x=>sumDist(x[1])));draw('longChart',labels,wk.map(x=>Math.max(0,...x[1].map(r=>r.distance))));
+ const allLong=allRuns.reduce((m,r)=>Math.max(m,r.distance),0);$('longestGoal').textContent=allLong?allLong.toFixed(1)+' km':'—';$('goalBar').style.width=Math.min(100,allLong/21.0975*100)+'%';
+ const daysLeft=Math.ceil((new Date('2027-05-02T00:00:00')-new Date(new Date().toDateString()))/86400000);$('countdown').textContent=daysLeft>=0?daysLeft:'Race day';
+ const phase=daysLeft>120?'Aerobic base & consistency':daysLeft>35?'Half-marathon specific build':'Taper & race readiness';$('phase').textContent=phase;$('phaseText').textContent=daysLeft>120?'Keep most running comfortable, increase long-run distance gradually and protect recovery.':daysLeft>35?'Build sustained endurance with controlled goal-pace work and a weekly long run.':'Reduce volume, retain a little rhythm, prioritise sleep and arrive fresh.';
+ const signalItems=[['Runs · 28 days',since(28).length],['Longest · all time',allLong?allLong.toFixed(1)+' km':'—'],['HR samples · last 8',hr.length+'/8'],['Cadence samples · last 8',cad.length+'/8']];
+ $('signals').innerHTML=signalItems.map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+ const insight=[];const recentWeeks=weeksOf(allRuns).slice(-8);if(recentWeeks.length>=2){const a=recentWeeks.slice(-4),b=recentWeeks.slice(-8,-4),avg=x=>x.reduce((s,w)=>s+sumDist(w[1]),0)/x.length;if(b.length){const pct=avg(b)?(avg(a)-avg(b))/avg(b)*100:0;insight.push(['Volume trend',`${pct>=0?'Up':'Down'} ${Math.abs(pct).toFixed(0)}% average weekly distance versus the preceding block. Treat this as context, not a target.`])}}
+ if(hr.length)insight.push(['Heart-rate context',`Average HR across ${hr.length} of your last ${recent.length} runs. Compare similar routes and effort levels rather than isolated readings.`]);
+ if(cad.length)insight.push(['Cadence context',`Average ${Math.round(cad.reduce((a,b)=>a+b,0)/cad.length)} spm across ${cad.length} recent runs. No need to force a cadence change; comfort and symptoms matter.`]);
+ if(!insight.length)insight.push(['Build your baseline','A few weeks of consistent imported runs will make the trend summaries more useful.']);
+ $('insights').innerHTML=insight.map(x=>`<div class="insight"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ const targets=[5,10,21.0975],p=targets.map(t=>{const c=allRuns.filter(r=>r.distance>=t).sort((a,b)=>a.duration/a.distance-b.duration/b.distance);return c[0]||null});
+ $('pbs').innerHTML=targets.map((t,i)=>`<div class="pbrow"><span>${t===21.0975?'Half marathon':t+'K'}</span><b>${p[i]?pace(p[i].duration/p[i].distance)+'/km · '+duration(p[i].duration*t/p[i].distance):'Not recorded yet'}</b></div>`).join('');
+ $('runRows').innerHTML=rs.slice().reverse().slice(0,30).map(r=>`<tr><td>${new Date(r.date).toLocaleDateString()}</td><td><b>${r.distance.toFixed(2)} km</b></td><td>${duration(r.duration)}</td><td>${pace(r.duration/r.distance)}/km</td><td>${r.hr?Math.round(r.hr)+' bpm':'—'}</td><td>${r.cad?Math.round(r.cad)+' spm':'—'}</td><td>${r.elev?Math.round(r.elev)+' m':'—'}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">No activities in this period.</td></tr>';
+ $('runBadge').textContent=rs.length+' RUNS';$('updatedLabel').textContent=allRuns.length?`${allRuns.length} activities saved on this device`:'Import your activity history to get started';
 }
-$('sampleBtn').addEventListener('click',()=>{let arr=[];let start=new Date();start.setDate(start.getDate()-120);for(let i=0;i<28;i++){let d=new Date(start);d.setDate(d.getDate()+i*4+(i%3));let km=[5,6.2,8,5.5,10,7,12,6,13][i%9];let pace=390-(i*1.1);arr.push({startDate:d.toISOString(),endDate:new Date(d.getTime()+km*pace*1000/60).toISOString(),distance:km*1000,distanceUnit:'m',duration:km*pace/60,averageHeartRate:145+i%12,averageCadence:154+i%5,elevationGain:30+i%40,workoutType:'Running'})}importObject(arr);$('status').textContent='Demo data loaded. Import your own Apple Health JSON to replace it.'});
-
-loadSavedRuns();
-if('serviceWorker' in navigator){
- window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(err=>console.warn('Offline support could not be enabled',err)));
-}
+$('demoBtn').addEventListener('click',()=>{const a=[];for(let i=0;i<32;i++){const d=new Date();d.setDate(d.getDate()-125+i*4);const km=[5,6.2,8,5.5,10,7,12,6,13][i%9],sp=390-i*1.1;a.push({startDate:d.toISOString(),distance:km,distanceUnit:'km',duration:km*sp/60,averageHeartRate:145+i%12,averageCadence:154+i%5,workoutType:'Running'})}const v=a.map(normalizeRecord).filter(Boolean);mergeRuns(v);render();$('exportBtn').disabled=false;setStatus('Demo activities merged into your saved history. Import your own file when ready.',true)});
+loadSaved();$('exportBtn').disabled=!allRuns.length;
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Offline support unavailable',e)));
 </script>
 </body></html>
