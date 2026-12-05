@@ -90,7 +90,8 @@ function normalizeRecord(r){
  if(duration===null && end)duration=(end-start)/1000;
  if(duration===null||duration<=0)return null;
  if(duration>86400)duration/=1000;
- let hr=num(pick(r,['averageHeartRate','avgHeartRate','avg_hr','heartRate','meanHeartRate']));
+  let hr=num(pick(r,['averageHeartRate','avgHeartRate','avg_hr','heartRate','meanHeartRate']));
+ if(hr===null && r.heartRate && typeof r.heartRate==='object')hr=num(r.heartRate.average);
  let cad=num(pick(r,['averageCadence','avgCadence','avg_cadence','cadence']));
  let elev=num(pick(r,['elevationGain','totalElevationGain','elevation','elevation_gain','totalAscent']));
  return {date:start.toISOString(),distance:dist,duration,hr,cad,elev,name:pick(r,['workoutType','activityType','type','name'])||'Running'};
@@ -98,6 +99,11 @@ function normalizeRecord(r){
 function findRecords(root){
  if(Array.isArray(root))return root;
  if(!root||typeof root!=='object')return [];
+  // Apple Health JSON export: sections -> Workouts -> workouts
+ if(Array.isArray(root.sections)){
+  const section=root.sections.find(s=>String(s.dataType||'').toLowerCase()==='workouts');
+  if(section&&Array.isArray(section.workouts))return section.workouts;
+ }
  const preferred=['workouts','Activities','activities','records','data','workout','Workout'];
  for(const k of preferred)if(Array.isArray(root[k]))return root[k];
  for(const v of Object.values(root)){if(Array.isArray(v)&&v.length&&v.some(x=>x&&typeof x==='object'&&(pick(x,['startDate','start_date','startTime','date','start'])!==null)))return v}
