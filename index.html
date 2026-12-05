@@ -88,7 +88,8 @@ function normalizeRecord(r){
  if(hr===null&&r.heartRate&&typeof r.heartRate==='object')hr=num(r.heartRate.average);
  const cad=num(pick(r,['averageCadence','avgCadence','avg_cadence','cadence']));
  const elev=num(pick(r,['elevationGain','totalElevationGain','elevation','elevation_gain','totalAscent']));
- return {date:start.toISOString(),distance:dist,duration:dur,hr,cad,elev,name:pick(r,['workoutType','activityType','type','name'])||'Running'};
+ const calories=num(pick(r,['totalEnergyBurned','activeEnergyBurned','calories','activeCalories','energy']));
+ return {date:start.toISOString(),distance:dist,duration:dur,hr,cad,elev,calories,name:pick(r,['workoutType','activityType','type','name'])||'Running'};
 }
 function findRecords(root){
  if(Array.isArray(root))return root;if(!root||typeof root!=='object')return[];
