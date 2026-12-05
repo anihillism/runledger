@@ -29,17 +29,55 @@ main{max-width:1260px;margin:22px auto;padding:0 18px 48px}.topline{display:flex
 .footer{font-size:10px;color:var(--muted);line-height:1.7;margin-top:14px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.two,.race{grid-template-columns:1fr}.recapmetrics{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){main{padding:0 11px 35px}.grid{gap:8px}.card{padding:12px}.kvalue{font-size:23px}.panel{padding:13px}.racebox{padding:15px}.count{font-size:36px}.importbar input{max-width:100%}.recaphero h2{font-size:25px}.monthbars{gap:3px}}@media print{body{background:#fff;color:#111}.recapview{display:block!important}.recapview .panel,.recapmetric,.recaphero{break-inside:avoid;background:#fff;color:#111;border-color:#bbb}.recapview .small,.recapview .eyebrow,.recapmetric span,.monthcol small{color:#444}.recapnav,#recapBtn,header,main>#*{display:none!important}#recapView{display:block!important}.recapview .two{grid-template-columns:1fr 1fr}}
+
+.field{width:100%;margin-top:5px;padding:10px 11px;background:#0d1410;color:var(--ink);border:1px solid #34463a;border-radius:9px;font:inherit;min-width:0}
+.settingsgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.settingsgrid label{display:block;color:var(--muted);font-size:11px;font-weight:700}
+.formactions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+.tabbar{display:flex;gap:7px;margin:0 0 15px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tabbtn{background:transparent;color:var(--muted);border:1px solid transparent;padding:9px 14px;border-radius:10px;font-weight:800;cursor:pointer}
+.tabbtn.active{background:#1b2b21;border-color:#35543e;color:var(--green)}
+.plansview{margin-bottom:20px}.planshead{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin:8px 0 14px}
+.planactions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.planactions .field{width:auto;min-width:145px;margin:0}
+.emptyplan{padding:28px 12px;text-align:center;color:var(--muted);border:1px dashed #3b4b40;border-radius:12px}
+.planformtitle{font-weight:800;margin:18px 0 4px}.widefield{grid-column:span 2}
+.planlisthead{display:flex;justify-content:space-between;align-items:center;margin-top:20px}.planlisthead h3{font-size:14px;margin:0}
+.planweek{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.planweektitle{padding:9px 12px;background:#1a2820;color:var(--green);font-weight:800;font-size:11px;letter-spacing:.5px}
+.plansession{display:grid;grid-template-columns:85px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 12px;border-top:1px solid var(--line)}
+.plansession .sessiondate{font-size:10px;color:var(--muted)}.plansession b{display:block;font-size:12px}.plansession .sessionmeta{font-size:10px;color:var(--muted)}
+.plansession button{padding:5px 8px;font-size:10px}
+@media(max-width:850px){.settingsgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.settingsgrid{grid-template-columns:1fr}.widefield{grid-column:auto}.plansession{grid-template-columns:65px minmax(0,1fr) auto;gap:6px;padding:9px}.planshead{align-items:flex-start}.planactions .field{min-width:110px}.tabbar{position:sticky;top:0;background:#0b100e;z-index:5;padding:8px 0}}
+
 </style>
 </head>
 <body>
 <header><div><div class="brand">Run<span>Ledger</span></div><div class="sub">Training intelligence · personal running log</div></div><div class="actions"><span class="uploadtag" id="lastUploadTag">Last upload · none yet</span><button class="btn" id="recapBtn">Year recap ↗</button><button class="btn" id="demoBtn">Demo data</button><button class="btn primary" id="exportBtn" disabled>Export backup</button></div></header>
 <main>
  <div class="topline"><div><div class="eyebrow">Performance overview</div><div class="h1">Your running dashboard</div><div class="small" id="updatedLabel">Import your activity history to get started</div></div><label class="small">View period&nbsp; <select id="range" class="btn"><option value="all">All time</option><option value="365">12 months</option><option value="90">90 days</option><option value="28">28 days</option></select></label></div>
+
+ <nav class="tabbar" aria-label="RunLedger sections">
+  <button class="tabbtn active" id="dashboardTabBtn">Dashboard</button>
+  <button class="tabbtn" id="plansTabBtn">Training plans</button>
+ </nav>
+ <section id="dashboardTabView">
  <div class="importbar"><div style="font-size:22px">↥</div><div style="flex:1"><strong>Import Apple Health workouts</strong><span class="small">XML export or compatible JSON · imports merge with existing runs</span></div><input id="fileInput" type="file" accept=".json,.xml,application/json,text/xml,application/xml"></div>
  <div id="status" class="status">No activity loaded yet. Choose your Apple Health export file, or load demo data.</div>
  <section class="race">
-  <div class="racebox"><div><div class="eyebrow">Next race · 2 May 2027</div><h2>Half-marathon build</h2><div class="small">Target finish: 2:10–2:15 · approximately 6:10–6:24/km</div></div><div style="text-align:right"><div class="count" id="countdown">—</div><div class="countlabel">days to race</div></div></div>
-  <div class="racegoal"><div class="eyebrow">Training focus</div><h2 style="margin:3px 0;font-size:16px" id="phase">Base & consistency</h2><div class="small" id="phaseText">Build gradually and protect recovery between quality sessions.</div><div class="goalrow"><span class="muted">Goal distance</span><b>21.1 km</b></div><div class="bar"><i id="goalBar" style="width:0%"></i></div><div class="goalrow"><span class="muted">Longest run on record</span><b id="longestGoal">—</b></div></div>
+  <div class="racebox"><div><div class="eyebrow" id="raceEyebrow">Next goal</div><h2 id="raceNameDisplay">Half marathon</h2><div class="small" id="raceMetaDisplay">Choose your target and date in Goal settings.</div></div><div style="text-align:right"><div class="count" id="countdown">—</div><div class="countlabel" id="countLabel">days to goal</div></div></div>
+  <div class="racegoal"><div class="eyebrow">Training focus</div><h2 style="margin:3px 0;font-size:16px" id="phase">Base & consistency</h2><div class="small" id="phaseText">Build gradually and protect recovery between sessions.</div><div class="goalrow"><span class="muted">Goal distance</span><b id="goalDistanceLabel">21.1 km</b></div><div class="bar"><i id="goalBar" style="width:0%"></i></div><div class="goalrow"><span class="muted">Longest run on record</span><b id="longestGoal">—</b></div><button class="btn" id="editGoalBtn" style="margin-top:12px">Edit target</button></div>
+ </section>
+ <section class="panel goalsettings" id="goalSettings" style="display:none;margin-bottom:14px">
+  <div class="panelhead"><div><h2>Goal settings</h2><p>Choose the event, date and optional finish-time target.</p></div></div>
+  <div class="settingsgrid">
+   <label>Target type<select class="field" id="goalType"><option value="5K">5K</option><option value="10K">10K</option><option value="Half marathon">Half marathon</option><option value="Marathon">Marathon</option><option value="Custom">Custom distance</option></select></label>
+   <label>Goal name<input class="field" id="goalName" placeholder="e.g. Spring half marathon"></label>
+   <label>Target date<input class="field" id="goalDate" type="date" required></label>
+   <label>Custom distance (km)<input class="field" id="goalCustomDistance" type="number" min="0.1" max="200" step="0.1" placeholder="e.g. 15"></label>
+   <label>Optional goal time<input class="field" id="goalTime" type="text" placeholder="e.g. 2:15:00"></label>
+  </div>
+  <div class="formactions"><button class="btn primary" id="saveGoalBtn">Save target</button><button class="btn" id="cancelGoalBtn">Cancel</button><span class="small" id="goalSaveStatus"></span></div>
  </section>
  <section class="grid">
   <div class="card"><div class="klabel">Total distance</div><div class="kvalue" id="totalDist">—</div><div class="khint" id="distHint">Selected period</div></div>
@@ -62,6 +100,45 @@ main{max-width:1260px;margin:22px auto;padding:0 18px 48px}.topline{display:flex
  <section class="panel"><div class="panelhead"><div><h2>Recent runs</h2><p>Newest activities first · latest 30</p></div><span class="pill" id="runBadge">0 RUNS</span></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Distance</th><th>Duration</th><th>Pace</th><th>Avg HR</th><th>Cadence</th><th>Elevation</th></tr></thead><tbody id="runRows"><tr><td colspan="7" class="empty">Import workouts to see your run history.</td></tr></tbody></table></div></section>
  <div class="footer">Your activity data is processed locally in this browser and is not uploaded. Imports merge with saved activities using date, distance and duration matching to avoid duplicates. Keep regular JSON backups. Browser storage is device-specific and does not sync between devices. Apple Health XML generally provides workout date, distance and duration; heart rate and cadence are shown when present in the source. Training signals are descriptive, not medical advice or a proprietary training-load score.</div>
 
+
+ </section>
+ <section class="plansview" id="plansTabView" style="display:none">
+  <div class="planshead">
+   <div><div class="eyebrow">Plan your training</div><h2 style="margin:3px 0">Training plans</h2><div class="small">Keep a plan alongside your activity history. Plans are stored on this device.</div></div>
+   <div class="planactions">
+    <label class="btn">Upload plan JSON<input id="planUpload" type="file" accept=".json,application/json" hidden></label>
+    <button class="btn" id="downloadPlanTemplateBtn">Plan template</button>
+    <button class="btn primary" id="newPlanBtn">＋ Create plan</button>
+   </div>
+  </div>
+  <div class="panel" id="planCreatePanel" style="display:none;margin-bottom:13px">
+   <div class="panelhead"><div><h2>Create a training plan</h2><p>Start with a name and date, then add sessions week by week.</p></div></div>
+   <div class="settingsgrid">
+    <label>Plan name<input class="field" id="newPlanName" placeholder="e.g. Half marathon build"></label>
+    <label>Plan start date<input class="field" id="newPlanStart" type="date"></label>
+   </div>
+   <div class="formactions"><button class="btn primary" id="createPlanBtn">Create plan</button><button class="btn" id="cancelPlanCreateBtn">Cancel</button></div>
+  </div>
+  <div class="panel" id="planWorkspace">
+   <div class="panelhead"><div><h2 id="activePlanName">No plan selected</h2><p id="activePlanSummary">Create a plan or upload a JSON plan file to get started.</p></div><div class="planactions"><select class="field" id="planPicker" aria-label="Choose plan"><option value="">No plans yet</option></select><button class="btn" id="exportPlanBtn" disabled>Export plan</button><button class="btn" id="deletePlanBtn" disabled>Delete</button></div></div>
+   <div id="emptyPlanState" class="emptyplan">No training plan yet. Create one or upload a plan to add your schedule here.</div>
+   <div id="planEditor" style="display:none">
+    <div class="planformtitle">Add a workout to this plan</div>
+    <div class="settingsgrid workoutfields">
+     <label>Week<input class="field" id="workoutWeek" type="number" min="1" value="1"></label>
+     <label>Date<input class="field" id="workoutDate" type="date"></label>
+     <label>Session<input class="field" id="workoutTitle" placeholder="e.g. Easy run"></label>
+     <label>Type<select class="field" id="workoutType"><option>Easy</option><option>Long run</option><option>Intervals</option><option>Tempo</option><option>Recovery</option><option>Strength</option><option>Rest</option><option>Other</option></select></label>
+     <label>Distance (km)<input class="field" id="workoutDistance" type="number" min="0" step="0.1" placeholder="e.g. 8"></label>
+     <label>Target pace<input class="field" id="workoutPace" placeholder="e.g. 6:30–6:50/km"></label>
+     <label class="widefield">Notes<input class="field" id="workoutNotes" placeholder="Effort, reps, recovery, or other instructions"></label>
+    </div>
+    <div class="formactions"><button class="btn primary" id="addWorkoutBtn">Add workout</button><span class="small" id="workoutStatus"></span></div>
+    <div class="planlisthead"><h3>Scheduled sessions</h3><span class="small" id="planWorkoutCount"></span></div>
+    <div id="planWorkoutList"></div>
+   </div>
+  </div>
+ </section>
  <section class="recapview" id="recapView">
   <div class="recapnav"><button class="btn" id="backDashboardBtn">← Dashboard</button><span class="eyebrow">Your year in running</span><label class="small">Year&nbsp; <select id="recapYear" class="btn"></select></label><button class="btn primary" id="printRecapBtn">Print / Save PDF</button></div>
   <div class="recaphero"><div class="eyebrow">RunLedger · Year in motion</div><h2 id="recapTitle">Your running year</h2><div class="small" id="recapSubtitle">A look back at the miles, moments and consistency.</div></div>
@@ -80,7 +157,7 @@ main{max-width:1260px;margin:22px auto;padding:0 18px 48px}.topline{display:flex
 
 </main>
 <script>
-const $=id=>document.getElementById(id), STORAGE_KEY='runledger_workouts_v1', LAST_IMPORT_KEY='runledger_last_import_v1';
+const $=id=>document.getElementById(id), STORAGE_KEY='runledger_workouts_v1', LAST_IMPORT_KEY='runledger_last_import_v1', GOAL_KEY='runledger_goal_v1', PLANS_KEY='runledger_plans_v1', ACTIVE_PLAN_KEY='runledger_active_plan_v1';
 let allRuns=[];
 const num=v=>{if(v===null||v===undefined||v==='')return null;const n=Number(v);return Number.isFinite(n)?n:null};
 function pick(o,keys){for(const k of keys)if(o&&o[k]!==undefined&&o[k]!==null)return o[k];return null}
@@ -160,9 +237,8 @@ function render(){
  const recent=allRuns.slice(-8),hr=recent.map(r=>r.hr).filter(x=>x>0),cad=recent.map(r=>r.cad).filter(x=>x>0);
  $('avgHr').textContent=hr.length?Math.round(hr.reduce((a,b)=>a+b,0)/hr.length)+' bpm':'—';$('avgCad').textContent=cad.length?Math.round(cad.reduce((a,b)=>a+b,0)/cad.length)+' spm':'—';
  const wk=weeksOf(rs).slice(-16),labels=wk.map(x=>new Date(x[0]).toLocaleDateString(undefined,{day:'numeric',month:'short'}));draw('weeklyChart',labels,wk.map(x=>sumDist(x[1])));draw('longChart',labels,wk.map(x=>Math.max(0,...x[1].map(r=>r.distance))));
- const allLong=allRuns.reduce((m,r)=>Math.max(m,r.distance),0);$('longestGoal').textContent=allLong?allLong.toFixed(1)+' km':'—';$('goalBar').style.width=Math.min(100,allLong/21.0975*100)+'%';
- const daysLeft=Math.ceil((new Date('2027-05-02T00:00:00')-new Date(new Date().toDateString()))/86400000);$('countdown').textContent=daysLeft>=0?daysLeft:'Race day';
- const phase=daysLeft>120?'Aerobic base & consistency':daysLeft>35?'Half-marathon specific build':'Taper & race readiness';$('phase').textContent=phase;$('phaseText').textContent=daysLeft>120?'Keep most running comfortable, increase long-run distance gradually and protect recovery.':daysLeft>35?'Build sustained endurance with controlled goal-pace work and a weekly long run.':'Reduce volume, retain a little rhythm, prioritise sleep and arrive fresh.';
+ const allLong=allRuns.reduce((m,r)=>Math.max(m,r.distance),0);$('longestGoal').textContent=allLong?allLong.toFixed(1)+' km':'—';
+ renderGoal();
  const signalItems=[['Runs · 28 days',since(28).length],['Longest · all time',allLong?allLong.toFixed(1)+' km':'—'],['HR samples · last 8',hr.length+'/8'],['Cadence samples · last 8',cad.length+'/8']];
  $('signals').innerHTML=signalItems.map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
  const insight=[];const recentWeeks=weeksOf(allRuns).slice(-8);if(recentWeeks.length>=2){const a=recentWeeks.slice(-4),b=recentWeeks.slice(-8,-4),avg=x=>x.reduce((s,w)=>s+sumDist(w[1]),0)/x.length;if(b.length){const pct=avg(b)?(avg(a)-avg(b))/avg(b)*100:0;insight.push(['Volume trend',`${pct>=0?'Up':'Down'} ${Math.abs(pct).toFixed(0)}% average weekly distance versus the preceding block. Treat this as context, not a target.`])}}
@@ -175,6 +251,111 @@ function render(){
  $('runRows').innerHTML=rs.slice().reverse().slice(0,30).map(r=>`<tr><td>${new Date(r.date).toLocaleDateString()}</td><td><b>${r.distance.toFixed(2)} km</b></td><td>${duration(r.duration)}</td><td>${pace(r.duration/r.distance)}/km</td><td>${r.hr?Math.round(r.hr)+' bpm':'—'}</td><td>${r.cad?Math.round(r.cad)+' spm':'—'}</td><td>${r.elev?Math.round(r.elev)+' m':'—'}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">No activities in this period.</td></tr>';
  $('runBadge').textContent=rs.length+' RUNS';$('updatedLabel').textContent=allRuns.length?`${allRuns.length} activities saved on this device`:'Import your activity history to get started';
 }
+
+
+const DEFAULT_GOAL={type:'Half marathon',name:'Half marathon',date:'2027-05-02',distanceKm:21.0975,goalTime:'2:10–2:15'};
+let goal={...DEFAULT_GOAL},plans=[],activePlanId='';
+function loadGoalAndPlans(){
+ try{const g=JSON.parse(localStorage.getItem(GOAL_KEY)||'null');if(g&&g.date)goal={...DEFAULT_GOAL,...g}}catch(e){}
+ try{const p=JSON.parse(localStorage.getItem(PLANS_KEY)||'[]');if(Array.isArray(p))plans=p}catch(e){}
+ activePlanId=localStorage.getItem(ACTIVE_PLAN_KEY)||'';
+}
+function goalDistance(){return Number(goal.type==='5K'?5:goal.type==='10K'?10:goal.type==='Half marathon'?21.0975:goal.type==='Marathon'?42.195:goal.distanceKm)||21.0975}
+function renderGoal(){
+ const km=goalDistance(),date=new Date(goal.date+'T00:00:00'),today=new Date();today.setHours(0,0,0,0);
+ const daysLeft=Math.ceil((date-today)/86400000);
+ $('raceEyebrow').textContent='Target · '+date.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+ $('raceNameDisplay').textContent=goal.name||goal.type;
+ $('raceMetaDisplay').textContent=(goal.goalTime?'Goal time: '+goal.goalTime+' · ':'')+km.toFixed(km%1?1:0)+' km';
+ $('countLabel').textContent=daysLeft<0?'days since goal':'days to goal';
+ $('countdown').textContent=daysLeft<0?Math.abs(daysLeft):daysLeft;
+ $('goalDistanceLabel').textContent=km.toFixed(km%1?1:0)+' km';
+ $('goalBar').style.width=Math.min(100,(allRuns.reduce((m,r)=>Math.max(m,r.distance),0)/km)*100)+'%';
+ const phase=daysLeft>120?'Aerobic base & consistency':daysLeft>35?'Specific build':daysLeft>=0?'Taper & race readiness':'Goal date passed';
+ $('phase').textContent=phase;
+ $('phaseText').textContent=daysLeft>120?'Build consistency and increase distance gradually, with recovery between harder sessions.':daysLeft>35?'Build endurance with controlled goal-specific sessions and a gradual long-run progression.':daysLeft>=0?'Reduce training volume, retain a little rhythm and prioritise recovery.':'Choose a new target date to start your next training block.';
+}
+function openGoalSettings(){
+ $('goalType').value=goal.type;$('goalName').value=goal.name||'';$('goalDate').value=goal.date;
+ $('goalCustomDistance').value=goal.distanceKm||'';$('goalTime').value=goal.goalTime||'';
+ $('goalCustomDistance').disabled=goal.type!=='Custom';
+ $('goalSettings').style.display='block';
+}
+$('goalType').addEventListener('change',()=>{$('goalCustomDistance').disabled=$('goalType').value!=='Custom'});
+$('editGoalBtn').addEventListener('click',openGoalSettings);
+$('cancelGoalBtn').addEventListener('click',()=>$('goalSettings').style.display='none');
+$('saveGoalBtn').addEventListener('click',()=>{
+ const type=$('goalType').value,date=$('goalDate').value,custom=Number($('goalCustomDistance').value);
+ if(!date){$('goalSaveStatus').textContent='Please choose a target date.';return}
+ if(type==='Custom'&&!(custom>0&&custom<=200)){$('goalSaveStatus').textContent='Enter a custom distance between 0.1 and 200 km.';return}
+ const defaultName=type==='Custom'?'Custom distance':type;
+ goal={type,name:$('goalName').value.trim()||defaultName,date,distanceKm:type==='Custom'?custom:goalDistanceForType(type),goalTime:$('goalTime').value.trim()};
+ localStorage.setItem(GOAL_KEY,JSON.stringify(goal));renderGoal();$('goalSettings').style.display='none';$('goalSaveStatus').textContent='Saved on this device.';
+});
+function goalDistanceForType(type){return type==='5K'?5:type==='10K'?10:type==='Half marathon'?21.0975:42.195}
+function savePlans(){localStorage.setItem(PLANS_KEY,JSON.stringify(plans));localStorage.setItem(ACTIVE_PLAN_KEY,activePlanId)}
+function activePlan(){return plans.find(p=>p.id===activePlanId)||null}
+function safeText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderPlans(){
+ const picker=$('planPicker'),current=activePlan();
+ picker.innerHTML=plans.length?plans.map(p=>`<option value="${safeText(p.id)}">${safeText(p.name)}</option>`).join(''):'<option value="">No plans yet</option>';
+ if(current)picker.value=current.id;
+ $('activePlanName').textContent=current?current.name:'No plan selected';
+ $('activePlanSummary').textContent=current?`${current.workouts.length} sessions · starts ${current.startDate?new Date(current.startDate+'T00:00:00').toLocaleDateString():'date not set'}`:'Create a plan or upload a JSON plan file to get started.';
+ $('exportPlanBtn').disabled=!current;$('deletePlanBtn').disabled=!current;
+ $('emptyPlanState').style.display=current?'none':'block';$('planEditor').style.display=current?'block':'none';
+ if(!current)return;
+ const sorted=current.workouts.slice().sort((a,b)=>(a.week||1)-(b.week||1)||(a.date||'').localeCompare(b.date||''));
+ $('planWorkoutCount').textContent=`${sorted.length} sessions`;
+ const groups={};sorted.forEach(w=>{const k=w.week||1;(groups[k]??=[]).push(w)});
+ $('planWorkoutList').innerHTML=Object.keys(groups).sort((a,b)=>Number(a)-Number(b)).map(week=>`<div class="planweek"><div class="planweektitle">WEEK ${week}</div>${groups[week].map(w=>`<div class="plansession"><div class="sessiondate">${w.date?new Date(w.date+'T00:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}):'Date TBD'}</div><div><b>${safeText(w.title||w.type||'Workout')}</b><div class="sessionmeta">${safeText(w.type||'Session')}${w.distanceKm?` · ${Number(w.distanceKm).toFixed(1)} km`:''}${w.pace?` · ${safeText(w.pace)}`:''}${w.notes?`<br>${safeText(w.notes)}`:''}</div></div><button class="btn" data-remove-workout="${safeText(w.id)}" aria-label="Remove workout">Remove</button></div>`).join('')}</div>`).join('');
+ $('planWorkoutList').querySelectorAll('[data-remove-workout]').forEach(btn=>btn.addEventListener('click',()=>{const p=activePlan();p.workouts=p.workouts.filter(w=>w.id!==btn.dataset.removeWorkout);savePlans();renderPlans()}));
+}
+function setActiveTab(tab){
+ const dashboard=tab==='dashboard';$('dashboardTabView').style.display=dashboard?'block':'none';$('plansTabView').style.display=dashboard?'none':'block';
+ $('dashboardTabBtn').classList.toggle('active',dashboard);$('plansTabBtn').classList.toggle('active',!dashboard);
+ if(!dashboard)renderPlans();
+}
+$('dashboardTabBtn').addEventListener('click',()=>setActiveTab('dashboard'));
+$('plansTabBtn').addEventListener('click',()=>setActiveTab('plans'));
+$('newPlanBtn').addEventListener('click',()=>{$('planCreatePanel').style.display='block';$('newPlanStart').value=new Date().toISOString().slice(0,10)});
+$('cancelPlanCreateBtn').addEventListener('click',()=>$('planCreatePanel').style.display='none');
+$('createPlanBtn').addEventListener('click',()=>{
+ const name=$('newPlanName').value.trim(),startDate=$('newPlanStart').value;
+ if(!name){$('newPlanName').focus();return}
+ const p={id:'plan-'+Date.now(),name,startDate,createdAt:new Date().toISOString(),workouts:[]};
+ plans.push(p);activePlanId=p.id;savePlans();$('newPlanName').value='';$('planCreatePanel').style.display='none';renderPlans();
+});
+$('planPicker').addEventListener('change',()=>{activePlanId=$('planPicker').value;savePlans();renderPlans()});
+$('addWorkoutBtn').addEventListener('click',()=>{
+ const p=activePlan();if(!p)return;
+ const title=$('workoutTitle').value.trim();if(!title){$('workoutStatus').textContent='Add a session name first.';return}
+ p.workouts.push({id:'workout-'+Date.now()+'-'+Math.random().toString(16).slice(2,7),week:Math.max(1,Number($('workoutWeek').value)||1),date:$('workoutDate').value,title,type:$('workoutType').value,distanceKm:Number($('workoutDistance').value)||0,pace:$('workoutPace').value.trim(),notes:$('workoutNotes').value.trim()});
+ savePlans();['workoutTitle','workoutDistance','workoutPace','workoutNotes'].forEach(id=>$(id).value='');$('workoutStatus').textContent='Workout added.';renderPlans();
+});
+$('deletePlanBtn').addEventListener('click',()=>{
+ if(!activePlan()||!confirm('Delete this training plan?'))return;
+ plans=plans.filter(p=>p.id!==activePlanId);activePlanId=plans[0]?.id||'';savePlans();renderPlans();
+});
+function downloadJson(filename,obj){
+ const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
+}
+$('downloadPlanTemplateBtn').addEventListener('click',()=>downloadJson('runledger-plan-template.json',{name:'My training plan',startDate:'2027-01-10',workouts:[{week:1,date:'2027-01-11',title:'Easy run',type:'Easy',distanceKm:5,pace:'Comfortable',notes:'Keep it relaxed.'}]}));
+$('exportPlanBtn').addEventListener('click',()=>{const p=activePlan();if(p)downloadJson((p.name||'runledger-plan').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.json',p)});
+$('planUpload').addEventListener('change',async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{
+  const data=JSON.parse(await file.text()),items=Array.isArray(data)?data:[data];
+  items.forEach(item=>{
+   if(!item||typeof item!=='object'||!Array.isArray(item.workouts))throw new Error('A plan must contain a workouts array.');
+   const workouts=item.workouts.map((w,i)=>({id:w.id||'uploaded-'+Date.now()+'-'+i,week:Math.max(1,Number(w.week)||1),date:w.date||'',title:String(w.title||w.session||w.name||'Workout'),type:String(w.type||'Other'),distanceKm:Number(w.distanceKm??w.distance??0)||0,pace:String(w.pace||w.targetPace||''),notes:String(w.notes||w.description||'')}));
+   plans.push({id:'plan-'+Date.now()+'-'+Math.random().toString(16).slice(2,7),name:String(item.name||file.name.replace(/\.json$/i,'')),startDate:item.startDate||'',createdAt:new Date().toISOString(),workouts});
+  });
+  activePlanId=plans[plans.length-1].id;savePlans();renderPlans();setActiveTab('plans');$('workoutStatus').textContent='Plan uploaded successfully.';
+ }catch(err){alert('Could not import this plan: '+err.message)}
+ e.target.value='';
+});
 
 function renderRecap(){
  const year=Number($('recapYear').value)||new Date().getFullYear();
@@ -215,6 +396,7 @@ function openRecap(){
 function closeRecap(){
  $('recapView').classList.remove('open');
  document.querySelector('main').querySelectorAll(':scope > :not(#recapView)').forEach(el=>el.style.display='');
+ setActiveTab('dashboard');
 }
 $('recapBtn').addEventListener('click',openRecap);
 $('backDashboardBtn').addEventListener('click',closeRecap);
@@ -222,7 +404,7 @@ $('recapYear').addEventListener('change',renderRecap);
 $('printRecapBtn').addEventListener('click',()=>window.print());
 
 $('demoBtn').addEventListener('click',()=>{const a=[];for(let i=0;i<32;i++){const d=new Date();d.setDate(d.getDate()-125+i*4);const km=[5,6.2,8,5.5,10,7,12,6,13][i%9],sp=390-i*1.1;a.push({startDate:d.toISOString(),distance:km,distanceUnit:'km',duration:km*sp/60,averageHeartRate:145+i%12,averageCadence:154+i%5,workoutType:'Running'})}const v=a.map(normalizeRecord).filter(Boolean);mergeRuns(v);render();$('exportBtn').disabled=false;setStatus('Demo activities merged into your saved history. Import your own file when ready.',true)});
-loadSaved();renderLastUpload();$('exportBtn').disabled=!allRuns.length;
+loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();$('exportBtn').disabled=!allRuns.length;
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Offline support unavailable',e)));
 </script>
 </body></html>
