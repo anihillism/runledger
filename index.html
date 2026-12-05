@@ -16,7 +16,7 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#1d3528 0,transparent 42%),var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
 header{border-bottom:1px solid var(--line);background:#101714eF;padding:20px max(18px,calc((100vw - 1260px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 .brand{font-size:23px;font-weight:850;letter-spacing:-.8px}.brand span{color:var(--green)}.sub{font-size:12px;color:var(--muted)}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:var(--panel2);color:var(--ink);font-weight:700;cursor:pointer}.btn.primary{background:var(--green);color:#0b1a10;border-color:var(--green)}.btn:disabled{opacity:.4}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.uploadtag{display:inline-flex;align-items:center;border:1px solid #34543e;background:#1a3323;color:#b5edc4;border-radius:20px;padding:7px 10px;font-size:10px;font-weight:750}.recapview{display:none;margin:18px 0 30px}.recapview.open{display:block}.recaphero{padding:24px;border:1px solid #34543e;border-radius:18px;background:linear-gradient(135deg,#193324,#171d26);margin-bottom:13px}.recaphero h2{font-size:30px;line-height:1.1;margin:7px 0}.recapmetrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.recapmetric{background:#131b17;border:1px solid var(--line);border-radius:13px;padding:13px}.recapmetric b{display:block;font-size:23px}.recapmetric span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}.monthbars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;gap:6px;height:150px;padding:12px 0}.monthbar{background:#8ce0a7;border-radius:5px 5px 0 0;min-height:3px;position:relative}.monthcol{display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;gap:5px}.monthcol small{font-size:9px;color:var(--muted)}.recapnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.recapnav select{max-width:130px}.btn{border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:var(--panel2);color:var(--ink);font-weight:700;cursor:pointer}.btn.primary{background:var(--green);color:#0b1a10;border-color:var(--green)}.btn:disabled{opacity:.4}
 main{max-width:1260px;margin:22px auto;padding:0 18px 48px}.topline{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:16px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;color:var(--green);font-weight:800}.h1{font-size:25px;letter-spacing:-.8px;font-weight:800;margin:3px 0}.muted{color:var(--muted)}.small{font-size:11px;color:var(--muted)}
 .importbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 15px;background:var(--panel);border:1px dashed #47634f;border-radius:13px;margin-bottom:14px}.importbar strong{display:block}.importbar input{max-width:240px;color:var(--muted);font-size:12px}.status{padding:10px 13px;border:1px solid #55462d;background:#2b2418;color:#f2d5a5;border-radius:10px;margin-bottom:15px;font-size:12px}.status.good{border-color:#315c3f;background:#14291c;color:#b5edc4}
 .race{display:grid;grid-template-columns:1.35fr 1fr;gap:13px;margin-bottom:14px}.racebox,.racegoal,.card,.panel{background:linear-gradient(145deg,#17221c,#111815);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 10px 30px #0002}.racebox{padding:19px;display:flex;justify-content:space-between;align-items:center;gap:15px}.racebox h2{font-size:17px;margin:4px 0}.count{font-size:42px;font-weight:850;letter-spacing:-2px;color:var(--green);line-height:1}.countlabel{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.racegoal{padding:18px}.goalrow{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:12px}.bar{height:7px;background:#29362e;border-radius:9px;overflow:hidden;margin-top:8px}.bar>i{display:block;height:100%;background:var(--green);border-radius:9px}
@@ -27,12 +27,12 @@ main{max-width:1260px;margin:22px auto;padding:0 18px 48px}.topline{display:flex
 .tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line)}th{font-size:9px;color:var(--muted);letter-spacing:.8px;text-transform:uppercase}tbody tr:last-child td{border:0}.pill{display:inline-block;border:1px solid #34543e;background:#1a3323;color:#b5edc4;border-radius:20px;padding:3px 7px;font-size:10px;font-weight:700}
 .pbrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.pbrow:last-child{border:0}.pbrow b{font-size:13px}.empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:12px}
 .footer{font-size:10px;color:var(--muted);line-height:1.7;margin-top:14px}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.two,.race{grid-template-columns:1fr}}
-@media(max-width:520px){main{padding:0 11px 35px}.grid{gap:8px}.card{padding:12px}.kvalue{font-size:23px}.panel{padding:13px}.racebox{padding:15px}.count{font-size:36px}.importbar input{max-width:100%}}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.two,.race{grid-template-columns:1fr}.recapmetrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){main{padding:0 11px 35px}.grid{gap:8px}.card{padding:12px}.kvalue{font-size:23px}.panel{padding:13px}.racebox{padding:15px}.count{font-size:36px}.importbar input{max-width:100%}.recaphero h2{font-size:25px}.monthbars{gap:3px}}@media print{body{background:#fff;color:#111}.recapview{display:block!important}.recapview .panel,.recapmetric,.recaphero{break-inside:avoid;background:#fff;color:#111;border-color:#bbb}.recapview .small,.recapview .eyebrow,.recapmetric span,.monthcol small{color:#444}.recapnav,#recapBtn,header,main>#*{display:none!important}#recapView{display:block!important}.recapview .two{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header><div><div class="brand">Run<span>Ledger</span></div><div class="sub">Training intelligence · personal running log</div></div><div class="actions"><button class="btn" id="demoBtn">Demo data</button><button class="btn primary" id="exportBtn" disabled>Export backup</button></div></header>
+<header><div><div class="brand">Run<span>Ledger</span></div><div class="sub">Training intelligence · personal running log</div></div><div class="actions"><span class="uploadtag" id="lastUploadTag">Last upload · none yet</span><button class="btn" id="recapBtn">Year recap ↗</button><button class="btn" id="demoBtn">Demo data</button><button class="btn primary" id="exportBtn" disabled>Export backup</button></div></header>
 <main>
  <div class="topline"><div><div class="eyebrow">Performance overview</div><div class="h1">Your running dashboard</div><div class="small" id="updatedLabel">Import your activity history to get started</div></div><label class="small">View period&nbsp; <select id="range" class="btn"><option value="all">All time</option><option value="365">12 months</option><option value="90">90 days</option><option value="28">28 days</option></select></label></div>
  <div class="importbar"><div style="font-size:22px">↥</div><div style="flex:1"><strong>Import Apple Health workouts</strong><span class="small">XML export or compatible JSON · imports merge with existing runs</span></div><input id="fileInput" type="file" accept=".json,.xml,application/json,text/xml,application/xml"></div>
@@ -61,9 +61,26 @@ main{max-width:1260px;margin:22px auto;padding:0 18px 48px}.topline{display:flex
  </div>
  <section class="panel"><div class="panelhead"><div><h2>Recent runs</h2><p>Newest activities first · latest 30</p></div><span class="pill" id="runBadge">0 RUNS</span></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Distance</th><th>Duration</th><th>Pace</th><th>Avg HR</th><th>Cadence</th><th>Elevation</th></tr></thead><tbody id="runRows"><tr><td colspan="7" class="empty">Import workouts to see your run history.</td></tr></tbody></table></div></section>
  <div class="footer">Your activity data is processed locally in this browser and is not uploaded. Imports merge with saved activities using date, distance and duration matching to avoid duplicates. Keep regular JSON backups. Browser storage is device-specific and does not sync between devices. Apple Health XML generally provides workout date, distance and duration; heart rate and cadence are shown when present in the source. Training signals are descriptive, not medical advice or a proprietary training-load score.</div>
+
+ <section class="recapview" id="recapView">
+  <div class="recapnav"><button class="btn" id="backDashboardBtn">← Dashboard</button><span class="eyebrow">Your year in running</span><label class="small">Year&nbsp; <select id="recapYear" class="btn"></select></label><button class="btn primary" id="printRecapBtn">Print / Save PDF</button></div>
+  <div class="recaphero"><div class="eyebrow">RunLedger · Year in motion</div><h2 id="recapTitle">Your running year</h2><div class="small" id="recapSubtitle">A look back at the miles, moments and consistency.</div></div>
+  <div class="recapmetrics">
+   <div class="recapmetric"><b id="recapDistance">—</b><span>Distance</span></div>
+   <div class="recapmetric"><b id="recapRuns">—</b><span>Runs</span></div>
+   <div class="recapmetric"><b id="recapHours">—</b><span>Hours moving</span></div>
+   <div class="recapmetric"><b id="recapPace">—</b><span>Weighted pace</span></div>
+  </div>
+  <div class="two">
+   <section class="panel"><div class="panelhead"><div><h2>Your year, month by month</h2><p>Distance recorded in each month</p></div></div><div class="monthbars" id="recapMonths"></div><div class="small" id="recapBestMonth"></div></section>
+   <section class="panel"><div class="panelhead"><div><h2>Standout moments</h2><p>The runs that shaped the year</p></div></div><div class="pbrow"><span>Longest run</span><b id="recapLongest">—</b></div><div class="pbrow"><span>Fastest average pace</span><b id="recapFastest">—</b></div><div class="pbrow"><span>Average recorded HR</span><b id="recapHR">—</b></div><div class="pbrow"><span>Most active weekday</span><b id="recapWeekday">—</b></div></section>
+  </div>
+  <div class="recaphero"><div class="eyebrow">The important bit</div><h2>You showed up.</h2><div class="small" id="recapClosing">Every run counts. Here's to the next chapter.</div></div>
+ </section>
+
 </main>
 <script>
-const $=id=>document.getElementById(id), STORAGE_KEY='runledger_workouts_v1';
+const $=id=>document.getElementById(id), STORAGE_KEY='runledger_workouts_v1', LAST_IMPORT_KEY='runledger_last_import_v1';
 let allRuns=[];
 const num=v=>{if(v===null||v===undefined||v==='')return null;const n=Number(v);return Number.isFinite(n)?n:null};
 function pick(o,keys){for(const k of keys)if(o&&o[k]!==undefined&&o[k]!==null)return o[k];return null}
@@ -107,6 +124,8 @@ function mergeRuns(incoming){
 function saveRuns(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(allRuns))}catch(e){setStatus('Browser storage is full or unavailable. Export a backup and free some space.',false)}}
 function loadSaved(){try{const a=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');if(Array.isArray(a)){allRuns=a.filter(r=>r&&r.date&&num(r.distance)>0&&num(r.duration)>0);render();if(allRuns.length){setStatus(`Restored ${allRuns.length} saved activities from this device.`,true);$('exportBtn').disabled=false}}}catch(e){console.warn(e)}}
 function setStatus(s,good){$('status').textContent=s;$('status').className='status'+(good?' good':'')}
+function markImported(){localStorage.setItem(LAST_IMPORT_KEY,new Date().toISOString());renderLastUpload()}
+function renderLastUpload(){const v=localStorage.getItem(LAST_IMPORT_KEY);$('lastUploadTag').textContent='Last upload · '+(v?new Date(v).toLocaleString():'none yet')}
 function parseXML(txt){
  const doc=new DOMParser().parseFromString(txt,'application/xml');if(doc.querySelector('parsererror'))throw Error('Could not parse this XML file.');
  const out=[];for(const w of doc.getElementsByTagName('Workout')){
@@ -122,7 +141,7 @@ function importObject(obj){
  let records=findRecords(obj);if(!records.length&&obj&&typeof obj==='object'&&pick(obj,['startDate','start_date','startTime','date','start']))records=[obj];
  const valid=records.map(normalizeRecord).filter(Boolean);if(!valid.length)throw Error('No usable running workouts found. Expected running records with date, distance and duration.');
  const before=allRuns.length;mergeRuns(valid);const added=allRuns.length-before;
- render();$('exportBtn').disabled=false;setStatus(`Import complete: ${valid.length} records read, ${added} new activities added, ${valid.length-added} duplicates matched. Total saved: ${allRuns.length}.`,true);
+ render();markImported();$('exportBtn').disabled=false;setStatus(`Import complete: ${valid.length} records read, ${added} new activities added, ${valid.length-added} duplicates matched. Total saved: ${allRuns.length}.`,true);
 }
 $('fileInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const txt=await f.text();importObject(f.name.toLowerCase().endsWith('.xml')?parseXML(txt):JSON.parse(txt))}catch(err){setStatus(err.message||'Could not read that file.',false)}e.target.value=''});
 $('range').addEventListener('change',render);
@@ -156,8 +175,54 @@ function render(){
  $('runRows').innerHTML=rs.slice().reverse().slice(0,30).map(r=>`<tr><td>${new Date(r.date).toLocaleDateString()}</td><td><b>${r.distance.toFixed(2)} km</b></td><td>${duration(r.duration)}</td><td>${pace(r.duration/r.distance)}/km</td><td>${r.hr?Math.round(r.hr)+' bpm':'—'}</td><td>${r.cad?Math.round(r.cad)+' spm':'—'}</td><td>${r.elev?Math.round(r.elev)+' m':'—'}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">No activities in this period.</td></tr>';
  $('runBadge').textContent=rs.length+' RUNS';$('updatedLabel').textContent=allRuns.length?`${allRuns.length} activities saved on this device`:'Import your activity history to get started';
 }
+
+function renderRecap(){
+ const year=Number($('recapYear').value)||new Date().getFullYear();
+ const rs=allRuns.filter(r=>new Date(r.date).getFullYear()===year);
+ const total=sumDist(rs),secs=rs.reduce((a,r)=>a+r.duration,0),hrs=secs/3600;
+ $('recapTitle').textContent=`${year}: your year in running`;
+ $('recapSubtitle').textContent=rs.length?`${rs.length} recorded runs · ${rs.length?new Date(Math.min(...rs.map(r=>new Date(r.date).getTime()))).toLocaleDateString(undefined,{month:'short',day:'numeric'}):''} to ${new Date(Math.max(...rs.map(r=>new Date(r.date).getTime()))).toLocaleDateString(undefined,{month:'short',day:'numeric'})}`:'No runs recorded for this year yet.';
+ $('recapDistance').textContent=total.toFixed(1)+' km';
+ $('recapRuns').textContent=rs.length;
+ $('recapHours').textContent=hrs.toFixed(1)+'h';
+ $('recapPace').textContent=total?pace(secs/total)+'/km':'—';
+ const months=Array.from({length:12},(_,i)=>rs.filter(r=>new Date(r.date).getMonth()===i));
+ const vals=months.map(sumDist),max=Math.max(1,...vals);
+ $('recapMonths').innerHTML=vals.map((v,i)=>`<div class="monthcol"><div class="monthbar" style="height:${Math.max(3,v/max*105)}px;width:100%" title="${v.toFixed(1)} km"></div><small>${new Date(2020,i,1).toLocaleDateString(undefined,{month:'narrow'})}</small></div>`).join('');
+ const best=vals.indexOf(Math.max(...vals));
+ $('recapBestMonth').textContent=rs.length?`Biggest month: ${new Date(2020,best,1).toLocaleDateString(undefined,{month:'long'})} · ${vals[best].toFixed(1)} km · ${months[best].length} runs`:'Import workouts to reveal your monthly highlights.';
+ const longest=rs.reduce((a,r)=>r.distance>a.distance?r:a,{distance:0});
+ $('recapLongest').textContent=longest.distance?`${longest.distance.toFixed(2)} km · ${new Date(longest.date).toLocaleDateString()}`:'—';
+ const fastest=rs.filter(r=>r.distance>0&&r.duration>0).sort((a,b)=>a.duration/a.distance-b.duration/b.distance)[0];
+ $('recapFastest').textContent=fastest?`${pace(fastest.duration/fastest.distance)}/km · ${fastest.distance.toFixed(2)} km · ${new Date(fastest.date).toLocaleDateString()}`:'—';
+ const hrsData=rs.map(r=>r.hr).filter(x=>x>0);
+ $('recapHR').textContent=hrsData.length?`${Math.round(hrsData.reduce((a,b)=>a+b,0)/hrsData.length)} bpm`:'Not recorded';
+ const weekdays=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+ const counts=weekdays.map((d,i)=>rs.filter(r=>new Date(r.date).getDay()===i).length);
+ const wd=counts.indexOf(Math.max(...counts));
+ $('recapWeekday').textContent=rs.length?`${weekdays[wd]} · ${counts[wd]} runs`:'—';
+ $('recapClosing').textContent=rs.length?`${total.toFixed(1)} km across ${rs.length} runs. Consistency is built one outing at a time.`:'Your next run can start the story.';
+}
+function openRecap(){
+ const years=[...new Set(allRuns.map(r=>new Date(r.date).getFullYear()))].sort((a,b)=>b-a);
+ if(!years.length)years.push(new Date().getFullYear());
+ $('recapYear').innerHTML=years.map(y=>`<option value="${y}">${y}</option>`).join('');
+ $('recapView').classList.add('open');
+ document.querySelector('main').querySelectorAll(':scope > :not(#recapView)').forEach(el=>el.style.display='none');
+ renderRecap();
+ window.scrollTo(0,0);
+}
+function closeRecap(){
+ $('recapView').classList.remove('open');
+ document.querySelector('main').querySelectorAll(':scope > :not(#recapView)').forEach(el=>el.style.display='');
+}
+$('recapBtn').addEventListener('click',openRecap);
+$('backDashboardBtn').addEventListener('click',closeRecap);
+$('recapYear').addEventListener('change',renderRecap);
+$('printRecapBtn').addEventListener('click',()=>window.print());
+
 $('demoBtn').addEventListener('click',()=>{const a=[];for(let i=0;i<32;i++){const d=new Date();d.setDate(d.getDate()-125+i*4);const km=[5,6.2,8,5.5,10,7,12,6,13][i%9],sp=390-i*1.1;a.push({startDate:d.toISOString(),distance:km,distanceUnit:'km',duration:km*sp/60,averageHeartRate:145+i%12,averageCadence:154+i%5,workoutType:'Running'})}const v=a.map(normalizeRecord).filter(Boolean);mergeRuns(v);render();$('exportBtn').disabled=false;setStatus('Demo activities merged into your saved history. Import your own file when ready.',true)});
-loadSaved();$('exportBtn').disabled=!allRuns.length;
+loadSaved();renderLastUpload();$('exportBtn').disabled=!allRuns.length;
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Offline support unavailable',e)));
 </script>
 </body></html>
