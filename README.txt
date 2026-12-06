@@ -3,7 +3,10 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v15):
+New in this version (v16):
+- Switching tabs scrolls to the top and pages are at least screen height, so the bottom tab bar stays put on short tabs like Shoes.
+
+v15 changes:
 - Race predictor (Pace tab): Riegel estimate from the last N runs, or last N of a type; exclude runs; shows time range, pace, km/h and mph.
 - Run types: tag a run (tap it on the Dashboard) or let it inherit the type of the plan session it matches (same day, at least 80% of planned distance). Race sessions use the Race type.
 - Shoes: assign unassigned runs to a pair by date range (new or existing pair), pick shoes when logging a run manually, and see shoes/type under each run's distance.
