@@ -3,7 +3,10 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v16):
+New in this version (v17):
+- App layout rebuilt as a fixed screen: the page scrolls inside a container and the tab bar is a fixed part of the layout, so it stays at the bottom on every tab. The header now scrolls away with the content.
+
+v16 changes:
 - Switching tabs scrolls to the top and pages are at least screen height, so the bottom tab bar stays put on short tabs like Shoes.
 
 v15 changes:
