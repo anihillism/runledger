@@ -3,7 +3,14 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v22):
+New in this version (v24):
+- Targets on the Personal bests card: tap a distance to set a target time (or use the time implied by a Race / time-trial session in your plan). Shows needed pace with km/h and mph, predicted vs target (on the line = within 1.5%), actual best gap, and an 8-week trend. Targets are included in backups.
+
+v23 changes:
+- Personal bests card now shows Actual best (fastest run within 3% of the distance, or the fastest whole-km stretch inside a longer run when the export has split data) next to Predicted now (Riegel from your best 3 runs in the last 8 weeks).
+- Per-km splits are now kept from the Vitalina export when present. Re-import a file to add them to runs already saved.
+
+v22 changes:
 - Shoes: 'default pair' replaced by a Make active / Active toggle beside each pair (tap Active again to switch off). New imports and manual runs go to the active pair.
 - Restoring a backup no longer assigns unassigned runs to the active pair.
 - Shoe edit sheet: 'Unassign all' to clear a pair's runs, then reassign by date range.
