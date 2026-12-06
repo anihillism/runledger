@@ -79,7 +79,7 @@ select.btn{font-size:16px}
 .addbox[open]>summary{border-bottom:.5px solid var(--line);margin-bottom:12px}
 .addbox[open]{padding-bottom:14px}
 .nextcard{margin:12px 0;padding:16px}.nexttitle{font-size:20px;font-weight:700;letter-spacing:-.4px;margin:2px 0}
-.matchrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:.5px solid var(--line);font-size:13px}.storagenote{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;padding:12px 14px;background:var(--panel);border-radius:var(--radius);font-size:14px}.storagenote span{display:block;color:var(--muted);font-size:12px;margin-top:2px}.storagenote.warn{box-shadow:inset 0 0 0 1px #ff9f0a66}.storagenote.warn b{color:#ff9f0a}.storagenote .btn{flex:none}.convgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.convgrid label{font-size:12px;color:var(--muted);font-weight:600}.convgrid .field{display:block;width:100%;margin-top:6px;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;min-height:52px}#paceTabView .panel{margin-top:12px}.cvrow{padding:10px 0;border-top:.5px solid var(--line);font-size:14px}.cvrow>span:first-child{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.reftable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.reftable th{text-align:left;font-size:11px;color:var(--muted);font-weight:600;padding:6px 4px}.reftable td{padding:11px 4px;border-top:.5px solid var(--line);font-size:15px}.reftable tbody tr{cursor:pointer}.reftable tbody tr:active{background:#2c2c2e}.pastebar{margin:8px 0}.pastebar .btn{width:100%;min-height:46px}#pasteBox{margin:8px 0}#pasteBox textarea{width:100%;font-size:16px;min-height:100px}#pasteBox .btn{margin-top:8px}body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#000;z-index:40;pointer-events:none}
+.matchrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:.5px solid var(--line);font-size:13px}.storagenote{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;padding:12px 14px;background:var(--panel);border-radius:var(--radius);font-size:14px}.storagenote span{display:block;color:var(--muted);font-size:12px;margin-top:2px}.storagenote.warn{box-shadow:inset 0 0 0 1px #ff9f0a66}.storagenote.warn b{color:#ff9f0a}.storagenote .btn{flex:none}.convgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.convgrid label{font-size:12px;color:var(--muted);font-weight:600}.convgrid .field{display:block;width:100%;margin-top:6px;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;min-height:52px}#paceTabView .panel{margin-top:12px}.cvrow{padding:10px 0;border-top:.5px solid var(--line);font-size:14px}.cvrow>span:first-child{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.reftable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.reftable th{text-align:left;font-size:11px;color:var(--muted);font-weight:600;padding:6px 4px}.reftable td{padding:11px 4px;border-top:.5px solid var(--line);font-size:15px}.reftable tbody tr{cursor:pointer}.reftable tbody tr:active{background:#2c2c2e}.pastebar{margin:8px 0}.pastebar .btn{width:100%;min-height:46px}#pasteBox{margin:8px 0}#pasteBox textarea{width:100%;font-size:16px;min-height:100px}#pasteBox .btn{margin-top:8px}body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#000;z-index:40;pointer-events:none}header{background:#000;-webkit-backdrop-filter:none;backdrop-filter:none}body::before{display:none}.sheetwrap{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}.sheet{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:#1c1c1e;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}.sheet h2{margin:0 0 12px}.sheetlabel{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:10px}.sheetlabel .field{display:block;width:100%;margin-top:5px}.btn.danger{color:#ff453a}.plansession.overdue .sessiondate{color:#ff9f0a}#runRows tr{cursor:pointer}.prrow{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:13px}.prrow span{flex:1}.prrow input{width:20px;height:20px;accent-color:var(--green);flex:none}
 </style>
 </head>
 <body>
@@ -89,8 +89,9 @@ select.btn{font-size:16px}
 
  <nav class="tabbar" aria-label="RunLedger sections">
   <button class="tabbtn active" id="dashboardTabBtn">Dashboard</button>
-  <button class="tabbtn" id="plansTabBtn">Training plans</button>
+  <button class="tabbtn" id="plansTabBtn">Plans</button>
   <button class="tabbtn" id="paceTabBtn">Pace</button>
+  <button class="tabbtn" id="shoesTabBtn">Shoes</button>
  </nav>
  <section id="dashboardTabView">
  <div class="importbar"><div style="font-size:22px">↥</div><div style="flex:1"><strong>Import Apple Health workouts</strong><span class="small">XML export or compatible JSON · imports merge with existing runs</span></div><input id="fileInput" type="file" accept=".json,.xml,application/json,text/xml,application/xml"></div>
@@ -98,7 +99,7 @@ select.btn{font-size:16px}
  <div id="pasteBox" style="display:none"><textarea class="field" id="pasteText" rows="4" placeholder="Paste JSON here"></textarea><button class="btn" id="pasteGo">Import pasted JSON</button></div>
  <div id="storageNote" class="storagenote"></div>
  <div class="panel nextcard" id="nextCard" style="display:none"></div>
- <details class="addbox" id="logRunBox"><summary>Log a run manually (e.g. treadmill)</summary><div class="settingsgrid"><label>Date<input class="field" id="lrDate" type="date"></label><label>Time (minutes)<input class="field" id="lrMin" type="number" min="1" step="0.1"></label><label>Distance (km)<input class="field" id="lrDist" type="number" min="0" step="0.01"></label><label>or speed (km/h)<input class="field" id="lrSpeed" type="number" min="0" step="0.1"></label></div><div class="formactions"><button class="btn primary" id="lrBtn">Save run</button><span class="small" id="lrOut"></span></div></details>
+ <details class="addbox" id="logRunBox"><summary>Log a run manually (e.g. treadmill)</summary><div class="settingsgrid"><label>Date<input class="field" id="lrDate" type="date"></label><label>Time (minutes)<input class="field" id="lrMin" type="number" min="1" step="0.1"></label><label>Distance (km)<input class="field" id="lrDist" type="number" min="0" step="0.01"></label><label>or speed (km/h)<input class="field" id="lrSpeed" type="number" min="0" step="0.1"></label></div><label style="display:block;margin-top:10px;font-size:12px;color:var(--muted);font-weight:600">Shoes<select class="field" id="lrShoe" style="display:block;width:100%;margin-top:5px"></select></label><div class="formactions"><button class="btn primary" id="lrBtn">Save run</button><span class="small" id="lrOut"></span></div></details>
  <div id="status" class="status">No activity loaded yet. Choose your Apple Health export file, .</div>
  <section class="race">
   <div class="racebox"><div><div class="eyebrow" id="raceEyebrow">Next goal</div><h2 id="raceNameDisplay">Half marathon</h2><div class="small" id="raceMetaDisplay">Choose your target and date in Goal settings.</div></div><div style="text-align:right"><div class="count" id="countdown">—</div><div class="countlabel" id="countLabel">days to goal</div></div></div>
@@ -138,6 +139,11 @@ select.btn{font-size:16px}
 
 
  </section>
+ <section id="shoesTabView" style="display:none">
+  <div class="panel"><div class="panelhead"><div><h2>Shoes</h2><p>Each run counts toward the pair assigned to it. New runs go to your default pair.</p></div><button class="btn primary" id="addShoeBtn">Add shoes</button></div>
+   <div class="small" id="shoeAlert" style="color:#ff9f0a;margin-bottom:8px"></div>
+   <table class="reftable"><thead><tr><th>Pair</th><th>Used</th><th>Limit</th></tr></thead><tbody id="shoeRows"></tbody></table><div class="small" id="shoeEmpty" style="margin-top:10px"></div></div>
+ </section>
  <section id="paceTabView" style="display:none">
   <div class="panel"><div class="panelhead"><div><h2>Pace converter</h2><p>Type in any box and the others update. Pace accepts 6:00, 6'00" or just 600.</p></div></div>
    <div class="convgrid">
@@ -148,6 +154,13 @@ select.btn{font-size:16px}
    </div>
    <div class="small" id="cvNote" style="margin-top:10px"></div>
   </div>
+  <div class="panel" id="predPanel"><div class="panelhead"><div><h2>Race predictor</h2><p>Estimated from recent runs with Riegel's formula. Tempo, interval and race efforts predict best; easy and long runs read slow.</p></div></div>
+   <div class="convgrid">
+    <label>Race distance<select class="field" id="prTarget"><option value="5">5K</option><option value="10" selected>10K</option><option value="21.0975">Half marathon</option><option value="42.195">Marathon</option><option value="goal">My goal distance</option></select></label>
+    <label>Use<select class="field" id="prBasis"><option value="any">Last runs</option><option value="type">Last runs of a type</option></select></label>
+    <label>How many<input class="field" id="prN" type="number" min="1" max="20" value="5"></label>
+    <label>Type<select class="field" id="prType"></select></label>
+   </div><div id="prOut" style="margin-top:12px"></div></div>
   <div class="panel"><div class="panelhead"><div><h2>Nearest treadmill settings</h2><p>Treadmills step in 0.1, so this shows the pace each setting really gives.</p></div></div><div id="cvNearest"><div class="small">Enter a pace or speed above.</div></div></div>
   <div class="panel"><div class="panelhead"><div><h2>Quick reference</h2><p>Tap a row to load it into the converter.</p></div></div>
    <table class="reftable"><thead><tr><th>min/km</th><th>km/h</th><th>mph</th><th>min/mile</th></tr></thead><tbody id="cvRef"></tbody></table></div>
@@ -170,7 +183,7 @@ select.btn{font-size:16px}
    <div class="formactions"><button class="btn primary" id="createPlanBtn">Create plan</button><button class="btn" id="cancelPlanCreateBtn">Cancel</button></div>
   </div>
   <div class="panel" id="planWorkspace">
-   <div class="panelhead"><div><h2 id="activePlanName">No plan selected</h2><p id="activePlanSummary">Create a plan or upload a JSON plan file to get started.</p></div><div class="planactions"><select class="field" id="planPicker" aria-label="Choose plan"><option value="">No plans yet</option></select><button class="btn" id="icsBtn" disabled>Add to Calendar</button><button class="btn" id="exportPlanBtn" disabled>Export plan</button><button class="btn" id="deletePlanBtn" disabled>Delete</button></div></div>
+   <div class="panelhead"><div><h2 id="activePlanName">No plan selected</h2><p id="activePlanSummary">Create a plan or upload a JSON plan file to get started.</p></div><div class="planactions"><select class="field" id="planPicker" aria-label="Choose plan"><option value="">No plans yet</option></select><button class="btn" id="shiftBtn" disabled>Shift dates</button><button class="btn" id="icsBtn" disabled>Add to Calendar</button><button class="btn" id="exportPlanBtn" disabled>Export plan</button><button class="btn" id="deletePlanBtn" disabled>Delete</button></div></div>
    <div id="emptyPlanState" class="emptyplan">No training plan yet. Create one or upload a plan to add your schedule here.</div>
    <div id="planEditor" style="display:none">
     <details class="addbox"><summary>Add a workout to this plan</summary>
@@ -178,7 +191,7 @@ select.btn{font-size:16px}
      <label>Week<input class="field" id="workoutWeek" type="number" min="1" value="1"></label>
      <label>Date<input class="field" id="workoutDate" type="date"></label>
      <label>Session<input class="field" id="workoutTitle" placeholder="e.g. Easy run"></label>
-     <label>Type<select class="field" id="workoutType"><option>Easy</option><option>Long run</option><option>Intervals</option><option>Tempo</option><option>Recovery</option><option>Strength</option><option>Rest</option><option>Other</option></select></label>
+     <label>Type<select class="field" id="workoutType"><option>Easy</option><option>Long run</option><option>Intervals</option><option>Tempo</option><option>Recovery</option><option>Strength</option><option>Rest</option><option>Race</option><option>Other</option></select></label>
      <label>Distance (km)<input class="field" id="workoutDistance" type="number" min="0" step="0.1" placeholder="e.g. 8"></label>
      <label>Target pace<input class="field" id="workoutPace" placeholder="e.g. 6:30–6:50/km"></label>
      <label class="widefield">Notes<input class="field" id="workoutNotes" placeholder="Effort, reps, recovery, or other instructions"></label>
@@ -208,6 +221,7 @@ select.btn{font-size:16px}
  </section>
 
 </main>
+<div id="sheet" class="sheetwrap" style="display:none"><div class="sheet"><h2 id="sheetTitle"></h2><div id="sheetBody"></div><div class="small" id="sheetErr" style="color:#ff453a;margin-top:8px"></div><div class="formactions"><button class="btn primary" id="sheetSave">Save</button><button class="btn" id="sheetCancel">Cancel</button><button class="btn danger" id="sheetDelete">Delete</button></div></div></div>
 <script>
 const $=id=>document.getElementById(id), STORAGE_KEY='runledger_workouts_v1', LAST_IMPORT_KEY='runledger_last_import_v1', GOAL_KEY='runledger_goal_v1', PLANS_KEY='runledger_plans_v1', ACTIVE_PLAN_KEY='runledger_active_plan_v1';
 let allRuns=[];
@@ -235,7 +249,7 @@ function normalizeRecord(r){
  const cad=num(pick(r,['averageCadence','avgCadence','avg_cadence','cadence']));
  const elev=num(pick(r,['elevationGain','totalElevationGain','elevation','elevation_gain','totalAscent']));
  const calories=num(pick(r,['totalEnergyBurned','activeEnergyBurned','calories','activeCalories','energy']));
- return {date:start.toISOString(),distance:dist,duration:dur,hr,cad,elev,calories,name:pick(r,['workoutType','activityType','type','name'])||'Running'};
+ return {date:start.toISOString(),distance:dist,duration:dur,hr,cad,elev,calories,name:pick(r,['workoutType','activityType','type','name'])||'Running',...(r.shoe?{shoe:String(r.shoe)}:{}),...(r.tag?{tag:String(r.tag)}:{}),...(r.k0?{k0:String(r.k0)}:{})};
 }
 function findRecords(root){
  if(Array.isArray(root))return root;if(!root||typeof root!=='object')return[];
@@ -247,7 +261,7 @@ function findRecords(root){
 function recordKey(r){return `${new Date(r.date).toISOString().slice(0,19)}|${r.distance.toFixed(3)}|${Math.round(r.duration)}`}
 function mergeRuns(incoming){
  const map=new Map(allRuns.map(r=>[recordKey(r),r]));
- for(const r of incoming){const k=recordKey(r),old=map.get(k);map.set(k,old?{...old,hr:old.hr??r.hr,cad:old.cad??r.cad,elev:old.elev??r.elev}:r)}
+ const blocked=new Set([...deletedKeys,...allRuns.map(x=>x.k0).filter(Boolean)]);for(const r of incoming){const k=recordKey(r),old=map.get(k);if(!old&&blocked.has(k))continue;map.set(k,old?{...old,hr:old.hr??r.hr,cad:old.cad??r.cad,elev:old.elev??r.elev,shoe:old.shoe||r.shoe||null}:{...r,shoe:r.shoe||shoeState.defaultId||null})}
  allRuns=[...map.values()].sort((a,b)=>new Date(a.date)-new Date(b.date));saveRuns();
 }
 function saveRuns(){try{safeSet(STORAGE_KEY,JSON.stringify(allRuns))}catch(e){setStatus('Browser storage is full or unavailable. Export a backup and free some space.',false)}}
@@ -274,7 +288,7 @@ function importObject(obj){
 }
 $('fileInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const txt=await f.text();importFile(f.name,txt)}catch(err){setStatus(err.message||'Could not read that file.',false)}e.target.value=''});
 $('range').addEventListener('change',render);
-function doBackup(){saveFile('runledger-backup.json',JSON.stringify({app:'runledger',version:2,workouts:allRuns,plans,activePlanId,goal},null,2),'application/json',()=>{safeSet(BACKUP_KEY,String(Date.now()));renderStorage()})}
+function doBackup(){saveFile('runledger-backup.json',JSON.stringify({app:'runledger',version:2,workouts:allRuns,plans,activePlanId,goal,shoes:shoeState,deleted:[...deletedKeys]},null,2),'application/json',()=>{safeSet(BACKUP_KEY,String(Date.now()));renderStorage()})}
 $('exportBtn').addEventListener('click',doBackup);
 function monday(d){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
 function weeksOf(rs){const m=new Map();rs.forEach(r=>{const k=ld(monday(new Date(r.date)));if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return [...m.entries()].sort((a,b)=>a[0].localeCompare(b[0]))}
@@ -301,7 +315,7 @@ function render(){
  $('insights').innerHTML=insight.map(x=>`<div class="insight"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
  const targets=[5,10,21.0975],p=targets.map(t=>{const c=allRuns.filter(r=>r.distance>=t).sort((a,b)=>a.duration/a.distance-b.duration/b.distance);return c[0]||null});
  $('pbs').innerHTML=targets.map((t,i)=>`<div class="pbrow"><span>${t===21.0975?'Half marathon':t+'K'}</span><b>${p[i]?pace(p[i].duration/p[i].distance)+'/km · '+duration(p[i].duration*t/p[i].distance):'Not recorded yet'}</b></div>`).join('');
- $('runRows').innerHTML=rs.slice().reverse().slice(0,30).map(r=>`<tr><td>${new Date(r.date).toLocaleDateString()}</td><td><b>${r.distance.toFixed(2)} km</b></td><td>${duration(r.duration)}</td><td>${pace(r.duration/r.distance)}/km</td><td>${r.hr?Math.round(r.hr)+' bpm':'—'}</td><td>${r.cad?Math.round(r.cad)+' spm':'—'}</td><td>${r.elev?Math.round(r.elev)+' m':'—'}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">No activities in this period.</td></tr>';
+ $('runRows').innerHTML=rs.slice().reverse().slice(0,30).map(r=>`<tr data-k="${recordKey(r)}"><td>${new Date(r.date).toLocaleDateString()}</td><td><b>${r.distance.toFixed(2)} km</b>${runBadges(r)}</td><td>${duration(r.duration)}</td><td>${pace(r.duration/r.distance)}/km</td><td>${r.hr?Math.round(r.hr)+' bpm':'—'}</td><td>${r.cad?Math.round(r.cad)+' spm':'—'}</td><td>${r.elev?Math.round(r.elev)+' m':'—'}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">No activities in this period.</td></tr>';
  $('runBadge').textContent=rs.length+' RUNS';$('updatedLabel').textContent=allRuns.length?`${allRuns.length} activities saved on this device`:'Import your activity history to get started';
 }
 
@@ -363,15 +377,15 @@ function renderPlans(){
  if(current)picker.value=current.id;
  $('activePlanName').textContent=current?current.name:'No plan selected';
  $('activePlanSummary').textContent=current?`${planDone(current)} of ${current.workouts.length} sessions completed · starts ${current.startDate?new Date(current.startDate+'T00:00:00').toLocaleDateString():'date not set'}`:'Create a plan or upload a JSON plan file to get started.';
- $('exportPlanBtn').disabled=!current;$('icsBtn').disabled=!current;$('deletePlanBtn').disabled=!current;
+ $('exportPlanBtn').disabled=!current;$('icsBtn').disabled=!current;$('shiftBtn').disabled=!current;$('deletePlanBtn').disabled=!current;
  $('emptyPlanState').style.display=current?'none':'block';$('planEditor').style.display=current?'block':'none';
  if(!current)return;
  const sorted=current.workouts.slice().sort((a,b)=>(a.week||1)-(b.week||1)||(a.date||'').localeCompare(b.date||''));
  const doneN=planDone(current);$('planWorkoutCount').textContent=`${doneN} of ${sorted.length} sessions completed`;$('planProgressBar').style.width=(sorted.length?Math.round(doneN/sorted.length*100):0)+'%';
  const groups={};sorted.forEach(w=>{const k=w.week||1;(groups[k]??=[]).push(w)});
- $('planWorkoutList').innerHTML=Object.keys(groups).sort((a,b)=>Number(a)-Number(b)).map(week=>`<div class="planweek"><div class="planweektitle">WEEK ${week}</div>${groups[week].map(w=>`<div class="plansession${w.done===true?' done':''}"><label class="sessiontick"><input type="checkbox" data-done-workout="${safeText(w.id)}" ${w.done===true?'checked':''} aria-label="Mark ${safeText(w.title||'workout')} complete"><span class="sessiondate">${w.date?new Date(w.date+'T00:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}):'Date TBD'}</span></label><div><b>${safeText(w.title||w.type||'Workout')}</b><div class="sessionmeta">${safeText(w.type||'Session')}${w.distanceKm?` · ${Number(w.distanceKm).toFixed(1)} km`:''}${w.pace?` · ${safeText(w.pace)}`:''}${paceToSpeeds(w.pace)?` · <span class="speed">${paceToSpeeds(w.pace)} treadmill</span>`:''}${w.notes?`<br>${safeText(w.notes)}`:''}</div></div><button class="btn" data-remove-workout="${safeText(w.id)}" aria-label="Remove workout">Remove</button></div>`).join('')}</div>`).join('');
+ $('planWorkoutList').innerHTML=Object.keys(groups).sort((a,b)=>Number(a)-Number(b)).map(week=>`<div class="planweek"><div class="planweektitle">WEEK ${week}</div>${groups[week].map(w=>`<div class="plansession${w.done===true?' done':''}${w.done!==true&&w.date&&w.date<ld(new Date())?' overdue':''}"><label class="sessiontick"><input type="checkbox" data-done-workout="${safeText(w.id)}" ${w.done===true?'checked':''} aria-label="Mark ${safeText(w.title||'workout')} complete"><span class="sessiondate">${w.date?new Date(w.date+'T00:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}):'Date TBD'}</span></label><div><b>${safeText(w.title||w.type||'Workout')}</b><div class="sessionmeta">${safeText(w.type||'Session')}${w.distanceKm?` · ${Number(w.distanceKm).toFixed(1)} km`:''}${w.pace?` · ${safeText(w.pace)}`:''}${paceToSpeeds(w.pace)?` · <span class="speed">${paceToSpeeds(w.pace)} treadmill</span>`:''}${w.notes?`<br>${safeText(w.notes)}`:''}</div></div><button class="btn" data-edit-workout="${safeText(w.id)}" aria-label="Edit session">Edit</button></div>`).join('')}</div>`).join('');
  $('planWorkoutList').querySelectorAll('[data-done-workout]').forEach(cb=>cb.addEventListener('change',()=>{const p=activePlan(),w=p&&p.workouts.find(x=>x.id===cb.dataset.doneWorkout);if(!w)return;if(cb.checked)w.done=true;else delete w.done;savePlans();renderPlans()}));
- $('planWorkoutList').querySelectorAll('[data-remove-workout]').forEach(btn=>btn.addEventListener('click',()=>{const p=activePlan();p.workouts=p.workouts.filter(w=>w.id!==btn.dataset.removeWorkout);savePlans();renderPlans()}));
+ $('planWorkoutList').querySelectorAll('[data-edit-workout]').forEach(btn=>btn.addEventListener('click',()=>openWorkoutSheet(btn.dataset.editWorkout)));
 }
 let activeTab='dashboard';
 function setActiveTab(tab){
@@ -380,12 +394,15 @@ function setActiveTab(tab){
  $('dashboardTabView').style.display=tab==='dashboard'?'block':'none';
  $('plansTabView').style.display=tab==='plans'?'block':'none';
  $('paceTabView').style.display=tab==='pace'?'block':'none';
- [['dashboard','dashboardTabBtn'],['plans','plansTabBtn'],['pace','paceTabBtn']].forEach(([t,id])=>$(id).classList.toggle('active',t===tab));
+ $('shoesTabView').style.display=tab==='shoes'?'block':'none';
+ [['dashboard','dashboardTabBtn'],['plans','plansTabBtn'],['pace','paceTabBtn'],['shoes','shoesTabBtn']].forEach(([t,id])=>$(id).classList.toggle('active',t===tab));
  if(tab==='plans')renderPlans();
+ if(tab==='pace')renderPredictor();
 }
 $('dashboardTabBtn').addEventListener('click',()=>setActiveTab('dashboard'));
 $('plansTabBtn').addEventListener('click',()=>setActiveTab('plans'));
 $('paceTabBtn').addEventListener('click',()=>setActiveTab('pace'));
+$('shoesTabBtn').addEventListener('click',()=>setActiveTab('shoes'));
 $('newPlanBtn').addEventListener('click',()=>{$('planCreatePanel').style.display='block';$('newPlanStart').value=ld(new Date())});
 $('cancelPlanCreateBtn').addEventListener('click',()=>$('planCreatePanel').style.display='none');
 $('createPlanBtn').addEventListener('click',()=>{
@@ -481,6 +498,8 @@ function restoreExtras(o){
  let did=false;if(!o||typeof o!=='object')return false;
  if(Array.isArray(o.plans)){o.plans.forEach(p=>{if(p&&p.id&&Array.isArray(p.workouts)){const i=plans.findIndex(x=>x.id===p.id);if(i>=0)plans[i]=p;else plans.push(p);did=true}});if(did){if(o.activePlanId&&plans.some(x=>x.id===o.activePlanId))activePlanId=o.activePlanId;else if(!activePlan())activePlanId=plans[0].id;savePlans();renderPlans()}}
  if(o.goal&&o.goal.date){goal={...DEFAULT_GOAL,...o.goal};safeSet(GOAL_KEY,JSON.stringify(goal));renderGoal();did=true}
+ if(o.shoes&&Array.isArray(o.shoes.list)){shoeState=o.shoes;saveShoes();renderShoes();did=true}
+ if(Array.isArray(o.deleted)){o.deleted.forEach(k=>deletedKeys.add(k));safeSet(DEL_KEY,JSON.stringify([...deletedKeys]))}
  return did;
 }
 function importFile(name,txt){
@@ -512,7 +531,7 @@ $('lrBtn').addEventListener('click',()=>{
  const d=$('lrDate').value,m=Number($('lrMin').value),sp=Number($('lrSpeed').value);let km=Number($('lrDist').value);
  if(!km&&sp>0&&m>0)km=sp*m/60;
  if(!d||!(m>0)||!(km>0)){$('lrOut').textContent='Enter a date, minutes, and a distance or speed.';return}
- mergeRuns([{date:new Date(d+'T12:00:00').toISOString(),distance:km,duration:m*60,hr:null,cad:null,elev:null,calories:null,name:'Running'}]);
+ mergeRuns([{date:new Date(d+'T12:00:00').toISOString(),distance:km,duration:m*60,hr:null,cad:null,elev:null,calories:null,name:'Running',shoe:$('lrShoe').value||null}]);
  render();renderNext();$('exportBtn').disabled=false;$('lrOut').textContent=`Saved \u00b7 ${km.toFixed(2)} km \u00b7 ${pace(m*60/km)}/km`;
 });
 
@@ -587,7 +606,121 @@ async function importClipboard(){
 }
 $('pasteBtn').addEventListener('click',importClipboard);
 $('pasteGo').addEventListener('click',()=>runPaste($('pasteText').value));
-loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();renderNext();renderStorage();$('lrDate').value=ld(new Date());if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();$('exportBtn').disabled=!allRuns.length;
+
+const SHOE_KEY='runledger_shoes_v1',DEL_KEY='runledger_deleted_v1';
+var shoeState={list:[],defaultId:''},deletedKeys=new Set();
+try{const a=JSON.parse(localStorage.getItem(SHOE_KEY)||'null');if(a&&Array.isArray(a.list))shoeState=a}catch(e){}
+try{deletedKeys=new Set(JSON.parse(localStorage.getItem(DEL_KEY)||'[]'))}catch(e){}
+function saveShoes(){safeSet(SHOE_KEY,JSON.stringify(shoeState))}
+let sheetSave=null,sheetDel=null,delArmed=false;
+function openSheet(title,fields,onSave,onDelete){
+ $('sheetTitle').textContent=title;
+ $('sheetBody').innerHTML=fields.map(f=>`<label class="sheetlabel">${f.label}${f.options?`<select class="field" id="sf_${f.id}">${f.options.map(o=>`<option value="${safeText(o[0])}"${o[0]===f.value?' selected':''}>${safeText(o[1])}</option>`).join('')}</select>`:`<input class="field" id="sf_${f.id}" type="${f.type||'text'}" ${f.step?`step="${f.step}"`:''} value="${safeText(f.value??'')}" ${f.ph?`placeholder="${safeText(f.ph)}"`:''}>`}</label>`).join('');
+ $('sheetErr').textContent='';$('sheetDelete').style.display=onDelete?'':'none';$('sheetDelete').textContent='Delete';delArmed=false;sheetDel=onDelete;
+ sheetSave=()=>{const v={};fields.forEach(f=>v[f.id]=$('sf_'+f.id).value.trim());const err=onSave(v);if(err){$('sheetErr').textContent=err;return}closeSheet()};
+ $('sheet').style.display='flex';
+}
+function closeSheet(){$('sheet').style.display='none'}
+$('sheetSave').addEventListener('click',()=>sheetSave&&sheetSave());
+$('sheetCancel').addEventListener('click',closeSheet);
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+$('sheetDelete').addEventListener('click',()=>{if(!delArmed){delArmed=true;$('sheetDelete').textContent='Tap again to delete';return}sheetDel();closeSheet()});
+
+function openRunSheet(key){
+ const r=allRuns.find(x=>recordKey(x)===key);if(!r)return;
+ const d=new Date(r.date),loc=ld(d)+'T'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+ openSheet('Edit run',[
+  {id:'when',label:'Date and time',type:'datetime-local',value:loc},
+  {id:'km',label:'Distance (km)',type:'number',step:'0.01',value:r.distance.toFixed(2)},
+  {id:'min',label:'Time (minutes)',type:'number',step:'0.01',value:(r.duration/60).toFixed(2)},
+  {id:'shoe',label:'Shoes',options:[['','None'],...shoeState.list.map(x=>[x.id,x.name])],value:r.shoe||''},
+  {id:'tag',label:'Run type',options:[['','Auto (from plan)'],...PTYPES.map(t=>[t,t])],value:r.tag||''}],
+ v=>{const km=Number(v.km),m=Number(v.min),dt=new Date(v.when);if(!(km>0&&km<=300&&m>0)||isNaN(dt))return 'Check the date, distance and time.';
+  const nr={...r,date:dt.toISOString(),distance:km,duration:m*60,shoe:v.shoe||null,tag:v.tag||null,k0:r.k0||key};
+  allRuns=allRuns.map(x=>x===r?nr:x).sort((a,b)=>new Date(a.date)-new Date(b.date));saveRuns();render();renderNext()},
+ ()=>{deletedKeys.add(key);if(r.k0)deletedKeys.add(r.k0);safeSet(DEL_KEY,JSON.stringify([...deletedKeys]));allRuns=allRuns.filter(x=>x!==r);saveRuns();render();renderNext()});
+}
+function openWorkoutSheet(id){
+ const p=activePlan(),w=p&&p.workouts.find(x=>x.id===id);if(!w)return;
+ openSheet('Edit session',[
+  {id:'title',label:'Title',value:w.title||''},
+  {id:'type',label:'Type',options:['Easy','Long run','Intervals','Tempo','Recovery','Race','Strength','Rest','Other'].map(t=>[t,t]),value:w.type||'Easy'},
+  {id:'date',label:'Date',type:'date',value:w.date||''},
+  {id:'km',label:'Distance (km)',type:'number',step:'0.1',value:w.distanceKm||''},
+  {id:'pace',label:'Pace target',value:w.pace||'',ph:'5:30\u20135:40/km'},
+  {id:'notes',label:'Notes',value:w.notes||''}],
+ v=>{if(!v.title)return 'Give the session a title.';Object.assign(w,{title:v.title,type:v.type,date:v.date,distanceKm:v.km?Number(v.km):0,pace:v.pace,notes:v.notes});savePlans();renderPlans()},
+ ()=>{p.workouts=p.workouts.filter(x=>x.id!==id);savePlans();renderPlans()});
+}
+$('shiftBtn').addEventListener('click',()=>{const p=activePlan();if(!p)return;
+ openSheet('Shift unfinished sessions',[{id:'days',label:'Move by this many days (negative = earlier)',type:'number',step:'1',value:'1'}],
+ v=>{const n=Math.round(Number(v.days));if(!n||Math.abs(n)>365)return 'Enter a whole number of days, not 0.';
+  p.workouts.forEach(w=>{if(w.done!==true&&w.date){const d=new Date(w.date+'T00:00:00');d.setDate(d.getDate()+n);w.date=ld(d)}});savePlans();renderPlans()})});
+
+function shoeKm(x){return (Number(x.startKm)||0)+allRuns.reduce((a,r)=>r.shoe===x.id?a+r.distance:a,0)}
+function renderShoes(){
+ const el=$('shoeRows');if(!el)return;
+ const ls=$('lrShoe');if(ls){const cur=ls.value;ls.innerHTML='<option value="">Default pair</option>'+shoeState.list.filter(q=>!q.retired).map(q=>`<option value="${safeText(q.id)}">${safeText(q.name)}</option>`).join('');ls.value=cur}
+ const hot=[];
+ el.innerHTML=shoeState.list.map(x=>{const km=shoeKm(x),lim=Number(x.limitKm)||700,pc=Math.min(100,km/lim*100),col=km>=lim?'#ff453a':km>=lim*.9?'#ff9f0a':'var(--green)';if(!x.retired&&km>=lim*.9)hot.push(`${x.name} is at ${Math.round(km/lim*100)}% of its ${lim} km limit.`);
+  return `<tr data-shoe="${safeText(x.id)}"><td><b>${safeText(x.name)}</b>${x.id===shoeState.defaultId?' <span class="small">\u00b7 default</span>':''}${x.retired?' <span class="small">\u00b7 retired</span>':''}<div class="bar" style="margin-top:6px"><i style="width:${pc}%;background:${col}"></i></div></td><td>${km.toFixed(0)} km</td><td>${lim} km</td></tr>`}).join('');
+ $('shoeAlert').textContent=hot.join(' ');
+ $('shoeEmpty').textContent=shoeState.list.length?'Tap a pair to edit it.':'No shoes yet. Add a pair to start tracking mileage.';
+ el.querySelectorAll('tr').forEach(tr=>tr.addEventListener('click',()=>openShoeSheet(tr.dataset.shoe)));
+}
+function openShoeSheet(id){
+ const x=id?shoeState.list.find(q=>q.id===id):null;
+ const f=[{id:'name',label:'Name',value:x?x.name:'',ph:'e.g. Nike Pegasus 41'},{id:'start',label:'Kilometres already on them',type:'number',step:'1',value:x?x.startKm||0:0},{id:'limit',label:'Retire after (km)',type:'number',step:'10',value:x?x.limitKm||700:700},{id:'def',label:'Default pair for new runs',options:[['no','No'],['yes','Yes']],value:(x&&x.id===shoeState.defaultId)||(!x&&!shoeState.list.length)?'yes':'no'}];
+ if(x)f.push({id:'ret',label:'Status',options:[['no','Active'],['yes','Retired']],value:x.retired?'yes':'no'});f.push({id:'from',label:'Assign my unassigned runs from (optional)',type:'date',value:''},{id:'to',label:'…up to (optional, blank = today)',type:'date',value:''});
+ openSheet(x?'Edit shoes':'Add shoes',f,v=>{
+  if(!v.name)return 'Enter a name.';const lim=Number(v.limit);if(!(lim>0))return 'Enter a retirement distance.';
+  const t=x||{id:'shoe-'+Date.now()+'-'+Math.random().toString(36).slice(2,6)};Object.assign(t,{name:v.name,startKm:Number(v.start)||0,limitKm:lim,retired:v.ret==='yes'});
+  if(!x)shoeState.list.push(t);if(v.from){const to=v.to||'9999';allRuns.forEach(r=>{const d=ld(r.date);if(!r.shoe&&d>=v.from&&d<=to)r.shoe=t.id});saveRuns()}
+  if(v.def==='yes')shoeState.defaultId=t.id;else if(shoeState.defaultId===t.id)shoeState.defaultId='';
+  saveShoes();render()},
+ x?()=>{shoeState.list=shoeState.list.filter(q=>q.id!==x.id);allRuns.forEach(r=>{if(r.shoe===x.id)r.shoe=null});if(shoeState.defaultId===x.id)shoeState.defaultId='';saveRuns();saveShoes();renderShoes()}:null);
+}
+$('addShoeBtn').addEventListener('click',()=>openShoeSheet(null));
+const _r2=render;render=function(){_r2.apply(this,arguments);$('runRows').querySelectorAll('tr[data-k]').forEach(tr=>tr.addEventListener('click',()=>openRunSheet(tr.dataset.k)));renderShoes();renderPredictor()};
+
+const PTYPES=['Tempo','Intervals','Race','Long run','Easy','Recovery','Other'],RIEGEL=1.06;
+let prExcl=new Set();
+function runType(r){
+ if(r.tag)return {t:r.tag,auto:false};
+ const day=ld(r.date);
+ for(const p of plans)for(const w of p.workouts){
+  if(w.date!==day||/rest|strength/i.test(w.type||'')||(w.distanceKm&&r.distance<w.distanceKm*.8))continue;
+  return {t:(w.type==='Race'||/time trial|race/i.test(w.title||''))?'Race':(w.type||'Other'),auto:true};
+ }
+ return {t:'',auto:false};
+}
+function runBadges(r){
+ const sh=shoeState.list.find(x=>x.id===r.shoe),t=runType(r);
+ const bits=[sh?sh.name:'',t.t?(t.auto?t.t+' (plan)':t.t):''].filter(Boolean).map(safeText);
+ return bits.length?`<div class="small">${bits.join(' \u00b7 ')}</div>`:'';
+}
+function fmtTime(sec){sec=Math.round(sec);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),z=sec%60;return h?`${h}:${String(m).padStart(2,'0')}:${String(z).padStart(2,'0')}`:`${m}:${String(z).padStart(2,'0')}`}
+function renderPredictor(){
+ const out=$('prOut');if(!out)return;
+ const tv=$('prTarget').value,D=tv==='goal'?goalDistance():Number(tv),byType=$('prBasis').value==='type',type=$('prType').value;
+ const n=Math.max(1,Math.min(20,Math.round(Number($('prN').value))||5)),minD=Math.max(3,D*.3);
+ $('prType').disabled=!byType;
+ const pool=allRuns.filter(r=>r.distance>=minD&&(!byType||runType(r).t===type)).slice(-n);
+ if(!pool.length){out.innerHTML=`<div class="small">No ${byType?type+' ':''}runs of at least ${minD.toFixed(1)} km yet.${byType?' Tag runs by tapping them on the Dashboard, or add sessions to a plan so runs are matched automatically.':''}</div>`;return}
+ const rows=pool.map(r=>({r,k:recordKey(r),t:r.duration*Math.pow(D/r.distance,RIEGEL)})).reverse();
+ const use=rows.filter(x=>!prExcl.has(x.k)).map(x=>x.t).sort((a,b)=>a-b);
+ let h='';
+ if(use.length){
+  const mid=use.length%2?use[(use.length-1)/2]:(use[use.length/2-1]+use[use.length/2])/2,sec=mid/D,kmh=3600/sec;
+  h+=`<div class="eyebrow">Predicted ${D.toFixed(D%1?1:0)} km</div><div class="nexttitle">${fmtTime(mid)}</div><div class="small">${use.length>1?`Range ${fmtTime(use[0])}\u2013${fmtTime(use[use.length-1])} \u00b7 `:''}${fmtPace(sec)}/km \u00b7 ${kmh.toFixed(1)} km/h \u00b7 ${(kmh/MI).toFixed(1)} mph \u00b7 ${use.length} run${use.length>1?'s':''}</div>${use.length<3?'<div class="small">Low confidence: fewer than 3 runs.</div>':''}`;
+ }else h+='<div class="small">All runs are excluded. Tick one to include it.</div>';
+ h+='<div style="margin-top:10px">'+rows.map(x=>{const t=runType(x.r);return `<label class="cvrow prrow"><input type="checkbox" data-pr="${safeText(x.k)}" ${prExcl.has(x.k)?'':'checked'}><span>${new Date(x.r.date).toLocaleDateString(undefined,{day:'numeric',month:'short'})} \u00b7 ${x.r.distance.toFixed(1)} km @ ${fmtPace(x.r.duration/x.r.distance)}${t.t?` \u00b7 ${safeText(t.t)}${t.auto?' (plan)':''}`:''}</span><b>${fmtTime(x.t)}</b></label>`}).join('')+'</div>';
+ out.innerHTML=h;
+ out.querySelectorAll('[data-pr]').forEach(cb=>cb.addEventListener('change',()=>{if(cb.checked)prExcl.delete(cb.dataset.pr);else prExcl.add(cb.dataset.pr);renderPredictor()}));
+}
+$('prType').innerHTML=PTYPES.map(t=>`<option>${t}</option>`).join('');
+['prTarget','prBasis','prN','prType'].forEach(id=>$(id).addEventListener('input',renderPredictor));
+loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();renderNext();renderStorage();renderShoes();renderPredictor();$('lrDate').value=ld(new Date());if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();$('exportBtn').disabled=!allRuns.length;
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Offline support unavailable',e)));
 </script>
 </body></html>
