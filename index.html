@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RunLedger — Training Dashboard</title>
-<meta name="theme-color" content="#101714">
+<meta name="theme-color" content="#000000">
 <meta name="description" content="Your personal running and race preparation dashboard.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -52,9 +52,38 @@ main{max-width:1260px;margin:22px auto;padding:0 18px 48px}.topline{display:flex
 @media(max-width:520px){.settingsgrid{grid-template-columns:1fr}.widefield{grid-column:auto}.plansession{grid-template-columns:88px minmax(0,1fr) auto;gap:6px;padding:9px}.planshead{align-items:flex-start}.planactions .field{min-width:110px}.tabbar{position:sticky;top:0;background:#0b100e;z-index:5;padding:8px 0}}
 
 </style>
+
+<style>
+/* Apple-style refresh */
+:root{--bg:#000;--panel:#1c1c1e;--line:#38383a;--muted:#8e8e93;--green:#30d158;--radius:14px}
+body{background:#000;font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:15;padding-top:calc(12px + env(safe-area-inset-top));padding-left:max(18px,env(safe-area-inset-left));background:rgba(0,0,0,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--line)}
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.card,.panel,.racebox,.racegoal{background:var(--panel);border:0;box-shadow:none;border-radius:var(--radius)}
+.btn{background:#2c2c2e;color:var(--ink);border:0;border-radius:10px;min-height:40px;font-weight:600}
+.btn.primary{background:var(--green);color:#000}
+.field{background:#2c2c2e;border:0;border-radius:10px;min-height:44px;font-size:16px}
+select.btn{font-size:16px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;margin:0;border:0;border-top:.5px solid var(--line);background:rgba(28,28,30,.85);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);padding:6px 12px calc(6px + env(safe-area-inset-bottom));gap:8px}
+.tabbtn{flex:1;max-width:260px;margin:0 auto;border-radius:10px;font-weight:600;min-height:44px}
+.tabbtn.active{background:transparent;border-color:transparent;color:var(--green)}
+.planweek{border:0;background:var(--panel);border-radius:var(--radius)}
+.planweektitle{background:transparent;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.plansession{border-top:.5px solid var(--line)}
+.plansession button{min-height:36px}
+.sessiontick input{-webkit-appearance:none;appearance:none;width:26px;height:26px;border:2px solid #636366;border-radius:50%;background:transparent center/70% no-repeat}
+.sessiontick input:checked{background-color:var(--green);border-color:var(--green);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.addbox{background:var(--panel);border-radius:var(--radius);padding:0 16px;margin:12px 0}
+.addbox>summary{list-style:none;cursor:pointer;color:var(--green);font-weight:600;padding:14px 0;min-height:44px}
+.addbox>summary::-webkit-details-marker{display:none}
+.addbox[open]>summary{border-bottom:.5px solid var(--line);margin-bottom:12px}
+.addbox[open]{padding-bottom:14px}
+.nextcard{margin:12px 0;padding:16px}.nexttitle{font-size:20px;font-weight:700;letter-spacing:-.4px;margin:2px 0}
+.matchrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:.5px solid var(--line);font-size:13px}
+</style>
 </head>
 <body>
-<header><div><div class="brand">Run<span>Ledger</span></div><div class="sub">Training intelligence · personal running log</div></div><div class="actions"><span class="uploadtag" id="lastUploadTag">Last upload · none yet</span><button class="btn" id="recapBtn">Year recap ↗</button><button class="btn" id="demoBtn">Demo data</button><button class="btn primary" id="exportBtn" disabled>Export backup</button></div></header>
+<header><div><div class="brand">Run<span>Ledger</span></div><div class="sub">Training intelligence · personal running log</div></div><div class="actions"><span class="uploadtag" id="lastUploadTag">Last upload · none yet</span><button class="btn" id="recapBtn">Year recap ↗</button><button class="btn primary" id="exportBtn" disabled>Export backup</button></div></header>
 <main>
  <div class="topline"><div><div class="eyebrow">Performance overview</div><div class="h1">Your running dashboard</div><div class="small" id="updatedLabel">Import your activity history to get started</div></div><label class="small">View period&nbsp; <select id="range" class="btn"><option value="all">All time</option><option value="365">12 months</option><option value="90">90 days</option><option value="28">28 days</option></select></label></div>
 
@@ -64,7 +93,9 @@ main{max-width:1260px;margin:22px auto;padding:0 18px 48px}.topline{display:flex
  </nav>
  <section id="dashboardTabView">
  <div class="importbar"><div style="font-size:22px">↥</div><div style="flex:1"><strong>Import Apple Health workouts</strong><span class="small">XML export or compatible JSON · imports merge with existing runs</span></div><input id="fileInput" type="file" accept=".json,.xml,application/json,text/xml,application/xml"></div>
- <div id="status" class="status">No activity loaded yet. Choose your Apple Health export file, or load demo data.</div>
+ <div class="panel nextcard" id="nextCard" style="display:none"></div>
+ <details class="addbox" id="logRunBox"><summary>Log a run manually (e.g. treadmill)</summary><div class="settingsgrid"><label>Date<input class="field" id="lrDate" type="date"></label><label>Time (minutes)<input class="field" id="lrMin" type="number" min="1" step="0.1"></label><label>Distance (km)<input class="field" id="lrDist" type="number" min="0" step="0.01"></label><label>or speed (km/h)<input class="field" id="lrSpeed" type="number" min="0" step="0.1"></label></div><div class="formactions"><button class="btn primary" id="lrBtn">Save run</button><span class="small" id="lrOut"></span></div></details>
+ <div id="status" class="status">No activity loaded yet. Choose your Apple Health export file, .</div>
  <section class="race">
   <div class="racebox"><div><div class="eyebrow" id="raceEyebrow">Next goal</div><h2 id="raceNameDisplay">Half marathon</h2><div class="small" id="raceMetaDisplay">Choose your target and date in Goal settings.</div></div><div style="text-align:right"><div class="count" id="countdown">—</div><div class="countlabel" id="countLabel">days to goal</div></div></div>
   <div class="racegoal"><div class="eyebrow">Training focus</div><h2 style="margin:3px 0;font-size:16px" id="phase">Base & consistency</h2><div class="small" id="phaseText">Build gradually and protect recovery between sessions.</div><div class="goalrow"><span class="muted">Goal distance</span><b id="goalDistanceLabel">21.1 km</b></div><div class="bar"><i id="goalBar" style="width:0%"></i></div><div class="goalrow"><span class="muted">Longest run on record</span><b id="longestGoal">—</b></div><button class="btn" id="editGoalBtn" style="margin-top:12px">Edit target</button></div>
@@ -121,10 +152,10 @@ main{max-width:1260px;margin:22px auto;padding:0 18px 48px}.topline{display:flex
    <div class="formactions"><button class="btn primary" id="createPlanBtn">Create plan</button><button class="btn" id="cancelPlanCreateBtn">Cancel</button></div>
   </div>
   <div class="panel" id="planWorkspace">
-   <div class="panelhead"><div><h2 id="activePlanName">No plan selected</h2><p id="activePlanSummary">Create a plan or upload a JSON plan file to get started.</p></div><div class="planactions"><select class="field" id="planPicker" aria-label="Choose plan"><option value="">No plans yet</option></select><button class="btn" id="exportPlanBtn" disabled>Export plan</button><button class="btn" id="deletePlanBtn" disabled>Delete</button></div></div>
+   <div class="panelhead"><div><h2 id="activePlanName">No plan selected</h2><p id="activePlanSummary">Create a plan or upload a JSON plan file to get started.</p></div><div class="planactions"><select class="field" id="planPicker" aria-label="Choose plan"><option value="">No plans yet</option></select><button class="btn" id="icsBtn" disabled>Add to Calendar</button><button class="btn" id="exportPlanBtn" disabled>Export plan</button><button class="btn" id="deletePlanBtn" disabled>Delete</button></div></div>
    <div id="emptyPlanState" class="emptyplan">No training plan yet. Create one or upload a plan to add your schedule here.</div>
    <div id="planEditor" style="display:none">
-    <div class="planformtitle">Add a workout to this plan</div>
+    <details class="addbox"><summary>Add a workout to this plan</summary>
     <div class="settingsgrid workoutfields">
      <label>Week<input class="field" id="workoutWeek" type="number" min="1" value="1"></label>
      <label>Date<input class="field" id="workoutDate" type="date"></label>
@@ -135,6 +166,7 @@ main{max-width:1260px;margin:22px auto;padding:0 18px 48px}.topline{display:flex
      <label class="widefield">Notes<input class="field" id="workoutNotes" placeholder="Effort, reps, recovery, or other instructions"></label>
     </div>
     <div class="formactions"><button class="btn primary" id="addWorkoutBtn">Add workout</button><span class="small" id="workoutStatus"></span></div>
+    </details>
     <div class="planlisthead"><h3>Scheduled sessions</h3><span class="small" id="planWorkoutCount"></span></div>
     <div class="planprogress"><div class="bar"><i id="planProgressBar" style="width:0%"></i></div></div>
     <div id="planWorkoutList"></div>
@@ -200,10 +232,10 @@ function mergeRuns(incoming){
  for(const r of incoming){const k=recordKey(r),old=map.get(k);map.set(k,old?{...old,hr:old.hr??r.hr,cad:old.cad??r.cad,elev:old.elev??r.elev}:r)}
  allRuns=[...map.values()].sort((a,b)=>new Date(a.date)-new Date(b.date));saveRuns();
 }
-function saveRuns(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(allRuns))}catch(e){setStatus('Browser storage is full or unavailable. Export a backup and free some space.',false)}}
+function saveRuns(){try{safeSet(STORAGE_KEY,JSON.stringify(allRuns))}catch(e){setStatus('Browser storage is full or unavailable. Export a backup and free some space.',false)}}
 function loadSaved(){try{const a=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');if(Array.isArray(a)){allRuns=a.filter(r=>r&&r.date&&num(r.distance)>0&&num(r.duration)>0);render();if(allRuns.length){setStatus(`Restored ${allRuns.length} saved activities from this device.`,true);$('exportBtn').disabled=false}}}catch(e){console.warn(e)}}
 function setStatus(s,good){$('status').textContent=s;$('status').className='status'+(good?' good':'')}
-function markImported(){localStorage.setItem(LAST_IMPORT_KEY,new Date().toISOString());renderLastUpload()}
+function markImported(){safeSet(LAST_IMPORT_KEY,new Date().toISOString());renderLastUpload()}
 function renderLastUpload(){const v=localStorage.getItem(LAST_IMPORT_KEY);$('lastUploadTag').textContent='Last upload · '+(v?new Date(v).toLocaleString():'none yet')}
 function parseXML(txt){
  const doc=new DOMParser().parseFromString(txt,'application/xml');if(doc.querySelector('parsererror'))throw Error('Could not parse this XML file.');
@@ -222,11 +254,11 @@ function importObject(obj){
  const before=allRuns.length;mergeRuns(valid);const added=allRuns.length-before;
  render();markImported();$('exportBtn').disabled=false;setStatus(`Import complete: ${valid.length} records read, ${added} new activities added, ${valid.length-added} duplicates matched. Total saved: ${allRuns.length}.`,true);
 }
-$('fileInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const txt=await f.text();importObject(f.name.toLowerCase().endsWith('.xml')?parseXML(txt):JSON.parse(txt))}catch(err){setStatus(err.message||'Could not read that file.',false)}e.target.value=''});
+$('fileInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const txt=await f.text();importFile(f.name,txt)}catch(err){setStatus(err.message||'Could not read that file.',false)}e.target.value=''});
 $('range').addEventListener('change',render);
-$('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({workouts:allRuns},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='runledger-backup.json';a.click();URL.revokeObjectURL(a.href)});
+$('exportBtn').addEventListener('click',()=>saveFile('runledger-backup.json',JSON.stringify({app:'runledger',version:2,workouts:allRuns,plans,activePlanId,goal},null,2),'application/json'));
 function monday(d){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
-function weeksOf(rs){const m=new Map();rs.forEach(r=>{const k=monday(new Date(r.date)).toISOString().slice(0,10);if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return [...m.entries()].sort((a,b)=>a[0].localeCompare(b[0]))}
+function weeksOf(rs){const m=new Map();rs.forEach(r=>{const k=ld(monday(new Date(r.date)));if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return [...m.entries()].sort((a,b)=>a[0].localeCompare(b[0]))}
 function draw(id,labels,vals){const svg=$(id),W=620,H=220,L=40,R=12,T=12,B=31,iw=W-L-R,ih=H-T-B,max=Math.max(1,...vals)*1.15;let s='';for(let i=0;i<4;i++){const y=T+ih*i/3;s+=`<line class="gridline" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/><text x="${L-8}" y="${y+3}" text-anchor="end">${(max*(1-i/3)).toFixed(0)}</text>`}
  if(vals.length){const pts=vals.map((v,i)=>[L+(vals.length===1?iw/2:i*iw/(vals.length-1)),T+ih-v/max*ih]),line=pts.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' '),area=line+` L${pts.at(-1)[0]},${T+ih} L${pts[0][0]},${T+ih} Z`;s+=`<path class="area" d="${area}"/><path class="line" d="${line}"/>`;pts.forEach(p=>s+=`<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="3.5"/>`);labels.forEach((l,i)=>{if(i%Math.ceil(labels.length/8)===0||i===labels.length-1)s+=`<text x="${pts[i][0]}" y="${H-8}" text-anchor="middle">${l}</text>`})}else s+=`<text x="${W/2}" y="${H/2}" text-anchor="middle">No data yet</text>`;svg.innerHTML=s}
 function sumDist(rs){return rs.reduce((a,r)=>a+r.distance,0)}
@@ -238,7 +270,7 @@ function render(){
  $('seven').textContent=sumDist(since(7)).toFixed(1)+' km';$('twentyeight').textContent=sumDist(since(28)).toFixed(1)+' km';
  const recent=allRuns.slice(-8),hr=recent.map(r=>r.hr).filter(x=>x>0),cad=recent.map(r=>r.cad).filter(x=>x>0);
  $('avgHr').textContent=hr.length?Math.round(hr.reduce((a,b)=>a+b,0)/hr.length)+' bpm':'—';$('avgCad').textContent=cad.length?Math.round(cad.reduce((a,b)=>a+b,0)/cad.length)+' spm':'—';
- const wk=weeksOf(rs).slice(-16),labels=wk.map(x=>new Date(x[0]).toLocaleDateString(undefined,{day:'numeric',month:'short'}));draw('weeklyChart',labels,wk.map(x=>sumDist(x[1])));draw('longChart',labels,wk.map(x=>Math.max(0,...x[1].map(r=>r.distance))));
+ const wk=weeksOf(rs).slice(-16),labels=wk.map(x=>new Date(x[0]+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short'}));draw('weeklyChart',labels,wk.map(x=>sumDist(x[1])));draw('longChart',labels,wk.map(x=>Math.max(0,...x[1].map(r=>r.distance))));
  const allLong=allRuns.reduce((m,r)=>Math.max(m,r.distance),0);$('longestGoal').textContent=allLong?allLong.toFixed(1)+' km':'—';
  renderGoal();
  const signalItems=[['Runs · 28 days',since(28).length],['Longest · all time',allLong?allLong.toFixed(1)+' km':'—'],['HR samples · last 8',hr.length+'/8'],['Cadence samples · last 8',cad.length+'/8']];
@@ -292,10 +324,10 @@ $('saveGoalBtn').addEventListener('click',()=>{
  if(type==='Custom'&&!(custom>0&&custom<=200)){$('goalSaveStatus').textContent='Enter a custom distance between 0.1 and 200 km.';return}
  const defaultName=type==='Custom'?'Custom distance':type;
  goal={type,name:$('goalName').value.trim()||defaultName,date,distanceKm:type==='Custom'?custom:goalDistanceForType(type),goalTime:$('goalTime').value.trim()};
- localStorage.setItem(GOAL_KEY,JSON.stringify(goal));renderGoal();$('goalSettings').style.display='none';$('goalSaveStatus').textContent='Saved on this device.';
+ safeSet(GOAL_KEY,JSON.stringify(goal));renderGoal();$('goalSettings').style.display='none';$('goalSaveStatus').textContent='Saved on this device.';
 });
 function goalDistanceForType(type){return type==='5K'?5:type==='10K'?10:type==='Half marathon'?21.0975:42.195}
-function savePlans(){localStorage.setItem(PLANS_KEY,JSON.stringify(plans));localStorage.setItem(ACTIVE_PLAN_KEY,activePlanId)}
+function savePlans(){safeSet(PLANS_KEY,JSON.stringify(plans));safeSet(ACTIVE_PLAN_KEY,activePlanId)}
 function paceToSpeeds(txt){
  const secs=[];String(txt||'').replace(/(\d{1,2}):([0-5]\d)(?!\d|:)/g,(m,a,b)=>{const t=Number(a)*60+Number(b);if(t>=120&&t<=1200)secs.push(t);return m});
  if(!secs.length)return null;
@@ -306,12 +338,12 @@ function planDone(p){return p.workouts.filter(w=>w.done===true).length}
 function activePlan(){return plans.find(p=>p.id===activePlanId)||null}
 function safeText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderPlans(){
- const picker=$('planPicker'),current=activePlan();
+ renderNext();const picker=$('planPicker'),current=activePlan();
  picker.innerHTML=plans.length?plans.map(p=>`<option value="${safeText(p.id)}">${safeText(p.name)} \u00b7 ${planDone(p)}/${p.workouts.length}</option>`).join(''):'<option value="">No plans yet</option>';
  if(current)picker.value=current.id;
  $('activePlanName').textContent=current?current.name:'No plan selected';
  $('activePlanSummary').textContent=current?`${planDone(current)} of ${current.workouts.length} sessions completed · starts ${current.startDate?new Date(current.startDate+'T00:00:00').toLocaleDateString():'date not set'}`:'Create a plan or upload a JSON plan file to get started.';
- $('exportPlanBtn').disabled=!current;$('deletePlanBtn').disabled=!current;
+ $('exportPlanBtn').disabled=!current;$('icsBtn').disabled=!current;$('deletePlanBtn').disabled=!current;
  $('emptyPlanState').style.display=current?'none':'block';$('planEditor').style.display=current?'block':'none';
  if(!current)return;
  const sorted=current.workouts.slice().sort((a,b)=>(a.week||1)-(b.week||1)||(a.date||'').localeCompare(b.date||''));
@@ -328,7 +360,7 @@ function setActiveTab(tab){
 }
 $('dashboardTabBtn').addEventListener('click',()=>setActiveTab('dashboard'));
 $('plansTabBtn').addEventListener('click',()=>setActiveTab('plans'));
-$('newPlanBtn').addEventListener('click',()=>{$('planCreatePanel').style.display='block';$('newPlanStart').value=new Date().toISOString().slice(0,10)});
+$('newPlanBtn').addEventListener('click',()=>{$('planCreatePanel').style.display='block';$('newPlanStart').value=ld(new Date())});
 $('cancelPlanCreateBtn').addEventListener('click',()=>$('planCreatePanel').style.display='none');
 $('createPlanBtn').addEventListener('click',()=>{
  const name=$('newPlanName').value.trim(),startDate=$('newPlanStart').value;
@@ -413,8 +445,51 @@ $('backDashboardBtn').addEventListener('click',closeRecap);
 $('recapYear').addEventListener('change',renderRecap);
 $('printRecapBtn').addEventListener('click',()=>window.print());
 
-$('demoBtn').addEventListener('click',()=>{const a=[];for(let i=0;i<32;i++){const d=new Date();d.setDate(d.getDate()-125+i*4);const km=[5,6.2,8,5.5,10,7,12,6,13][i%9],sp=390-i*1.1;a.push({startDate:d.toISOString(),distance:km,distanceUnit:'km',duration:km*sp/60,averageHeartRate:145+i%12,averageCadence:154+i%5,workoutType:'Running'})}const v=a.map(normalizeRecord).filter(Boolean);mergeRuns(v);render();$('exportBtn').disabled=false;setStatus('Demo activities merged into your saved history. Import your own file when ready.',true)});
-loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();$('exportBtn').disabled=!allRuns.length;
+
+function ld(d){d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fd(d){return d?new Date(d+'T00:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}):'Date TBD'}
+function safeSet(k,v){try{localStorage.setItem(k,v)}catch(e){setStatus('Storage is full or unavailable. Export a backup.',false)}}
+function saveFile(name,text,type){try{const f=new File([text],name,{type});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(()=>{});return}}catch(e){}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function downloadJson(name,obj){saveFile(name,JSON.stringify(obj,null,2),'application/json')}
+function restoreExtras(o){
+ let did=false;if(!o||typeof o!=='object')return false;
+ if(Array.isArray(o.plans)){o.plans.forEach(p=>{if(p&&p.id&&Array.isArray(p.workouts)){const i=plans.findIndex(x=>x.id===p.id);if(i>=0)plans[i]=p;else plans.push(p);did=true}});if(did){if(o.activePlanId&&plans.some(x=>x.id===o.activePlanId))activePlanId=o.activePlanId;else if(!activePlan())activePlanId=plans[0].id;savePlans();renderPlans()}}
+ if(o.goal&&o.goal.date){goal={...DEFAULT_GOAL,...o.goal};safeSet(GOAL_KEY,JSON.stringify(goal));renderGoal();did=true}
+ return did;
+}
+function importFile(name,txt){
+ if(name.toLowerCase().endsWith('.xml'))return importObject(parseXML(txt));
+ const o=JSON.parse(txt),extras=restoreExtras(o);
+ try{importObject(o)}catch(err){if(!extras)throw err;setStatus('Plans and goal restored from backup.',true)}
+}
+function renderNext(){
+ const el=$('nextCard'),p=activePlan();if(!el)return;
+ if(!p){el.style.display='none';return}
+ const today=ld(new Date()),open=p.workouts.filter(w=>w.done!==true&&!/rest/i.test(w.type||'')).sort((a,b)=>(a.date||'9').localeCompare(b.date||'9'));
+ const next=open.find(w=>w.date&&w.date>=today)||open.find(w=>!w.date);
+ const hits=open.filter(w=>w.date&&w.date<=today).map(w=>({w,r:allRuns.find(r=>ld(r.date)===w.date&&(!w.distanceKm||r.distance>=w.distanceKm*.8))})).filter(x=>x.r).slice(0,3);
+ if(!next&&!hits.length){el.style.display='none';return}
+ let h='';
+ if(next){const sp=paceToSpeeds(next.pace);h+=`<div class="eyebrow">${next.date===today?'Today':'Next session'}</div><div class="nexttitle">${safeText(next.title||next.type||'Workout')}</div><div class="small">${fd(next.date)}${next.distanceKm?` \u00b7 ${Number(next.distanceKm).toFixed(1)} km`:''}${next.pace?` \u00b7 ${safeText(next.pace)}`:''}${sp?` \u00b7 <span class="speed">${sp}</span>`:''}</div>`}
+ if(hits.length)h+=`<div class="eyebrow" style="margin-top:12px">Looks completed</div>`+hits.map(x=>`<div class="matchrow"><span>${fd(x.w.date)} \u00b7 ${safeText(x.w.title||x.w.type)} \u2014 matches your ${x.r.distance.toFixed(1)} km run</span><button class="btn" data-match="${safeText(x.w.id)}">Mark done</button></div>`).join('');
+ el.innerHTML=h;el.style.display='block';
+ el.querySelectorAll('[data-match]').forEach(b=>b.addEventListener('click',()=>{const w=p.workouts.find(x=>x.id===b.dataset.match);if(w){w.done=true;savePlans();renderPlans()}}));
+}
+function planIcs(p){
+ const esc=t=>String(t).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n'),stamp=new Date().toISOString().replace(/[-:]|\.\d{3}/g,'');
+ const ev=p.workouts.filter(w=>w.date).map(w=>{const n=new Date(w.date+'T00:00:00');n.setDate(n.getDate()+1);const sp=paceToSpeeds(w.pace),desc=[w.distanceKm?w.distanceKm+' km':'',w.pace?'Pace '+w.pace:'',sp?'Treadmill '+sp:'',w.notes].filter(Boolean).join(' | ');
+  return `BEGIN:VEVENT\r\nUID:${w.id}@runledger\r\nDTSTAMP:${stamp}\r\nDTSTART;VALUE=DATE:${w.date.replace(/-/g,'')}\r\nDTEND;VALUE=DATE:${ld(n).replace(/-/g,'')}\r\nSUMMARY:${esc(w.title||w.type||'Workout')}\r\nDESCRIPTION:${esc(desc)}\r\nEND:VEVENT`}).join('\r\n');
+ return `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//RunLedger//EN\r\n${ev}\r\nEND:VCALENDAR\r\n`;
+}
+$('icsBtn').addEventListener('click',()=>{const p=activePlan();if(p)saveFile((p.name||'plan').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.ics',planIcs(p),'text/calendar')});
+$('lrBtn').addEventListener('click',()=>{
+ const d=$('lrDate').value,m=Number($('lrMin').value),sp=Number($('lrSpeed').value);let km=Number($('lrDist').value);
+ if(!km&&sp>0&&m>0)km=sp*m/60;
+ if(!d||!(m>0)||!(km>0)){$('lrOut').textContent='Enter a date, minutes, and a distance or speed.';return}
+ mergeRuns([{date:new Date(d+'T12:00:00').toISOString(),distance:km,duration:m*60,hr:null,cad:null,elev:null,calories:null,name:'Running'}]);
+ render();renderNext();$('exportBtn').disabled=false;$('lrOut').textContent=`Saved \u00b7 ${km.toFixed(2)} km \u00b7 ${pace(m*60/km)}/km`;
+});
+loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();renderNext();$('lrDate').value=ld(new Date());if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();$('exportBtn').disabled=!allRuns.length;
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Offline support unavailable',e)));
 </script>
 </body></html>

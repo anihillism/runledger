@@ -3,7 +3,18 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version:
+New in this version (v7):
+- Demo data option removed.
+- Apple-style look: system font, grouped cards, bottom tab bar, safe-area support for iPhone.
+- "Add a workout" is collapsed by default in Training plans.
+- Dashboard card shows your next session (with treadmill speed) and suggests "Mark done" for sessions that match an imported run (same day, at least 80% of planned distance).
+- Log a run manually (date, minutes, distance or treadmill km/h).
+- Add to Calendar: exports a plan as an .ics file.
+- Export backup now includes plans (with completed ticks) and goal; import the backup file with the normal import control to restore.
+- Backups and exports use the iOS share sheet when available (save to Files/iCloud).
+- Fixed week labels shifting a day in some time zones; storage failures no longer break saving.
+
+Previous version:
 - Tick a workout as completed in the Training Plans tab; untick it if you tick one by mistake.
 - Completion is stored on this device with the plan (runledger_plans_v1). Exported plans include it.
 - Each plan shows a progress count, e.g. "8 of 12 sessions completed", with a progress bar.
