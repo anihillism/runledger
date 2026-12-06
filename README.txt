@@ -1,9 +1,17 @@
-RunLedger updated dashboard — goal settings and training plans
+RunLedger updated dashboard — workout tracking in training plans
 
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New features:
+New in this version:
+- Tick a workout as completed in the Training Plans tab; untick it if you tick one by mistake.
+- Completion is stored on this device with the plan (runledger_plans_v1). Exported plans include it.
+- Each plan shows a progress count, e.g. "8 of 12 sessions completed", with a progress bar.
+- Where a session's pace target contains min/km values, the matching treadmill speed in km/h is shown
+  (converted as 3600 / seconds per km, so 6:00/km = 10.0 km/h; a range such as 6:30-6:50 shows 8.8-9.2 km/h).
+  Non-numeric targets such as "Comfortable" show no speed.
+
+Earlier features:
 - Select a 5K, 10K, half-marathon, marathon or custom-distance target.
 - Set a target date, optional goal name and optional goal time.
 - Goal settings are stored locally on this device.
