@@ -3,7 +3,14 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v19):
+New in this version (v21):
+- Back to translucent status bar (no re-add needed). Restored the tab-bar offset that worked on the long pages, and every page is now slightly taller than the screen so short pages (Shoes) behave the same way.
+
+v20 changes (superseded):
+- Removed the dvh/lvh tab-bar offset (it pushed the bar off the drawable area).
+- Status bar style changed to opaque black. iOS reads this when the app is added to the Home Screen, so re-add the app (after backing up) for it to take effect. This should make the web view fill the screen so the tab bar sits at the bottom.
+
+v19 changes:
 - Tab bar and pop-up sheets now sit flush with the bottom of the screen: iOS reports a layout height 62px shorter than the real screen in the home-screen app, so they are shifted down by the difference (100dvh - 100lvh).
 
 v18 changes:
