@@ -3,7 +3,10 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v17):
+New in this version (v18):
+- Reverted to normal page scrolling with a fixed tab bar (header scrolls away). Adds a correction if iOS reports a smaller layout viewport than the visible area, and a hidden layout-info panel (triple-tap the RunLedger title) for debugging.
+
+v17 changes:
 - App layout rebuilt as a fixed screen: the page scrolls inside a container and the tab bar is a fixed part of the layout, so it stays at the bottom on every tab. The header now scrolls away with the content.
 
 v16 changes:
