@@ -3,7 +3,10 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v7):
+New in this version (v9):
+- Storage status line (protected / not protected) and a last-backup reminder (turns amber after 14 days). "Back up now" saves a full backup through the share sheet.
+
+v7 changes:
 - Demo data option removed.
 - Apple-style look: system font, grouped cards, bottom tab bar, safe-area support for iPhone.
 - "Add a workout" is collapsed by default in Training plans.

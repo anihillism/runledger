@@ -79,7 +79,7 @@ select.btn{font-size:16px}
 .addbox[open]>summary{border-bottom:.5px solid var(--line);margin-bottom:12px}
 .addbox[open]{padding-bottom:14px}
 .nextcard{margin:12px 0;padding:16px}.nexttitle{font-size:20px;font-weight:700;letter-spacing:-.4px;margin:2px 0}
-.matchrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:.5px solid var(--line);font-size:13px}
+.matchrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:.5px solid var(--line);font-size:13px}.storagenote{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;padding:12px 14px;background:var(--panel);border-radius:var(--radius);font-size:14px}.storagenote span{display:block;color:var(--muted);font-size:12px;margin-top:2px}.storagenote.warn{box-shadow:inset 0 0 0 1px #ff9f0a66}.storagenote.warn b{color:#ff9f0a}.storagenote .btn{flex:none}
 </style>
 </head>
 <body>
@@ -93,6 +93,7 @@ select.btn{font-size:16px}
  </nav>
  <section id="dashboardTabView">
  <div class="importbar"><div style="font-size:22px">↥</div><div style="flex:1"><strong>Import Apple Health workouts</strong><span class="small">XML export or compatible JSON · imports merge with existing runs</span></div><input id="fileInput" type="file" accept=".json,.xml,application/json,text/xml,application/xml"></div>
+ <div id="storageNote" class="storagenote"></div>
  <div class="panel nextcard" id="nextCard" style="display:none"></div>
  <details class="addbox" id="logRunBox"><summary>Log a run manually (e.g. treadmill)</summary><div class="settingsgrid"><label>Date<input class="field" id="lrDate" type="date"></label><label>Time (minutes)<input class="field" id="lrMin" type="number" min="1" step="0.1"></label><label>Distance (km)<input class="field" id="lrDist" type="number" min="0" step="0.01"></label><label>or speed (km/h)<input class="field" id="lrSpeed" type="number" min="0" step="0.1"></label></div><div class="formactions"><button class="btn primary" id="lrBtn">Save run</button><span class="small" id="lrOut"></span></div></details>
  <div id="status" class="status">No activity loaded yet. Choose your Apple Health export file, .</div>
@@ -256,7 +257,8 @@ function importObject(obj){
 }
 $('fileInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const txt=await f.text();importFile(f.name,txt)}catch(err){setStatus(err.message||'Could not read that file.',false)}e.target.value=''});
 $('range').addEventListener('change',render);
-$('exportBtn').addEventListener('click',()=>saveFile('runledger-backup.json',JSON.stringify({app:'runledger',version:2,workouts:allRuns,plans,activePlanId,goal},null,2),'application/json'));
+function doBackup(){saveFile('runledger-backup.json',JSON.stringify({app:'runledger',version:2,workouts:allRuns,plans,activePlanId,goal},null,2),'application/json',()=>{safeSet(BACKUP_KEY,String(Date.now()));renderStorage()})}
+$('exportBtn').addEventListener('click',doBackup);
 function monday(d){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
 function weeksOf(rs){const m=new Map();rs.forEach(r=>{const k=ld(monday(new Date(r.date)));if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return [...m.entries()].sort((a,b)=>a[0].localeCompare(b[0]))}
 function draw(id,labels,vals){const svg=$(id),W=620,H=220,L=40,R=12,T=12,B=31,iw=W-L-R,ih=H-T-B,max=Math.max(1,...vals)*1.15;let s='';for(let i=0;i<4;i++){const y=T+ih*i/3;s+=`<line class="gridline" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/><text x="${L-8}" y="${y+3}" text-anchor="end">${(max*(1-i/3)).toFixed(0)}</text>`}
@@ -449,7 +451,7 @@ $('printRecapBtn').addEventListener('click',()=>window.print());
 function ld(d){d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function fd(d){return d?new Date(d+'T00:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}):'Date TBD'}
 function safeSet(k,v){try{localStorage.setItem(k,v)}catch(e){setStatus('Storage is full or unavailable. Export a backup.',false)}}
-function saveFile(name,text,type){try{const f=new File([text],name,{type});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(()=>{});return}}catch(e){}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function saveFile(name,text,type,onDone){try{const f=new File([text],name,{type});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).then(()=>onDone&&onDone()).catch(()=>{});return}}catch(e){}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);if(onDone)onDone()}
 function downloadJson(name,obj){saveFile(name,JSON.stringify(obj,null,2),'application/json')}
 function restoreExtras(o){
  let did=false;if(!o||typeof o!=='object')return false;
@@ -489,7 +491,23 @@ $('lrBtn').addEventListener('click',()=>{
  mergeRuns([{date:new Date(d+'T12:00:00').toISOString(),distance:km,duration:m*60,hr:null,cad:null,elev:null,calories:null,name:'Running'}]);
  render();renderNext();$('exportBtn').disabled=false;$('lrOut').textContent=`Saved \u00b7 ${km.toFixed(2)} km \u00b7 ${pace(m*60/km)}/km`;
 });
-loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();renderNext();$('lrDate').value=ld(new Date());if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();$('exportBtn').disabled=!allRuns.length;
+
+const BACKUP_KEY='runledger_last_backup_v1';
+async function renderStorage(){
+ const el=$('storageNote');if(!el)return;
+ let prot=null;try{if(navigator.storage&&navigator.storage.persisted)prot=await navigator.storage.persisted()}catch(e){}
+ const last=Number(localStorage.getItem(BACKUP_KEY))||0,days=last?Math.floor((Date.now()-last)/864e5):null;
+ const has=allRuns.length>0||plans.length>0,stale=has&&(days===null||days>=14);
+ if(!has){el.style.display='none';return}
+ const protTxt=prot===true?'Storage protected':prot===false?'Storage not protected':'Storage protection unknown';
+ const bk=days===null?'No backup yet':days===0?'Last backup today':`Last backup ${days} day${days===1?'':'s'} ago`;
+ const hint=prot===true?'':' \u00b7 iOS may clear this data if space runs low';
+ el.className='storagenote'+(stale||prot===false?' warn':'');el.style.display='flex';
+ el.innerHTML=`<div><b>${protTxt}</b><span>${bk}${stale?' \u00b7 back up now':''}${hint}</span></div><button class="btn${stale?' primary':''}" id="backupNowBtn">Back up now</button>`;
+ $('backupNowBtn').addEventListener('click',doBackup);
+}
+const _renderBase=render;render=function(){_renderBase.apply(this,arguments);renderStorage()};
+loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();renderNext();renderStorage();$('lrDate').value=ld(new Date());if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();$('exportBtn').disabled=!allRuns.length;
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Offline support unavailable',e)));
 </script>
 </body></html>
