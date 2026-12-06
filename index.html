@@ -79,7 +79,7 @@ select.btn{font-size:16px}
 .addbox[open]>summary{border-bottom:.5px solid var(--line);margin-bottom:12px}
 .addbox[open]{padding-bottom:14px}
 .nextcard{margin:12px 0;padding:16px}.nexttitle{font-size:20px;font-weight:700;letter-spacing:-.4px;margin:2px 0}
-.matchrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:.5px solid var(--line);font-size:13px}.storagenote{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;padding:12px 14px;background:var(--panel);border-radius:var(--radius);font-size:14px}.storagenote span{display:block;color:var(--muted);font-size:12px;margin-top:2px}.storagenote.warn{box-shadow:inset 0 0 0 1px #ff9f0a66}.storagenote.warn b{color:#ff9f0a}.storagenote .btn{flex:none}.convgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.convgrid label{font-size:12px;color:var(--muted);font-weight:600}.convgrid .field{display:block;width:100%;margin-top:6px;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;min-height:52px}#paceTabView .panel{margin-top:12px}.cvrow{padding:10px 0;border-top:.5px solid var(--line);font-size:14px}.cvrow>span:first-child{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.reftable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.reftable th{text-align:left;font-size:11px;color:var(--muted);font-weight:600;padding:6px 4px}.reftable td{padding:11px 4px;border-top:.5px solid var(--line);font-size:15px}.reftable tbody tr{cursor:pointer}.reftable tbody tr:active{background:#2c2c2e}
+.matchrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:.5px solid var(--line);font-size:13px}.storagenote{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;padding:12px 14px;background:var(--panel);border-radius:var(--radius);font-size:14px}.storagenote span{display:block;color:var(--muted);font-size:12px;margin-top:2px}.storagenote.warn{box-shadow:inset 0 0 0 1px #ff9f0a66}.storagenote.warn b{color:#ff9f0a}.storagenote .btn{flex:none}.convgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.convgrid label{font-size:12px;color:var(--muted);font-weight:600}.convgrid .field{display:block;width:100%;margin-top:6px;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;min-height:52px}#paceTabView .panel{margin-top:12px}.cvrow{padding:10px 0;border-top:.5px solid var(--line);font-size:14px}.cvrow>span:first-child{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.reftable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.reftable th{text-align:left;font-size:11px;color:var(--muted);font-weight:600;padding:6px 4px}.reftable td{padding:11px 4px;border-top:.5px solid var(--line);font-size:15px}.reftable tbody tr{cursor:pointer}.reftable tbody tr:active{background:#2c2c2e}.pastebar{margin:8px 0}.pastebar .btn{width:100%;min-height:46px}#pasteBox{margin:8px 0}#pasteBox textarea{width:100%;font-size:16px;min-height:100px}#pasteBox .btn{margin-top:8px}
 </style>
 </head>
 <body>
@@ -94,6 +94,8 @@ select.btn{font-size:16px}
  </nav>
  <section id="dashboardTabView">
  <div class="importbar"><div style="font-size:22px">↥</div><div style="flex:1"><strong>Import Apple Health workouts</strong><span class="small">XML export or compatible JSON · imports merge with existing runs</span></div><input id="fileInput" type="file" accept=".json,.xml,application/json,text/xml,application/xml"></div>
+ <div class="pastebar"><button class="btn primary" id="pasteBtn">Import from clipboard</button></div>
+ <div id="pasteBox" style="display:none"><textarea class="field" id="pasteText" rows="4" placeholder="Paste JSON here"></textarea><button class="btn" id="pasteGo">Import pasted JSON</button></div>
  <div id="storageNote" class="storagenote"></div>
  <div class="panel nextcard" id="nextCard" style="display:none"></div>
  <details class="addbox" id="logRunBox"><summary>Log a run manually (e.g. treadmill)</summary><div class="settingsgrid"><label>Date<input class="field" id="lrDate" type="date"></label><label>Time (minutes)<input class="field" id="lrMin" type="number" min="1" step="0.1"></label><label>Distance (km)<input class="field" id="lrDist" type="number" min="0" step="0.01"></label><label>or speed (km/h)<input class="field" id="lrSpeed" type="number" min="0" step="0.1"></label></div><div class="formactions"><button class="btn primary" id="lrBtn">Save run</button><span class="small" id="lrOut"></span></div></details>
@@ -571,6 +573,19 @@ Object.keys(CV).forEach(k=>$(CV[k]).addEventListener('input',()=>convUpdate(k)))
  $('cvRef').innerHTML=rows.join('');
  $('cvRef').querySelectorAll('tr').forEach(tr=>tr.addEventListener('click',()=>{$(CV.km).value=fmtPace(+tr.dataset.sec);convUpdate('km');window.scrollTo({top:0,behavior:'smooth'})}));
 })();
+
+function runPaste(txt){
+ try{importFile('clipboard.json',String(txt).trim());$('pasteBox').style.display='none';$('pasteText').value=''}
+ catch(err){setStatus('That clipboard content is not valid workout JSON.',false)}
+}
+async function importClipboard(){
+ let txt='';
+ try{txt=await navigator.clipboard.readText()}catch(e){}
+ if(!txt||!txt.trim()){$('pasteBox').style.display='block';$('pasteText').focus();setStatus('Could not read the clipboard. Paste the JSON below instead.',false);return}
+ runPaste(txt);
+}
+$('pasteBtn').addEventListener('click',importClipboard);
+$('pasteGo').addEventListener('click',()=>runPaste($('pasteText').value));
 loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();renderNext();renderStorage();$('lrDate').value=ld(new Date());if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();$('exportBtn').disabled=!allRuns.length;
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Offline support unavailable',e)));
 </script>
