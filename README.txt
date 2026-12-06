@@ -3,7 +3,11 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v11):
+New in this version (v12):
+- Performance overview and View period filter now show on the Dashboard tab only.
+- Solid status-bar area at the top in home-screen mode (removes the blur/see-through effect).
+
+v11 changes:
 - Import from clipboard button (with a paste-box fallback) for Shortcut handoff.
 
 v10 changes:
