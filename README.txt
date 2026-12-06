@@ -3,7 +3,11 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v9):
+New in this version (v10):
+- Pace tab: convert between min/km, min/mile, km/h and mph (type in any box), see the nearest 0.1 treadmill settings, and tap a quick-reference row to load it.
+- Plans and the next-session card now show mph as well as km/h.
+
+v9 changes:
 - Storage status line (protected / not protected) and a last-backup reminder (turns amber after 14 days). "Back up now" saves a full backup through the share sheet.
 
 v7 changes:

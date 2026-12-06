@@ -79,7 +79,7 @@ select.btn{font-size:16px}
 .addbox[open]>summary{border-bottom:.5px solid var(--line);margin-bottom:12px}
 .addbox[open]{padding-bottom:14px}
 .nextcard{margin:12px 0;padding:16px}.nexttitle{font-size:20px;font-weight:700;letter-spacing:-.4px;margin:2px 0}
-.matchrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:.5px solid var(--line);font-size:13px}.storagenote{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;padding:12px 14px;background:var(--panel);border-radius:var(--radius);font-size:14px}.storagenote span{display:block;color:var(--muted);font-size:12px;margin-top:2px}.storagenote.warn{box-shadow:inset 0 0 0 1px #ff9f0a66}.storagenote.warn b{color:#ff9f0a}.storagenote .btn{flex:none}
+.matchrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:.5px solid var(--line);font-size:13px}.storagenote{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;padding:12px 14px;background:var(--panel);border-radius:var(--radius);font-size:14px}.storagenote span{display:block;color:var(--muted);font-size:12px;margin-top:2px}.storagenote.warn{box-shadow:inset 0 0 0 1px #ff9f0a66}.storagenote.warn b{color:#ff9f0a}.storagenote .btn{flex:none}.convgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.convgrid label{font-size:12px;color:var(--muted);font-weight:600}.convgrid .field{display:block;width:100%;margin-top:6px;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;min-height:52px}#paceTabView .panel{margin-top:12px}.cvrow{padding:10px 0;border-top:.5px solid var(--line);font-size:14px}.cvrow>span:first-child{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.reftable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.reftable th{text-align:left;font-size:11px;color:var(--muted);font-weight:600;padding:6px 4px}.reftable td{padding:11px 4px;border-top:.5px solid var(--line);font-size:15px}.reftable tbody tr{cursor:pointer}.reftable tbody tr:active{background:#2c2c2e}
 </style>
 </head>
 <body>
@@ -90,6 +90,7 @@ select.btn{font-size:16px}
  <nav class="tabbar" aria-label="RunLedger sections">
   <button class="tabbtn active" id="dashboardTabBtn">Dashboard</button>
   <button class="tabbtn" id="plansTabBtn">Training plans</button>
+  <button class="tabbtn" id="paceTabBtn">Pace</button>
  </nav>
  <section id="dashboardTabView">
  <div class="importbar"><div style="font-size:22px">↥</div><div style="flex:1"><strong>Import Apple Health workouts</strong><span class="small">XML export or compatible JSON · imports merge with existing runs</span></div><input id="fileInput" type="file" accept=".json,.xml,application/json,text/xml,application/xml"></div>
@@ -134,6 +135,20 @@ select.btn{font-size:16px}
  <div class="footer">Your activity data is processed locally in this browser and is not uploaded. Imports merge with saved activities using date, distance and duration matching to avoid duplicates. Keep regular JSON backups. Browser storage is device-specific and does not sync between devices. Apple Health XML generally provides workout date, distance and duration; heart rate and cadence are shown when present in the source. Training signals are descriptive, not medical advice or a proprietary training-load score.</div>
 
 
+ </section>
+ <section id="paceTabView" style="display:none">
+  <div class="panel"><div class="panelhead"><div><h2>Pace converter</h2><p>Type in any box and the others update. Pace accepts 6:00, 6'00" or just 600.</p></div></div>
+   <div class="convgrid">
+    <label>Pace (min/km)<input class="field" id="cvPaceKm" inputmode="text" autocomplete="off" placeholder="6:00"></label>
+    <label>Pace (min/mile)<input class="field" id="cvPaceMi" inputmode="text" autocomplete="off" placeholder="9:39"></label>
+    <label>Speed (km/h)<input class="field" id="cvKmh" inputmode="decimal" autocomplete="off" placeholder="10.0"></label>
+    <label>Speed (mph)<input class="field" id="cvMph" inputmode="decimal" autocomplete="off" placeholder="6.2"></label>
+   </div>
+   <div class="small" id="cvNote" style="margin-top:10px"></div>
+  </div>
+  <div class="panel"><div class="panelhead"><div><h2>Nearest treadmill settings</h2><p>Treadmills step in 0.1, so this shows the pace each setting really gives.</p></div></div><div id="cvNearest"><div class="small">Enter a pace or speed above.</div></div></div>
+  <div class="panel"><div class="panelhead"><div><h2>Quick reference</h2><p>Tap a row to load it into the converter.</p></div></div>
+   <table class="reftable"><thead><tr><th>min/km</th><th>km/h</th><th>mph</th><th>min/mile</th></tr></thead><tbody id="cvRef"></tbody></table></div>
  </section>
  <section class="plansview" id="plansTabView" style="display:none">
   <div class="planshead">
@@ -333,8 +348,9 @@ function savePlans(){safeSet(PLANS_KEY,JSON.stringify(plans));safeSet(ACTIVE_PLA
 function paceToSpeeds(txt){
  const secs=[];String(txt||'').replace(/(\d{1,2}):([0-5]\d)(?!\d|:)/g,(m,a,b)=>{const t=Number(a)*60+Number(b);if(t>=120&&t<=1200)secs.push(t);return m});
  if(!secs.length)return null;
- const kmh=secs.map(t=>3600/t).sort((a,b)=>a-b),lo=kmh[0].toFixed(1),hi=kmh[kmh.length-1].toFixed(1);
- return lo===hi?`${hi} km/h`:`${lo}\u2013${hi} km/h`;
+ const kmh=secs.map(t=>3600/t).sort((a,b)=>a-b),f=v=>v.toFixed(1),n=kmh.length-1;
+ const lo=f(kmh[0]),hi=f(kmh[n]),mlo=f(kmh[0]/1.609344),mhi=f(kmh[n]/1.609344);
+ return lo===hi?`${hi} km/h \u00b7 ${mhi} mph`:`${lo}\u2013${hi} km/h \u00b7 ${mlo}\u2013${mhi} mph`;
 }
 function planDone(p){return p.workouts.filter(w=>w.done===true).length}
 function activePlan(){return plans.find(p=>p.id===activePlanId)||null}
@@ -355,13 +371,18 @@ function renderPlans(){
  $('planWorkoutList').querySelectorAll('[data-done-workout]').forEach(cb=>cb.addEventListener('change',()=>{const p=activePlan(),w=p&&p.workouts.find(x=>x.id===cb.dataset.doneWorkout);if(!w)return;if(cb.checked)w.done=true;else delete w.done;savePlans();renderPlans()}));
  $('planWorkoutList').querySelectorAll('[data-remove-workout]').forEach(btn=>btn.addEventListener('click',()=>{const p=activePlan();p.workouts=p.workouts.filter(w=>w.id!==btn.dataset.removeWorkout);savePlans();renderPlans()}));
 }
+let activeTab='dashboard';
 function setActiveTab(tab){
- const dashboard=tab==='dashboard';$('dashboardTabView').style.display=dashboard?'block':'none';$('plansTabView').style.display=dashboard?'none':'block';
- $('dashboardTabBtn').classList.toggle('active',dashboard);$('plansTabBtn').classList.toggle('active',!dashboard);
- if(!dashboard)renderPlans();
+ activeTab=tab;
+ $('dashboardTabView').style.display=tab==='dashboard'?'block':'none';
+ $('plansTabView').style.display=tab==='plans'?'block':'none';
+ $('paceTabView').style.display=tab==='pace'?'block':'none';
+ [['dashboard','dashboardTabBtn'],['plans','plansTabBtn'],['pace','paceTabBtn']].forEach(([t,id])=>$(id).classList.toggle('active',t===tab));
+ if(tab==='plans')renderPlans();
 }
 $('dashboardTabBtn').addEventListener('click',()=>setActiveTab('dashboard'));
 $('plansTabBtn').addEventListener('click',()=>setActiveTab('plans'));
+$('paceTabBtn').addEventListener('click',()=>setActiveTab('pace'));
 $('newPlanBtn').addEventListener('click',()=>{$('planCreatePanel').style.display='block';$('newPlanStart').value=ld(new Date())});
 $('cancelPlanCreateBtn').addEventListener('click',()=>$('planCreatePanel').style.display='none');
 $('createPlanBtn').addEventListener('click',()=>{
@@ -439,7 +460,7 @@ function openRecap(){
 }
 function closeRecap(){
  $('recapView').classList.remove('open');
- document.querySelector('main').querySelectorAll(':scope > :not(#recapView)').forEach(el=>el.style.display='');
+ document.querySelector('main').querySelectorAll(':scope > :not(#recapView)').forEach(el=>el.style.display='');setActiveTab(activeTab);
  setActiveTab('dashboard');
 }
 $('recapBtn').addEventListener('click',openRecap);
@@ -507,6 +528,49 @@ async function renderStorage(){
  $('backupNowBtn').addEventListener('click',doBackup);
 }
 const _renderBase=render;render=function(){_renderBase.apply(this,arguments);renderStorage()};
+
+const MI=1.609344;
+function parsePace(t){
+ t=String(t||'').trim().replace(/[\u2019\u2032\u2018`]/g,"'").replace(/[\u201d\u2033\u201c]/g,'"');
+ let m,s,x=t.match(/^(\d{1,2})\s*[:']\s*(\d{1,2})\s*"?$/);
+ if(x){m=+x[1];s=+x[2]}
+ else if(x=t.match(/^(\d{3,4})$/)){m=Math.floor(+x[1]/100);s=+x[1]%100}
+ else if(x=t.match(/^(\d{1,2})$/)){m=+x[1];s=0}
+ else return null;
+ return s<60?m*60+s:null;
+}
+function fmtPace(sec){const r=Math.round(sec);return Math.floor(r/60)+':'+String(r%60).padStart(2,'0')}
+const CV={km:'cvPaceKm',mi:'cvPaceMi',kmh:'cvKmh',mph:'cvMph'};
+function nearestHtml(sec){
+ return [['km/h','kmh',1],['mph','mph',MI]].map(([lab,u,f])=>{
+  const val=3600/sec/f,lo=Math.floor(val*10+1e-9)/10,exact=Math.abs(val*10-Math.round(val*10))<1e-6;
+  const xs=exact?[Math.round(val*10)/10]:[lo,Math.round((lo+.1)*10)/10];
+  const rows=xs.map(x=>{const t=3600/(x*f);return{x,t,d:t-sec}}).sort((a,b)=>Math.abs(a.d)-Math.abs(b.d));
+  return `<div class="cvrow"><span>${lab} treadmill</span><span>${rows.map(r=>`<b>${r.x.toFixed(1)}</b> \u2192 ${fmtPace(r.t)}/km (${r.d>0?'+':''}${Math.round(r.d)}s)`).join(' &nbsp;\u00b7&nbsp; ')}</span></div>`;
+ }).join('');
+}
+function convUpdate(src){
+ const v=$(CV[src]).value.trim(),note=$('cvNote');
+ if(v===''){Object.keys(CV).forEach(k=>{if(k!==src)$(CV[k]).value=''});note.textContent='';$('cvNearest').innerHTML='<div class="small">Enter a pace or speed above.</div>';return}
+ let sec=null;
+ if(src==='km')sec=parsePace(v);
+ else if(src==='mi'){const t=parsePace(v);sec=t&&t/MI}
+ else{const n=Number(v.replace(',','.'));sec=n>0?3600/(src==='kmh'?n:n*MI):null}
+ if(!sec||sec<120||sec>1200){note.textContent=(src==='km'||src==='mi')?'Enter a pace like 6:00, 6\'00" or 600.':'Enter a speed between about 3 and 30 km/h.';$('cvNearest').innerHTML='';return}
+ const kmh=3600/sec,mph=kmh/MI;
+ if(src!=='km')$(CV.km).value=fmtPace(sec);
+ if(src!=='mi')$(CV.mi).value=fmtPace(sec*MI);
+ if(src!=='kmh')$(CV.kmh).value=kmh.toFixed(1);
+ if(src!=='mph')$(CV.mph).value=mph.toFixed(1);
+ note.textContent=`${fmtPace(sec)}/km = ${kmh.toFixed(2)} km/h = ${mph.toFixed(2)} mph = ${fmtPace(sec*MI)}/mile`;
+ $('cvNearest').innerHTML=nearestHtml(sec);
+}
+Object.keys(CV).forEach(k=>$(CV[k]).addEventListener('input',()=>convUpdate(k)));
+(function(){
+ const rows=[];for(let s=270;s<=480;s+=15){const k=3600/s;rows.push(`<tr data-sec="${s}"><td><b>${fmtPace(s)}</b></td><td>${k.toFixed(1)}</td><td>${(k/MI).toFixed(1)}</td><td>${fmtPace(s*MI)}</td></tr>`)}
+ $('cvRef').innerHTML=rows.join('');
+ $('cvRef').querySelectorAll('tr').forEach(tr=>tr.addEventListener('click',()=>{$(CV.km).value=fmtPace(+tr.dataset.sec);convUpdate('km');window.scrollTo({top:0,behavior:'smooth'})}));
+})();
 loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();renderNext();renderStorage();$('lrDate').value=ld(new Date());if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();$('exportBtn').disabled=!allRuns.length;
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Offline support unavailable',e)));
 </script>
