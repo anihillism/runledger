@@ -1,4 +1,4 @@
-const CACHE_NAME = 'runledger-cache-v21';
+const CACHE_NAME = 'runledger-cache-v22';
 const APP_SHELL = [
   './',
   './index.html',

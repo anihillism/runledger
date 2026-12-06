@@ -3,7 +3,12 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v21):
+New in this version (v22):
+- Shoes: 'default pair' replaced by a Make active / Active toggle beside each pair (tap Active again to switch off). New imports and manual runs go to the active pair.
+- Restoring a backup no longer assigns unassigned runs to the active pair.
+- Shoe edit sheet: 'Unassign all' to clear a pair's runs, then reassign by date range.
+
+v21 changes:
 - Back to translucent status bar (no re-add needed). Restored the tab-bar offset that worked on the long pages, and every page is now slightly taller than the screen so short pages (Shoes) behave the same way.
 
 v20 changes (superseded):
