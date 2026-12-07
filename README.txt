@@ -3,7 +3,10 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v24):
+New in this version (v25):
+- Personal bests table no longer spills past its card. Each row shows 'Set target' (or 'Plan: 55:00 - tap to set' when your plan has a race session) so the target feature is easy to find.
+
+v24 changes:
 - Targets on the Personal bests card: tap a distance to set a target time (or use the time implied by a Race / time-trial session in your plan). Shows needed pace with km/h and mph, predicted vs target (on the line = within 1.5%), actual best gap, and an 8-week trend. Targets are included in backups.
 
 v23 changes:
