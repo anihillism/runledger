@@ -80,6 +80,28 @@ select.btn{font-size:16px}
 .addbox[open]{padding-bottom:14px}
 .nextcard{margin:12px 0;padding:16px}.nexttitle{font-size:20px;font-weight:700;letter-spacing:-.4px;margin:2px 0}
 .matchrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:.5px solid var(--line);font-size:13px}.storagenote{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;padding:12px 14px;background:var(--panel);border-radius:var(--radius);font-size:14px}.storagenote span{display:block;color:var(--muted);font-size:12px;margin-top:2px}.storagenote.warn{box-shadow:inset 0 0 0 1px #ff9f0a66}.storagenote.warn b{color:#ff9f0a}.storagenote .btn{flex:none}.convgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.convgrid label{font-size:12px;color:var(--muted);font-weight:600}.convgrid .field{display:block;width:100%;margin-top:6px;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;min-height:52px}#paceTabView .panel{margin-top:12px}.cvrow{padding:10px 0;border-top:.5px solid var(--line);font-size:14px}.cvrow>span:first-child{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.reftable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.reftable th{text-align:left;font-size:11px;color:var(--muted);font-weight:600;padding:6px 4px}.reftable td{padding:11px 4px;border-top:.5px solid var(--line);font-size:15px}.reftable tbody tr{cursor:pointer}.reftable tbody tr:active{background:#2c2c2e}.pastebar{margin:8px 0}.pastebar .btn{width:100%;min-height:46px}#pasteBox{margin:8px 0}#pasteBox textarea{width:100%;font-size:16px;min-height:100px}#pasteBox .btn{margin-top:8px}body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#000;z-index:40;pointer-events:none}header{background:#000;-webkit-backdrop-filter:none;backdrop-filter:none}body::before{display:none}.sheetwrap{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}.sheet{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:#1c1c1e;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}.sheet h2{margin:0 0 12px}.sheetlabel{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:10px}.sheetlabel .field{display:block;width:100%;margin-top:5px}.btn.danger{color:#ff453a}.plansession.overdue .sessiondate{color:#ff9f0a}#runRows tr{cursor:pointer}.prrow{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:13px}.prrow span{flex:1}.prrow input{width:20px;height:20px;accent-color:var(--green);flex:none}html,body{min-height:100%}main{min-height:100vh;min-height:100dvh}html,body{height:100%}body{position:fixed;inset:0;display:flex;flex-direction:column;box-sizing:border-box;padding-top:env(safe-area-inset-top);overflow:hidden;min-height:0}#scroller{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}header{position:static;padding-top:14px}main{min-height:0;padding-bottom:24px}.tabbar{position:static;flex:none}html,body{height:auto}body{position:static;display:block;overflow:visible;padding-top:0}#scroller{overflow:visible}header{padding-top:calc(14px + env(safe-area-inset-top))}main{min-height:0;padding-bottom:calc(96px + env(safe-area-inset-bottom))}.tabbar{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20}body::before{display:block;content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#000;z-index:40;pointer-events:none}.tabbar{bottom:0;bottom:calc(100dvh - 100lvh)}.sheetwrap{bottom:0;bottom:calc(100dvh - 100lvh)}body{min-height:calc(100vh + 2px);min-height:calc(100lvh + 2px)}.tgl{font-size:12px;min-height:34px;white-space:nowrap}.tgl.on{background:var(--green);color:#000}.pbtable td span{display:block;font-size:12px;color:var(--muted);margin-top:2px}.pbtable tbody tr{cursor:default}.pbtable tbody tr.pbmain{cursor:pointer}.gaprow td{font-size:12px;color:var(--muted);padding-top:2px;border-top:none}.pbtable{table-layout:fixed;width:100%}.pbtable th:nth-child(1){width:28%}.pbtable th:nth-child(2){width:33%}.pbtable td,.pbtable th{overflow-wrap:break-word}#toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);background:#2c2c2e;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;z-index:70;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+/* iOS tint: blue for tappable things, green only for success/progress/ticks */
+:root{--tint:#0a84ff;--green:#30d158;--ink:#fff}
+.brand span,.speed,.addbox>summary,.tabbtn.active{color:var(--tint)}
+.btn.primary{background:var(--tint);color:#fff;border-color:var(--tint)}
+.eyebrow,.planweektitle{color:var(--muted)}
+.planweektitle{background:transparent}
+.uploadtag,.pill{background:#2c2c2e;border-color:transparent;color:var(--muted)}
+.importbar{border-color:#48484a}
+.recaphero{border-color:#38383a;background:#1c1c1e}
+.count{color:var(--ink)}
+.monthbar{background:var(--tint)}
+.chart .line{stroke:var(--tint)}.chart .area{fill:var(--tint)}.chart .dot{stroke:var(--tint);fill:#1c1c1e}
+.prrow input{accent-color:var(--tint)}
+.tabbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:600;min-height:50px;padding:6px 0 2px;color:var(--muted)}
+.tabbtn.active{color:var(--tint)}
+.tabbtn svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.grab{width:36px;height:5px;border-radius:3px;background:#48484a;margin:-6px auto 10px}
+.sheethead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-bottom:4px}
+.sheet .sheethead h2{margin:0;font-size:17px;text-align:center}
+.sheetlink{background:none;border:0;color:var(--tint);font:inherit;font-size:17px;padding:8px 0;min-height:44px;text-align:left;cursor:pointer}
+.sheetlink:last-child{text-align:right;font-weight:600}
+.sheet .btn.danger{width:100%;background:#2c2c2e;color:#ff453a;margin-top:16px;min-height:46px}
 </style>
 </head>
 <body>
@@ -219,13 +241,13 @@ select.btn{font-size:16px}
 </main>
 </div>
 <nav id="tabNav" class="tabbar" aria-label="RunLedger sections">
-  <button class="tabbtn active" id="dashboardTabBtn">Dashboard</button>
-  <button class="tabbtn" id="plansTabBtn">Plans</button>
-  <button class="tabbtn" id="paceTabBtn">Pace</button>
-  <button class="tabbtn" id="shoesTabBtn">Shoes</button>
+  <button class="tabbtn active" id="dashboardTabBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span>Dashboard</span></button>
+  <button class="tabbtn" id="plansTabBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10.5h17M8 3v4M16 3v4"/></svg><span>Plans</span></button>
+  <button class="tabbtn" id="paceTabBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 3h5"/></svg><span>Pace</span></button>
+  <button class="tabbtn" id="shoesTabBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.5v-3.2c0-.7.4-1.3 1-1.5l3.8-1.3 2-3.2c.4-.6 1.2-.8 1.8-.4l1.2.8 2-1.2c.6-.4 1.4-.2 1.8.4l2.4 4.3c.3.5.8.8 1.3.9l1.2.3c.9.2 1.5 1 1.5 1.9v1.5z"/><path d="M3 20h18"/></svg><span>Shoes</span></button>
  </nav>
 <div id="toast"></div>
-<div id="sheet" class="sheetwrap" style="display:none"><div class="sheet"><h2 id="sheetTitle"></h2><div id="sheetBody"></div><div class="small" id="sheetErr" style="color:#ff453a;margin-top:8px"></div><div class="formactions"><button class="btn primary" id="sheetSave">Save</button><button class="btn" id="sheetCancel">Cancel</button><button class="btn danger" id="sheetDelete">Delete</button></div></div></div>
+<div id="sheet" class="sheetwrap" style="display:none"><div class="sheet"><div class="grab"></div><div class="sheethead"><button class="sheetlink" id="sheetCancel">Cancel</button><h2 id="sheetTitle"></h2><button class="sheetlink" id="sheetSave">Save</button></div><div id="sheetBody"></div><div class="small" id="sheetErr" style="color:#ff453a;margin-top:8px"></div><button class="btn danger" id="sheetDelete">Delete</button></div></div>
 <script>
 const $=id=>document.getElementById(id), STORAGE_KEY='runledger_workouts_v1', LAST_IMPORT_KEY='runledger_last_import_v1', GOAL_KEY='runledger_goal_v1', PLANS_KEY='runledger_plans_v1', ACTIVE_PLAN_KEY='runledger_active_plan_v1';
 let allRuns=[];
@@ -802,7 +824,7 @@ function renderPBs(){
   const a=bestActual(t),p=predictedTime(t),tg=pbTargets[t],pl=planTarget(t);
   const at=a?`<b>${fmtTime(a.t)}</b><span>${new Date(a.date).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'2-digit'})}${a.src==='split'?' \u00b7 inside a longer run':''}</span>`:'<span>Not run yet</span>';
   const pt=p?`<b>${fmtTime(p.t)}</b><span>${p.n} recent run${p.n>1?'s':''}${a&&p.t<a.t?' \u00b7 beats your best':''}</span>`:'<span>Not enough recent runs</span>';
-  let h=`<tr class="pbmain" data-t="${t}" data-l="${l}"><td><b>${l}</b><span style="color:var(--green)">${tg?'Target '+fmtTime(tg):(pl?'Plan: '+fmtTime(pl.sec)+' \u00b7 tap to set':'Set target')}</span></td><td>${at}</td><td>${pt}</td></tr>`;
+  let h=`<tr class="pbmain" data-t="${t}" data-l="${l}"><td><b>${l}</b><span style="color:var(--tint)">${tg?'Target '+fmtTime(tg):(pl?'Plan: '+fmtTime(pl.sec)+' \u00b7 tap to set':'Set target')}</span></td><td>${at}</td><td>${pt}</td></tr>`;
   if(tg){
    const sp=tg/t,kmh=3600/sp,band=tg*.015,bits=[`Target <b>${fmtTime(tg)}</b> \u00b7 need ${fmtPace(sp)}/km \u00b7 ${kmh.toFixed(1)} km/h \u00b7 ${(kmh/MI).toFixed(1)} mph`];
    if(p){const d=p.t-tg;bits.push(Math.abs(d)<=band?`Predicted: on the line (${d<0?'-':'+'}${fmtTime(Math.abs(d))})`:d<0?`Predicted: <span style="color:var(--green);display:inline">ahead by ${fmtTime(-d)}</span>`:`Predicted: <span style="color:#ff9f0a;display:inline">behind by ${fmtTime(d)}</span>`)}

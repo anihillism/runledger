@@ -3,7 +3,12 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v26):
+New in this version (v27):
+- iOS-style colours: system blue for buttons, links, active tab and charts; green kept for ticks, progress and 'ahead' status; grey section labels.
+- Tab bar icons.
+- Pop-up sheets: Cancel / title / Save top bar, grabber, red Delete button.
+
+v26 changes:
 - Everything refreshes after an import (Next session card, auto-match, Plans, shoes, predictions).
 - Pull down from the top of any page to refresh and check for a new version.
 - The app checks for updates each time you open it or come back to it; the page is fetched from the network first so a new version shows after one reopen, and the app reloads itself once a new version is ready (waiting until you close any open sheet).
