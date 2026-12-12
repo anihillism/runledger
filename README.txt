@@ -3,7 +3,12 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v25):
+New in this version (v26):
+- Everything refreshes after an import (Next session card, auto-match, Plans, shoes, predictions).
+- Pull down from the top of any page to refresh and check for a new version.
+- The app checks for updates each time you open it or come back to it; the page is fetched from the network first so a new version shows after one reopen, and the app reloads itself once a new version is ready (waiting until you close any open sheet).
+
+v25 changes:
 - Personal bests table no longer spills past its card. Each row shows 'Set target' (or 'Plan: 55:00 - tap to set' when your plan has a race session) so the target feature is easy to find.
 
 v24 changes:
