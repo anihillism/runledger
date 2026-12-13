@@ -196,7 +196,11 @@ html:not([data-theme="dark"]) .planweektitle{background:#e5e5ea;color:#3c3c43}
 .titlerow .menubtn{margin-top:-6px;margin-right:-8px;flex:none}
 .seg button.on{background:var(--tint);color:#fff}
 html[data-theme="light"] .seg button.on{background:var(--tint);color:#fff;box-shadow:none}
-@media (prefers-color-scheme: light){html:not([data-theme="dark"]) .seg button.on{background:var(--tint);color:#fff;box-shadow:none}}</style>
+@media (prefers-color-scheme: light){html:not([data-theme="dark"]) .seg button.on{background:var(--tint);color:#fff;box-shadow:none}}
+body::before{display:block!important;content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg)!important;z-index:40;pointer-events:none}
+html[data-theme="light"] .tabbtn.active,html:not([data-theme="dark"]) .tabbtn.active{color:var(--tint)}
+.tabbtn.active{color:var(--tint)}
+</style>
 </head>
 <body>
 <div id="scroller">

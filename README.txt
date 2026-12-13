@@ -3,7 +3,11 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v32):
+New in this version (v33):
+- Light mode: the active tab in the bottom bar is blue again.
+- The area behind the status bar follows the theme colour, so no dark strip shows at the top in light mode.
+
+v32 changes:
 - Title row: the ⋯ button sits on the large-title line. The compact bar only appears once you scroll, so no empty strip at the top.
 - Selected options (period, Appearance) are now highlighted in blue in both themes.
 - Swipe left or right on a page to move between Dashboard, Plans, Pace and Shoes. Swipes on tables, charts, sheets, rows and the period control are ignored.
