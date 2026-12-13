@@ -3,7 +3,10 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v30):
+New in this version (v31):
+- Fix: a leftover diagnostic line (triple-tap on the old title) crashed the script on startup, which stopped the ⋯ button wiring and the rest of startup. It now does nothing if the title is missing.
+
+v30 changes:
 - Fix: the personal-bests target storage was declared after the code that first draws the bests card, which stopped startup partway ("Cannot access 'TGT_KEY' before initialization"). Storage keys are now declared at the top, so startup completes and restores are complete.
 
 v29 changes:

@@ -852,7 +852,7 @@ $('prType').innerHTML=PTYPES.map(t=>`<option>${t}</option>`).join('');
   openSheet('Layout info',[],()=>null,null);$('sheetBody').innerHTML='<pre style="white-space:pre-wrap;font-size:13px;line-height:1.6;margin:0">'+lines.join('\n')+'</pre>';
  }
  let taps=[];
- document.querySelector('.brand').addEventListener('click',()=>{const t=Date.now();taps=taps.filter(x=>t-x<700);taps.push(t);if(taps.length>=3){taps=[];showDiag()}});
+ const brandEl=document.querySelector('.brand');if(brandEl)brandEl.addEventListener('click',()=>{const t=Date.now();taps=taps.filter(x=>t-x<700);taps.push(t);if(taps.length>=3){taps=[];showDiag()}});
 })();
 
 function splitsOf(r){
