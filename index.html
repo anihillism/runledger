@@ -380,7 +380,7 @@ function saveRuns(){try{safeSet(STORAGE_KEY,JSON.stringify(allRuns))}catch(e){se
 function loadSaved(){try{const a=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');if(Array.isArray(a)){allRuns=a.filter(r=>r&&r.date&&num(r.distance)>0&&num(r.duration)>0);render();if(allRuns.length){setStatus(`Restored ${allRuns.length} saved activities from this device.`,true);$('exportBtn').disabled=false}}}catch(e){console.warn(e)}}
 function setStatus(s,good){$('status').textContent=s;$('status').className='status'+(good?' good':'')}
 function markImported(){safeSet(LAST_IMPORT_KEY,new Date().toISOString());renderLastUpload()}
-function renderLastUpload(){const v=localStorage.getItem(LAST_IMPORT_KEY);$('lastUploadTag').textContent='Last upload · '+(v?new Date(v).toLocaleString():'none yet')}
+function renderLastUpload(){let v=null;try{v=localStorage.getItem(LAST_IMPORT_KEY)}catch(e){}$('lastUploadTag').textContent='Last upload · '+(v?new Date(v).toLocaleString():'none yet')}
 function parseXML(txt){
  const doc=new DOMParser().parseFromString(txt,'application/xml');if(doc.querySelector('parsererror'))throw Error('Could not parse this XML file.');
  const out=[];for(const w of doc.getElementsByTagName('Workout')){
@@ -437,7 +437,7 @@ let goal={...DEFAULT_GOAL},plans=[],activePlanId='';
 function loadGoalAndPlans(){
  try{const g=JSON.parse(localStorage.getItem(GOAL_KEY)||'null');if(g&&g.date)goal={...DEFAULT_GOAL,...g}}catch(e){}
  try{const p=JSON.parse(localStorage.getItem(PLANS_KEY)||'[]');if(Array.isArray(p))plans=p}catch(e){}
- activePlanId=localStorage.getItem(ACTIVE_PLAN_KEY)||'';
+ try{activePlanId=localStorage.getItem(ACTIVE_PLAN_KEY)||''}catch(e){activePlanId=''}
 }
 function goalDistance(){return Number(goal.type==='5K'?5:goal.type==='10K'?10:goal.type==='Half marathon'?21.0975:goal.type==='Marathon'?42.195:goal.distanceKm)||21.0975}
 function renderGoal(){
@@ -654,7 +654,7 @@ const BACKUP_KEY='runledger_last_backup_v1';
 async function renderStorage(){
  const el=$('storageNote');if(!el)return;
  let prot=null;try{if(navigator.storage&&navigator.storage.persisted)prot=await navigator.storage.persisted()}catch(e){}
- const last=Number(localStorage.getItem(BACKUP_KEY))||0,days=last?Math.floor((Date.now()-last)/864e5):null;
+ let lastRaw=null;try{lastRaw=localStorage.getItem(BACKUP_KEY)}catch(e){}const last=Number(lastRaw)||0,days=last?Math.floor((Date.now()-last)/864e5):null;
  const has=allRuns.length>0||plans.length>0,stale=has&&(days===null||days>=14);
  if(!has){el.style.display='none';return}
  const protTxt=prot===true?'Storage protected':prot===false?'Storage not protected':'Storage protection unknown';
@@ -958,7 +958,7 @@ function setRange(v){$('range').value=v;document.querySelectorAll('#rangeSeg but
 document.querySelectorAll('#rangeSeg button').forEach(b=>b.addEventListener('click',()=>setRange(b.dataset.v)));
 const THEME_KEY='runledger_theme_v1';
 function applyTheme(v){document.documentElement.dataset.theme=v==='system'?'':v;document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
-applyTheme(localStorage.getItem(THEME_KEY)||'system');
+try{applyTheme(localStorage.getItem(THEME_KEY)||'system')}catch(e){applyTheme('system')}
 document.querySelectorAll('#themeSeg button').forEach(b=>b.addEventListener('click',()=>{safeSet(THEME_KEY,b.dataset.v);applyTheme(b.dataset.v)}));
 $('menuBtn').addEventListener('click',()=>{$('menu').style.display='flex'});
 $('menu').addEventListener('click',e=>{if(e.target.id==='menu')$('menu').style.display='none'});
@@ -996,7 +996,7 @@ document.addEventListener('click',e=>{
  if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Confirm';setTimeout(()=>{b.classList.remove('armed');b.textContent='Delete'},3000);return}
  closeSwipes(null);run?deleteRunByKey(k):deleteSession(k);
 });
-loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();renderNext();renderStorage();renderShoes();renderPredictor();$('lrDate').value=ld(new Date());if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();$('exportBtn').disabled=!allRuns.length;
+try{loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();renderNext();renderStorage();renderShoes();renderPredictor();$('lrDate').value=ld(new Date());if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();$('exportBtn').disabled=!allRuns.length;}catch(e){console.error(e);const b=document.getElementById('status');if(b){b.textContent='Startup error: '+(e&&e.message||e)+'. Tell Claude this message.';b.style.display='block'}}
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Offline support unavailable',e)));
 </script>
 </body></html>
