@@ -102,13 +102,99 @@ select.btn{font-size:16px}
 .sheetlink{background:none;border:0;color:var(--tint);font:inherit;font-size:17px;padding:8px 0;min-height:44px;text-align:left;cursor:pointer}
 .sheetlink:last-child{text-align:right;font-weight:600}
 .sheet .btn.danger{width:100%;background:#2c2c2e;color:#ff453a;margin-top:16px;min-height:46px}
-</style>
+[hidden]{display:none!important}
+.topbar{position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 6px 18px;min-height:44px;background:var(--bg);border-bottom:.5px solid var(--line)}
+.navtitle{font-weight:600;font-size:17px;opacity:0;transition:opacity .15s}
+.menubtn{width:44px;height:40px;border:0;border-radius:20px;background:transparent;color:var(--tint);font-size:26px;line-height:1;cursor:pointer;margin-right:-8px}
+.largetitle{font-size:34px;font-weight:800;letter-spacing:-.6px;line-height:1.1;margin:8px 0 10px}
+.tlinner{flex:1;min-width:0}
+.seg{display:flex;background:#2c2c2e;border-radius:9px;padding:2px;margin-top:12px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:600 13px -apple-system,system-ui,sans-serif;padding:7px 0;border-radius:7px;min-height:32px;cursor:pointer}
+.seg button.on{background:#636366;color:#fff}
+.runlist{margin:0 -16px}
+.runrow{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:.5px solid var(--line);background:var(--panel);cursor:pointer}
+.rl{flex:1;min-width:0}.rl b{font-size:17px;font-weight:600;display:block}
+.rl .sub{display:block;font-size:13px;color:var(--muted)}
+.rr{text-align:right;font-variant-numeric:tabular-nums;flex:none}.rr b{font-size:16px;font-weight:600;display:block}.rr span{display:block;font-size:12px;color:var(--muted)}
+.chev{color:#48484a;font-size:22px;flex:none;margin-left:2px}
+.swipe{position:relative;overflow:hidden}
+.swact{position:absolute;top:0;bottom:0;right:0;display:flex;width:150px}
+.swact button{flex:1;border:0;background:#636366;color:#fff;font:600 15px -apple-system,system-ui,sans-serif;padding:0;cursor:pointer}
+.swact button[data-do=del]{background:#ff453a}
+.swact button.armed{background:#ff453a}
+.sfront{position:relative;background:var(--panel);transition:transform .22s ease}
+.swipe.open .sfront{transform:translateX(-150px)}
+.menusheet .menuinfo{text-align:center;margin-bottom:12px}
+.menulist .btn{width:100%;margin-bottom:8px;min-height:44px}
+.menulabel{margin:14px 0 6px}
+.menudone{width:100%;margin-top:14px;min-height:44px}
+
+html[data-theme="light"]{color-scheme:light;--bg:#f2f2f7;--panel:#ffffff;--panel2:#f2f2f7;--ink:#000000;--muted:#6c6c70;--line:#d1d1d6;--green:#248a3d;--tint:#007aff;--amber:#b25000;--red:#d70015;--blue:#007aff}
+html[data-theme="light"] body{background:#f2f2f7;color:#000}
+html[data-theme="light"] .topbar{background:#f2f2f7}
+html[data-theme="light"] .sheet{background:#f2f2f7}
+html[data-theme="light"] .sheetwrap{background:rgba(0,0,0,.3)}
+html[data-theme="light"] .btn{background:#e5e5ea;color:#000;border-color:#e5e5ea}
+html[data-theme="light"] .btn.primary{background:var(--tint);color:#fff;border-color:var(--tint)}
+html[data-theme="light"] .sheet .btn.danger{background:#fff;color:#d70015}
+html[data-theme="light"] .field{background:#fff;color:#000;border:1px solid #c7c7cc}
+html[data-theme="light"] .tabbar{background:rgba(249,249,249,.94);border-color:#d1d1d6}
+html[data-theme="light"] .tabbtn{color:#8e8e93}
+html[data-theme="light"] .pill,html[data-theme="light"] .uploadtag{background:#e5e5ea;color:#3c3c43}
+html[data-theme="light"] .importbar{background:#fff;border-color:#c7c7cc}
+html[data-theme="light"] .recaphero{background:#fff;border-color:#d1d1d6}
+html[data-theme="light"] .status.good{background:#e8f8ec;color:#1d6b33;border-color:#a8dcb4}
+html[data-theme="light"] .bar{background:#e5e5ea}
+html[data-theme="light"] .seg{background:#e5e5ea}
+html[data-theme="light"] .seg button{color:#000}
+html[data-theme="light"] .seg button.on{background:#fff;color:#000;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+html[data-theme="light"] .grab{background:#c7c7cc}
+html[data-theme="light"] .swact button{background:#8e8e93}
+html[data-theme="light"] .swact button[data-do=del],html[data-theme="light"] .swact button.armed{background:#ff3b30}
+html[data-theme="light"] .sfront,html[data-theme="light"] .runrow{background:#fff}
+html[data-theme="light"] .chev{color:#c7c7cc}
+html[data-theme="light"] .chart .gridline{stroke:#e5e5ea}
+html[data-theme="light"] .reftable tbody tr:active{background:#e5e5ea}
+html[data-theme="light"] .cvrow{border-color:#d1d1d6}
+html[data-theme="light"] .addbox{background:#fff}
+html[data-theme="light"] .planweektitle{background:#e5e5ea;color:#3c3c43}
+@media (prefers-color-scheme: light){
+html:not([data-theme="dark"]){color-scheme:light;--bg:#f2f2f7;--panel:#ffffff;--panel2:#f2f2f7;--ink:#000000;--muted:#6c6c70;--line:#d1d1d6;--green:#248a3d;--tint:#007aff;--amber:#b25000;--red:#d70015;--blue:#007aff}
+html:not([data-theme="dark"]) body{background:#f2f2f7;color:#000}
+html:not([data-theme="dark"]) .topbar{background:#f2f2f7}
+html:not([data-theme="dark"]) .sheet{background:#f2f2f7}
+html:not([data-theme="dark"]) .sheetwrap{background:rgba(0,0,0,.3)}
+html:not([data-theme="dark"]) .btn{background:#e5e5ea;color:#000;border-color:#e5e5ea}
+html:not([data-theme="dark"]) .btn.primary{background:var(--tint);color:#fff;border-color:var(--tint)}
+html:not([data-theme="dark"]) .sheet .btn.danger{background:#fff;color:#d70015}
+html:not([data-theme="dark"]) .field{background:#fff;color:#000;border:1px solid #c7c7cc}
+html:not([data-theme="dark"]) .tabbar{background:rgba(249,249,249,.94);border-color:#d1d1d6}
+html:not([data-theme="dark"]) .tabbtn{color:#8e8e93}
+html:not([data-theme="dark"]) .pill,html:not([data-theme="dark"]) .uploadtag{background:#e5e5ea;color:#3c3c43}
+html:not([data-theme="dark"]) .importbar{background:#fff;border-color:#c7c7cc}
+html:not([data-theme="dark"]) .recaphero{background:#fff;border-color:#d1d1d6}
+html:not([data-theme="dark"]) .status.good{background:#e8f8ec;color:#1d6b33;border-color:#a8dcb4}
+html:not([data-theme="dark"]) .bar{background:#e5e5ea}
+html:not([data-theme="dark"]) .seg{background:#e5e5ea}
+html:not([data-theme="dark"]) .seg button{color:#000}
+html:not([data-theme="dark"]) .seg button.on{background:#fff;color:#000;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+html:not([data-theme="dark"]) .grab{background:#c7c7cc}
+html:not([data-theme="dark"]) .swact button{background:#8e8e93}
+html:not([data-theme="dark"]) .swact button[data-do=del],html:not([data-theme="dark"]) .swact button.armed{background:#ff3b30}
+html:not([data-theme="dark"]) .sfront,html:not([data-theme="dark"]) .runrow{background:#fff}
+html:not([data-theme="dark"]) .chev{color:#c7c7cc}
+html:not([data-theme="dark"]) .chart .gridline{stroke:#e5e5ea}
+html:not([data-theme="dark"]) .reftable tbody tr:active{background:#e5e5ea}
+html:not([data-theme="dark"]) .cvrow{border-color:#d1d1d6}
+html:not([data-theme="dark"]) .addbox{background:#fff}
+html:not([data-theme="dark"]) .planweektitle{background:#e5e5ea;color:#3c3c43}
+}</style>
 </head>
 <body>
 <div id="scroller">
-<header><div><div class="brand">Run<span>Ledger</span></div><div class="sub">Training intelligence · personal running log</div></div><div class="actions"><span class="uploadtag" id="lastUploadTag">Last upload · none yet</span><button class="btn" id="recapBtn">Year recap ↗</button><button class="btn primary" id="exportBtn" disabled>Export backup</button></div></header>
+<div class="topbar"><span class="navtitle" id="navTitle">Dashboard</span><button class="menubtn" id="menuBtn" aria-label="More options">⋯</button></div>
 <main>
- <div class="topline" id="toplineBlock"><div><div class="eyebrow">Performance overview</div><div class="h1">Your running dashboard</div><div class="small" id="updatedLabel">Import your activity history to get started</div></div><label class="small">View period&nbsp; <select id="range" class="btn"><option value="all">All time</option><option value="365">12 months</option><option value="90">90 days</option><option value="28">28 days</option></select></label></div>
+ <div class="largetitle" id="largeTitle">Dashboard</div><div class="topline" id="toplineBlock"><div class="tlinner"><div class="small" id="updatedLabel">Import your activity history to get started</div><div class="seg" id="rangeSeg" role="group" aria-label="View period"><button data-v="28">28D</button><button data-v="90">90D</button><button data-v="365">12M</button><button data-v="all" class="on">All</button></div><select id="range" hidden><option value="all">All time</option><option value="365">12 months</option><option value="90">90 days</option><option value="28">28 days</option></select></div></div>
 
  
  <section id="dashboardTabView">
@@ -152,7 +238,7 @@ select.btn{font-size:16px}
   <section class="panel"><div class="panelhead"><div><h2>Long-run progression</h2><p>Longest activity in each week</p></div><span class="pill">KM</span></div><svg id="longChart" class="chart" viewBox="0 0 620 220" role="img" aria-label="Long run progression"></svg></section>
   <section class="panel"><div class="panelhead"><div><h2>Personal bests</h2><p>What you have run, and what your recent form predicts</p></div></div><div id="pbs"></div><div class="small" style="margin-top:10px">Actual best: your fastest run within 3% of the distance, or the fastest stretch of whole kilometres inside a longer run (needs split data from the export). Predicted: Riegel estimate from your best three runs of the last 8 weeks. Tap a distance to set a target time.</div></section>
  </div>
- <section class="panel"><div class="panelhead"><div><h2>Recent runs</h2><p>Newest activities first · latest 30</p></div><span class="pill" id="runBadge">0 RUNS</span></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Distance</th><th>Duration</th><th>Pace</th><th>Avg HR</th><th>Cadence</th><th>Elevation</th></tr></thead><tbody id="runRows"><tr><td colspan="7" class="empty">Import workouts to see your run history.</td></tr></tbody></table></div></section>
+ <section class="panel"><div class="panelhead"><div><h2>Recent runs</h2><p>Newest activities first · latest 30</p></div><span class="pill" id="runBadge">0 RUNS</span></div><div class="runlist" id="runRows"></div></section>
  <div class="footer">Your activity data is processed locally in this browser and is not uploaded. Imports merge with saved activities using date, distance and duration matching to avoid duplicates. Keep regular JSON backups. Browser storage is device-specific and does not sync between devices. Apple Health XML generally provides workout date, distance and duration; heart rate and cadence are shown when present in the source. Training signals are descriptive, not medical advice or a proprietary training-load score.</div>
 
 
@@ -247,7 +333,7 @@ select.btn{font-size:16px}
   <button class="tabbtn" id="shoesTabBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.5v-3.2c0-.7.4-1.3 1-1.5l3.8-1.3 2-3.2c.4-.6 1.2-.8 1.8-.4l1.2.8 2-1.2c.6-.4 1.4-.2 1.8.4l2.4 4.3c.3.5.8.8 1.3.9l1.2.3c.9.2 1.5 1 1.5 1.9v1.5z"/><path d="M3 20h18"/></svg><span>Shoes</span></button>
  </nav>
 <div id="toast"></div>
-<div id="sheet" class="sheetwrap" style="display:none"><div class="sheet"><div class="grab"></div><div class="sheethead"><button class="sheetlink" id="sheetCancel">Cancel</button><h2 id="sheetTitle"></h2><button class="sheetlink" id="sheetSave">Save</button></div><div id="sheetBody"></div><div class="small" id="sheetErr" style="color:#ff453a;margin-top:8px"></div><button class="btn danger" id="sheetDelete">Delete</button></div></div>
+<div id="menu" class="sheetwrap" style="display:none"><div class="sheet menusheet"><div class="grab"></div><div class="menuinfo"><span class="uploadtag" id="lastUploadTag">Last upload · none yet</span></div><div class="menulist"><button class="btn" id="recapBtn">Year recap ↗</button><button class="btn primary" id="exportBtn" disabled>Export backup</button></div><div class="small menulabel">Appearance</div><div class="seg" id="themeSeg"><button data-v="system" class="on">System</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div><button class="btn menudone" id="menuDone">Done</button></div></div><div id="sheet" class="sheetwrap" style="display:none"><div class="sheet"><div class="grab"></div><div class="sheethead"><button class="sheetlink" id="sheetCancel">Cancel</button><h2 id="sheetTitle"></h2><button class="sheetlink" id="sheetSave">Save</button></div><div id="sheetBody"></div><div class="small" id="sheetErr" style="color:#ff453a;margin-top:8px"></div><button class="btn danger" id="sheetDelete">Delete</button></div></div>
 <script>
 const $=id=>document.getElementById(id), STORAGE_KEY='runledger_workouts_v1', LAST_IMPORT_KEY='runledger_last_import_v1', GOAL_KEY='runledger_goal_v1', PLANS_KEY='runledger_plans_v1', ACTIVE_PLAN_KEY='runledger_active_plan_v1';
 let allRuns=[];
@@ -340,7 +426,8 @@ function render(){
  if(!insight.length)insight.push(['Build your baseline','A few weeks of consistent imported runs will make the trend summaries more useful.']);
  $('insights').innerHTML=insight.map(x=>`<div class="insight"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
  renderPBs();
- $('runRows').innerHTML=rs.slice().reverse().slice(0,30).map(r=>`<tr data-k="${recordKey(r)}"><td>${new Date(r.date).toLocaleDateString()}</td><td><b>${r.distance.toFixed(2)} km</b>${runBadges(r)}</td><td>${duration(r.duration)}</td><td>${pace(r.duration/r.distance)}/km</td><td>${r.hr?Math.round(r.hr)+' bpm':'—'}</td><td>${r.cad?Math.round(r.cad)+' spm':'—'}</td><td>${r.elev?Math.round(r.elev)+' m':'—'}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">No activities in this period.</td></tr>';
+ $('runRows').innerHTML=rs.slice().reverse().slice(0,30).map(r=>{const k=safeText(recordKey(r)),d=new Date(r.date).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}),extra=[r.hr?Math.round(r.hr)+' bpm':'',r.cad?Math.round(r.cad)+' spm':'',r.elev?Math.round(r.elev)+' m':''].filter(Boolean).join(' \u00b7 ');
+ return `<div class="swipe"><div class="swact"><button data-sw="r" data-do="edit" data-k="${k}">Edit</button><button data-sw="r" data-do="del" data-k="${k}">Delete</button></div><div class="sfront runrow" data-k="${k}"><div class="rl"><b>${r.distance.toFixed(2)} km</b><span class="sub">${d} \u00b7 ${duration(r.duration)}</span>${runBadges(r)}</div><div class="rr"><b>${pace(r.duration/r.distance)}/km</b><span>${extra||'&nbsp;'}</span></div><span class="chev">\u203a</span></div></div>`}).join('')||'<div class="small" style="padding:14px 0">No activities in this period.</div>';
  $('runBadge').textContent=rs.length+' RUNS';$('updatedLabel').textContent=allRuns.length?`${allRuns.length} activities saved on this device`:'Import your activity history to get started';
 }
 
@@ -712,7 +799,7 @@ function openShoeSheet(id){
  x?()=>{shoeState.list=shoeState.list.filter(q=>q.id!==x.id);allRuns.forEach(r=>{if(r.shoe===x.id)r.shoe=null});if(shoeState.activeId===x.id)shoeState.activeId='';saveRuns();saveShoes();renderShoes()}:null);
 }
 $('addShoeBtn').addEventListener('click',()=>openShoeSheet(null));
-const _r2=render;render=function(){_r2.apply(this,arguments);$('runRows').querySelectorAll('tr[data-k]').forEach(tr=>tr.addEventListener('click',()=>openRunSheet(tr.dataset.k)));renderShoes();renderPredictor()};
+const _r2=render;render=function(){_r2.apply(this,arguments);$('runRows').querySelectorAll('.sfront[data-k]').forEach(el=>el.addEventListener('click',()=>openRunSheet(el.dataset.k)));renderShoes();renderPredictor()};
 
 const PTYPES=['Tempo','Intervals','Race','Long run','Easy','Recovery','Other'],RIEGEL=1.06;
 let prExcl=new Set();
@@ -864,6 +951,51 @@ let ptr=null;
 addEventListener('touchstart',e=>{ptr=(window.scrollY<=0&&e.touches.length===1&&$('sheet').style.display!=='flex')?{y:e.touches[0].clientY,go:false}:null},{passive:true});
 addEventListener('touchmove',e=>{if(ptr)ptr.go=(e.touches[0].clientY-ptr.y>110&&window.scrollY<=0)},{passive:true});
 addEventListener('touchend',()=>{if(ptr&&ptr.go)refreshApp();ptr=null});
+
+const _sat=setActiveTab;setActiveTab=function(t){_sat(t);const n={dashboard:'Dashboard',plans:'Plans',pace:'Pace',shoes:'Shoes'}[t]||'';$('largeTitle').textContent=n;$('navTitle').textContent=n};
+addEventListener('scroll',()=>{const f=Math.min(1,Math.max(0,(scrollY-24)/30));$('navTitle').style.opacity=f;$('largeTitle').style.opacity=1-f},{passive:true});
+function setRange(v){$('range').value=v;document.querySelectorAll('#rangeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));render()}
+document.querySelectorAll('#rangeSeg button').forEach(b=>b.addEventListener('click',()=>setRange(b.dataset.v)));
+const THEME_KEY='runledger_theme_v1';
+function applyTheme(v){document.documentElement.dataset.theme=v==='system'?'':v;document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+applyTheme(localStorage.getItem(THEME_KEY)||'system');
+document.querySelectorAll('#themeSeg button').forEach(b=>b.addEventListener('click',()=>{safeSet(THEME_KEY,b.dataset.v);applyTheme(b.dataset.v)}));
+$('menuBtn').addEventListener('click',()=>{$('menu').style.display='flex'});
+$('menu').addEventListener('click',e=>{if(e.target.id==='menu')$('menu').style.display='none'});
+$('menuDone').addEventListener('click',()=>{$('menu').style.display='none'});
+['recapBtn','exportBtn'].forEach(id=>$(id).addEventListener('click',()=>{$('menu').style.display='none'}));
+function deleteRunByKey(key){const r=allRuns.find(x=>recordKey(x)===key);deletedKeys.add(key);if(r&&r.k0)deletedKeys.add(r.k0);safeSet(DEL_KEY,JSON.stringify([...deletedKeys]));allRuns=allRuns.filter(x=>recordKey(x)!==key);saveRuns();render();renderNext()}
+function deleteSession(id){const p=activePlan();if(!p)return;p.workouts=p.workouts.filter(x=>x.id!==id);savePlans();renderPlans()}
+function wrapSessions(){const L=$('planWorkoutList');if(!L)return;L.querySelectorAll('.plansession').forEach(n=>{const cb=n.querySelector('[data-done-workout]');if(!cb||n.parentNode.classList.contains('swipe'))return;const id=safeText(cb.dataset.doneWorkout);const w=document.createElement('div');w.className='swipe';w.innerHTML='<div class="swact"><button data-sw="s" data-do="edit" data-k="'+id+'">Edit</button><button data-sw="s" data-do="del" data-k="'+id+'">Delete</button></div>';n.parentNode.insertBefore(w,n);w.appendChild(n);n.classList.add('sfront')})}
+const _rp=renderPlans;renderPlans=function(){_rp.apply(this,arguments);wrapSessions()};
+let swMoved=false,swOpen=null,swDrag=null;
+function closeSwipes(keep){document.querySelectorAll('.swipe.open').forEach(w=>{if(w!==keep)w.classList.remove('open')});swOpen=keep||null}
+document.addEventListener('touchstart',e=>{swMoved=false;const f=e.target.closest&&e.target.closest('.sfront');swDrag=f?{f,w:f.parentNode,x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,on:false}:null},{passive:true});
+document.addEventListener('touchmove',e=>{
+ if(!swDrag)return;const t=e.touches[0],dx=t.clientX-swDrag.x,dy=t.clientY-swDrag.y;
+ if(!swDrag.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){swDrag=null;return}if(Math.abs(dx)<10)return;swDrag.on=true;swMoved=true}
+ swDrag.dx=dx;const base=swDrag.w.classList.contains('open')?-150:0;
+ swDrag.f.style.transition='none';swDrag.f.style.transform='translateX('+Math.max(-150,Math.min(0,base+dx))+'px)';
+},{passive:true});
+document.addEventListener('touchend',()=>{
+ if(!swDrag)return;const d=swDrag;swDrag=null;if(!d.on)return;
+ d.f.style.transition='';d.f.style.transform='';
+ const open=d.w.classList.contains('open'),want=open?d.dx<40:d.dx<-60;
+ closeSwipes(want?d.w:null);if(want)d.w.classList.add('open');
+});
+document.addEventListener('click',e=>{
+ if(e.target.closest&&e.target.closest('.swact'))return;
+ if(swMoved){swMoved=false;e.stopPropagation();e.preventDefault();return}
+ if(swOpen){closeSwipes(null);e.stopPropagation();e.preventDefault()}
+},true);
+document.addEventListener('click',e=>{
+ const b=e.target.closest&&e.target.closest('.swact button');if(!b)return;
+ e.stopPropagation();
+ const run=b.dataset.sw==='r',k=b.dataset.k;
+ if(b.dataset.do==='edit'){closeSwipes(null);run?openRunSheet(k):openWorkoutSheet(k);return}
+ if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Confirm';setTimeout(()=>{b.classList.remove('armed');b.textContent='Delete'},3000);return}
+ closeSwipes(null);run?deleteRunByKey(k):deleteSession(k);
+});
 loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();renderNext();renderStorage();renderShoes();renderPredictor();$('lrDate').value=ld(new Date());if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();$('exportBtn').disabled=!allRuns.length;
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Offline support unavailable',e)));
 </script>

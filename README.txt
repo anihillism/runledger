@@ -3,7 +3,13 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v27):
+New in this version (v28):
+- Compact title bar: each tab has a large title that shrinks into the bar on scroll. Year recap, Export backup and last-upload info moved into the ⋯ menu.
+- View period is a segmented control (28D / 90D / 12M / All).
+- Run rows are list rows (date and distance left, pace and heart rate right). Swipe a run or plan session left for Edit and Delete (tap Delete twice to confirm).
+- Light mode: System / Light / Dark in the ⋯ menu. Light colours are a first pass, so tell me any spots that look wrong.
+
+v27 changes:
 - iOS-style colours: system blue for buttons, links, active tab and charts; green kept for ticks, progress and 'ahead' status; grey section labels.
 - Tab bar icons.
 - Pop-up sheets: Cancel / title / Save top bar, grabber, red Delete button.
