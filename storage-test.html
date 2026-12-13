@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RunLedger storage test</title>
+<style>
+body{font:16px/1.5 -apple-system,system-ui,sans-serif;background:#000;color:#fff;margin:0;padding:env(safe-area-inset-top,20px) 18px 40px}
+h1{font-size:26px;margin:12px 0}
+pre{background:#1c1c1e;padding:14px;border-radius:12px;white-space:pre-wrap;font-size:13px;line-height:1.5}
+button{width:100%;min-height:48px;border:0;border-radius:12px;background:#0a84ff;color:#fff;font:600 17px inherit;margin:8px 0}
+</style></head><body>
+<h1>Storage test</h1>
+<p>Tap "Write test", fully close the app, reopen it, open this page again and tap "Read test". This checks whether saved data survives a restart.</p>
+<button id="w">Write test</button>
+<button id="r">Read test</button>
+<button id="k">Show RunLedger data</button>
+<pre id="out">Tap a button.</pre>
+<script>
+const out=document.getElementById('out');
+const log=(...a)=>{out.textContent=a.join('\n')};
+const TEST='runledger_storage_test_v1';
+document.getElementById('w').onclick=async()=>{
+  const lines=[];
+  try{localStorage.setItem(TEST,JSON.stringify({at:new Date().toISOString()}));lines.push('localStorage write: OK');}
+  catch(e){lines.push('localStorage write FAILED: '+e.name+' '+e.message);}
+  try{lines.push('localStorage read back: '+localStorage.getItem(TEST));}catch(e){lines.push('read FAILED: '+e.message)}
+  try{lines.push('persisted (protected): '+(await navigator.storage.persisted()));}catch(e){lines.push('persisted: unavailable')}
+  try{const est=await navigator.storage.estimate();lines.push('storage used: '+Math.round((est.usage||0)/1024)+' KB of '+Math.round((est.quota||0)/1048576)+' MB');}catch(e){}
+  lines.push('standalone (Home Screen app): '+(navigator.standalone===true));
+  log(lines.join('\n'));
+};
+document.getElementById('r').onclick=()=>{
+  let v=null;try{v=localStorage.getItem(TEST)}catch(e){}
+  log(v?'Test value survived: '+v+'\n\nStorage persists between launches.':'Test value is MISSING. Storage is not persisting in this app.');
+};
+document.getElementById('k').onclick=()=>{
+  const lines=[];
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('runledger_')){const v=localStorage.getItem(k);lines.push(k+': '+Math.round(v.length/1024)+' KB'+(k.includes('workouts')?' (runs: '+(JSON.parse(v).length||0)+')':''))}}
+  log(lines.length?lines.join('\n'):'No RunLedger data found in this app\'s storage.');
+};
+</script></body></html>
