@@ -3,7 +3,10 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v29):
+New in this version (v30):
+- Fix: the personal-bests target storage was declared after the code that first draws the bests card, which stopped startup partway ("Cannot access 'TGT_KEY' before initialization"). Storage keys are now declared at the top, so startup completes and restores are complete.
+
+v29 changes:
 - Fix: the theme setting read browser storage without protection, which stopped the app starting in some previews. All storage reads at startup are now guarded, and a startup error shows as a message instead of an empty app.
 
 v28 changes:

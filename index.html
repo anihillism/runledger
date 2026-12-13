@@ -336,6 +336,7 @@ html:not([data-theme="dark"]) .planweektitle{background:#e5e5ea;color:#3c3c43}
 <div id="menu" class="sheetwrap" style="display:none"><div class="sheet menusheet"><div class="grab"></div><div class="menuinfo"><span class="uploadtag" id="lastUploadTag">Last upload · none yet</span></div><div class="menulist"><button class="btn" id="recapBtn">Year recap ↗</button><button class="btn primary" id="exportBtn" disabled>Export backup</button></div><div class="small menulabel">Appearance</div><div class="seg" id="themeSeg"><button data-v="system" class="on">System</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div><button class="btn menudone" id="menuDone">Done</button></div></div><div id="sheet" class="sheetwrap" style="display:none"><div class="sheet"><div class="grab"></div><div class="sheethead"><button class="sheetlink" id="sheetCancel">Cancel</button><h2 id="sheetTitle"></h2><button class="sheetlink" id="sheetSave">Save</button></div><div id="sheetBody"></div><div class="small" id="sheetErr" style="color:#ff453a;margin-top:8px"></div><button class="btn danger" id="sheetDelete">Delete</button></div></div>
 <script>
 const $=id=>document.getElementById(id), STORAGE_KEY='runledger_workouts_v1', LAST_IMPORT_KEY='runledger_last_import_v1', GOAL_KEY='runledger_goal_v1', PLANS_KEY='runledger_plans_v1', ACTIVE_PLAN_KEY='runledger_active_plan_v1';
+const TGT_KEY='runledger_targets_v1';var pbTargets={};try{pbTargets=JSON.parse(localStorage.getItem(TGT_KEY)||'{}')||{}}catch(e){}
 let allRuns=[];
 const num=v=>{if(v===null||v===undefined||v==='')return null;const n=Number(v);return Number.isFinite(n)?n:null};
 function pick(o,keys){for(const k of keys)if(o&&o[k]!==undefined&&o[k]!==null)return o[k];return null}
@@ -868,8 +869,6 @@ function bestActual(t){
  }
  return best;
 }
-const TGT_KEY='runledger_targets_v1';
-var pbTargets={};try{pbTargets=JSON.parse(localStorage.getItem(TGT_KEY)||'{}')||{}}catch(e){}
 function saveTargets(){safeSet(TGT_KEY,JSON.stringify(pbTargets))}
 function parseTime(t){
  const p=String(t||'').trim().split(':');
