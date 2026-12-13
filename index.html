@@ -188,13 +188,21 @@ html:not([data-theme="dark"]) .reftable tbody tr:active{background:#e5e5ea}
 html:not([data-theme="dark"]) .cvrow{border-color:#d1d1d6}
 html:not([data-theme="dark"]) .addbox{background:#fff}
 html:not([data-theme="dark"]) .planweektitle{background:#e5e5ea;color:#3c3c43}
-}</style>
+}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 4px) 12px 4px 18px;min-height:44px;background:var(--bg);border-bottom:.5px solid var(--line);transform:translateY(-110%);transition:transform .2s ease}
+.topbar.scrolled{transform:none}
+.topbar .menubtn{margin-right:-8px}
+.titlerow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-top:env(safe-area-inset-top,0px)}
+.titlerow .menubtn{margin-top:-6px;margin-right:-8px;flex:none}
+.seg button.on{background:var(--tint);color:#fff}
+html[data-theme="light"] .seg button.on{background:var(--tint);color:#fff;box-shadow:none}
+@media (prefers-color-scheme: light){html:not([data-theme="dark"]) .seg button.on{background:var(--tint);color:#fff;box-shadow:none}}</style>
 </head>
 <body>
 <div id="scroller">
-<div class="topbar"><span class="navtitle" id="navTitle">Dashboard</span><button class="menubtn" id="menuBtn" aria-label="More options">⋯</button></div>
+<div class="topbar" id="topbar"><span class="navtitle" id="navTitle">Dashboard</span><button class="menubtn" id="menuBtn2" aria-label="More options">⋯</button></div>
 <main>
- <div class="largetitle" id="largeTitle">Dashboard</div><div class="topline" id="toplineBlock"><div class="tlinner"><div class="small" id="updatedLabel">Import your activity history to get started</div><div class="seg" id="rangeSeg" role="group" aria-label="View period"><button data-v="28">28D</button><button data-v="90">90D</button><button data-v="365">12M</button><button data-v="all" class="on">All</button></div><select id="range" hidden><option value="all">All time</option><option value="365">12 months</option><option value="90">90 days</option><option value="28">28 days</option></select></div></div>
+ <div class="titlerow"><div class="largetitle" id="largeTitle">Dashboard</div><button class="menubtn" id="menuBtn" aria-label="More options">⋯</button></div><div class="topline" id="toplineBlock"><div class="tlinner"><div class="small" id="updatedLabel">Import your activity history to get started</div><div class="seg" id="rangeSeg" role="group" aria-label="View period"><button data-v="28">28D</button><button data-v="90">90D</button><button data-v="365">12M</button><button data-v="all" class="on">All</button></div><select id="range" hidden><option value="all">All time</option><option value="365">12 months</option><option value="90">90 days</option><option value="28">28 days</option></select></div></div>
 
  
  <section id="dashboardTabView">
@@ -952,14 +960,14 @@ addEventListener('touchmove',e=>{if(ptr)ptr.go=(e.touches[0].clientY-ptr.y>110&&
 addEventListener('touchend',()=>{if(ptr&&ptr.go)refreshApp();ptr=null});
 
 const _sat=setActiveTab;setActiveTab=function(t){_sat(t);const n={dashboard:'Dashboard',plans:'Plans',pace:'Pace',shoes:'Shoes'}[t]||'';$('largeTitle').textContent=n;$('navTitle').textContent=n};
-addEventListener('scroll',()=>{const f=Math.min(1,Math.max(0,(scrollY-24)/30));$('navTitle').style.opacity=f;$('largeTitle').style.opacity=1-f},{passive:true});
+addEventListener('scroll',()=>{$('topbar').classList.toggle('scrolled',scrollY>70)},{passive:true});
 function setRange(v){$('range').value=v;document.querySelectorAll('#rangeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));render()}
 document.querySelectorAll('#rangeSeg button').forEach(b=>b.addEventListener('click',()=>setRange(b.dataset.v)));
 const THEME_KEY='runledger_theme_v1';
 function applyTheme(v){document.documentElement.dataset.theme=v==='system'?'':v;document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
 try{applyTheme(localStorage.getItem(THEME_KEY)||'system')}catch(e){applyTheme('system')}
 document.querySelectorAll('#themeSeg button').forEach(b=>b.addEventListener('click',()=>{safeSet(THEME_KEY,b.dataset.v);applyTheme(b.dataset.v)}));
-$('menuBtn').addEventListener('click',()=>{$('menu').style.display='flex'});
+['menuBtn','menuBtn2'].forEach(id=>$(id).addEventListener('click',()=>{$('menu').style.display='flex'}));
 $('menu').addEventListener('click',e=>{if(e.target.id==='menu')$('menu').style.display='none'});
 $('menuDone').addEventListener('click',()=>{$('menu').style.display='none'});
 ['recapBtn','exportBtn'].forEach(id=>$(id).addEventListener('click',()=>{$('menu').style.display='none'}));
@@ -995,7 +1003,18 @@ document.addEventListener('click',e=>{
  if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Confirm';setTimeout(()=>{b.classList.remove('armed');b.textContent='Delete'},3000);return}
  closeSwipes(null);run?deleteRunByKey(k):deleteSession(k);
 });
-try{loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();renderNext();renderStorage();renderShoes();renderPredictor();$('lrDate').value=ld(new Date());if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();$('exportBtn').disabled=!allRuns.length;}catch(e){console.error(e);const b=document.getElementById('status');if(b){b.textContent='Startup error: '+(e&&e.message||e)+'. Tell Claude this message.';b.style.display='block'}}
+try{
+const TABS=['dashboard','plans','pace','shoes'];
+let tsx=null,tsy=null,tsIgnore=false;
+document.addEventListener('touchstart',e=>{const t=e.touches[0];tsx=t.clientX;tsy=t.clientY;tsIgnore=e.touches.length>1||!!(e.target.closest&&e.target.closest('.swipe,.tablewrap,.seg,.reftable,.chart,input,select,textarea,#sheet,#menu,#recapView'));},{passive:true});
+document.addEventListener('touchend',e=>{
+ if(tsx===null||tsIgnore)return;const t=e.changedTouches[0],dx=t.clientX-tsx,dy=t.clientY-tsy;tsx=null;
+ if(Math.abs(dx)<70||Math.abs(dy)>50)return;
+ if($('sheet').style.display==='flex'||$('menu').style.display==='flex')return;
+ const rv=$('recapView');if(rv&&rv.classList.contains('open'))return;
+ const i=TABS.indexOf(activeTab),n=dx<0?i+1:i-1;if(n<0||n>=TABS.length)return;setActiveTab(TABS[n]);
+});
+loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();renderNext();renderStorage();renderShoes();renderPredictor();$('lrDate').value=ld(new Date());if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();$('exportBtn').disabled=!allRuns.length;}catch(e){console.error(e);const b=document.getElementById('status');if(b){b.textContent='Startup error: '+(e&&e.message||e)+'. Tell Claude this message.';b.style.display='block'}}
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Offline support unavailable',e)));
 </script>
 </body></html>

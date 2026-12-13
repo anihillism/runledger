@@ -3,7 +3,12 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v31):
+New in this version (v32):
+- Title row: the ⋯ button sits on the large-title line. The compact bar only appears once you scroll, so no empty strip at the top.
+- Selected options (period, Appearance) are now highlighted in blue in both themes.
+- Swipe left or right on a page to move between Dashboard, Plans, Pace and Shoes. Swipes on tables, charts, sheets, rows and the period control are ignored.
+
+v31 changes:
 - Fix: a leftover diagnostic line (triple-tap on the old title) crashed the script on startup, which stopped the ⋯ button wiring and the rest of startup. It now does nothing if the title is missing.
 
 v30 changes:
