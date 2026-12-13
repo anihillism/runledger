@@ -3,7 +3,11 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v33):
+New in this version (v34):
+- Fix: restoring a backup now keeps heart rate, cadence and elevation. Backups store these under short names (hr, cad, elev) that the importer did not recognise.
+- Your existing backup file already contains these values, so restoring it again will bring them back.
+
+v33 changes:
 - Light mode: the active tab in the bottom bar is blue again.
 - The area behind the status bar follows the theme colour, so no dark strip shows at the top in light mode.
 

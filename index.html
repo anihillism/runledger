@@ -369,10 +369,10 @@ function normalizeRecord(r){
  if(dur===null&&end)dur=(end-start)/1000;
  if(dur===null||dur<=0)return null;
  if(dur>86400)dur/=1000;
- let hr=num(pick(r,['averageHeartRate','avgHeartRate','avg_hr','heartRate','meanHeartRate']));
+ let hr=num(pick(r,['averageHeartRate','avgHeartRate','avg_hr','heartRate','meanHeartRate','hr']));
  if(hr===null&&r.heartRate&&typeof r.heartRate==='object')hr=num(r.heartRate.average);
- const cad=num(pick(r,['averageCadence','avgCadence','avg_cadence','cadence']));
- const elev=num(pick(r,['elevationGain','totalElevationGain','elevation','elevation_gain','totalAscent']));
+ const cad=num(pick(r,['averageCadence','avgCadence','avg_cadence','cadence','cad']));
+ const elev=num(pick(r,['elevationGain','totalElevationGain','elevation','elevation_gain','totalAscent','elev']));
  const calories=num(pick(r,['totalEnergyBurned','activeEnergyBurned','calories','activeCalories','energy']));
  return {date:start.toISOString(),distance:dist,duration:dur,hr,cad,elev,calories,name:pick(r,['workoutType','activityType','type','name'])||'Running',...(r.shoe?{shoe:String(r.shoe)}:{}),...splitsOf(r),...(r.tag?{tag:String(r.tag)}:{}),...(r.k0?{k0:String(r.k0)}:{})};
 }
