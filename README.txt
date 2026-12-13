@@ -3,7 +3,16 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v34):
+New in this version (v35): dashboard review
+- This week card (replaces Training focus): distance so far, planned distance and sessions from the active plan, and the last 7 days against your 4-week average with a load flag.
+- Training phase text comes from your active plan (plan name, week X of Y, this week's session).
+- Goal readiness: predicted time against your goal range, and longest run against the goal distance. The duplicate longest-run row is gone.
+- Easy-run HR: average heart rate across your last 8 easy and long runs (the all-run average is replaced).
+- Aerobic efficiency card: pace and heart rate on your last 4 easy or long runs, compared with the 4 before.
+- Intensity mix card: share of distance by run type for the selected period, with the easy-and-long share at the top.
+- Training signals now show untagged runs and runs missing heart rate or cadence.
+
+v34 changes:
 - Fix: restoring a backup now keeps heart rate, cadence and elevation. Backups store these under short names (hr, cad, elev) that the importer did not recognise.
 - Your existing backup file already contains these values, so restoring it again will bring them back.
 

@@ -200,7 +200,23 @@ html[data-theme="light"] .seg button.on{background:var(--tint);color:#fff;box-sh
 body::before{display:block!important;content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg)!important;z-index:40;pointer-events:none}
 html[data-theme="light"] .tabbtn.active,html:not([data-theme="dark"]) .tabbtn.active{color:var(--tint)}
 .tabbtn.active{color:var(--tint)}
-</style>
+
+.cardh{font-size:20px;font-weight:700;letter-spacing:-.3px;margin:4px 0 6px}
+.wkbig{font-size:34px;font-weight:800;letter-spacing:-.6px;margin:2px 0 6px}
+.wkrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:.5px solid var(--line);font-size:14px}.wkrow span{color:var(--muted)}
+.wkflag{border-radius:12px;padding:10px 12px;margin:10px 0 6px;background:#2c2c2e;font-size:13px}.wkflag b{display:block;font-size:14px;margin-bottom:2px}
+.wkflag.warn{background:#3a2a12}.wkflag.warn b{color:#ff9f0a}.wkflag.good b{color:var(--green)}
+.mixbar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:12px 0 10px;background:#2c2c2e}.mixbar i{display:block;height:100%}
+.mixlegend{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13px}.mixlegend span{display:flex;align-items:center;gap:6px}.mixlegend i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+
+html[data-theme="light"] .wkflag{background:#e5e5ea}
+html[data-theme="light"] .wkflag.warn{background:#fff1e0}
+html[data-theme="light"] .mixbar{background:#e5e5ea}
+@media (prefers-color-scheme: light){
+html:not([data-theme="dark"]) .wkflag{background:#e5e5ea}
+html:not([data-theme="dark"]) .wkflag.warn{background:#fff1e0}
+html:not([data-theme="dark"]) .mixbar{background:#e5e5ea}
+}</style>
 </head>
 <body>
 <div id="scroller">
@@ -219,7 +235,8 @@ html[data-theme="light"] .tabbtn.active,html:not([data-theme="dark"]) .tabbtn.ac
  <div id="status" class="status">No activity loaded yet. Choose your Apple Health export file, .</div>
  <section class="race">
   <div class="racebox"><div><div class="eyebrow" id="raceEyebrow">Next goal</div><h2 id="raceNameDisplay">Half marathon</h2><div class="small" id="raceMetaDisplay">Choose your target and date in Goal settings.</div></div><div style="text-align:right"><div class="count" id="countdown">—</div><div class="countlabel" id="countLabel">days to goal</div></div></div>
-  <div class="racegoal"><div class="eyebrow">Training focus</div><h2 style="margin:3px 0;font-size:16px" id="phase">Base & consistency</h2><div class="small" id="phaseText">Build gradually and protect recovery between sessions.</div><div class="goalrow"><span class="muted">Goal distance</span><b id="goalDistanceLabel">21.1 km</b></div><div class="bar"><i id="goalBar" style="width:0%"></i></div><div class="goalrow"><span class="muted">Longest run on record</span><b id="longestGoal">—</b></div><button class="btn" id="editGoalBtn" style="margin-top:12px">Edit target</button></div>
+  <section class="panel" id="weekCard"></section>
+  <div class="racegoal"><div class="eyebrow">Training phase</div><h2 style="margin:3px 0;font-size:16px" id="phase">Base & consistency</h2><div class="small" id="phaseText">Build gradually and protect recovery between sessions.</div><div class="goalrow"><span class="muted">Goal distance</span><b id="goalDistanceLabel">21.1 km</b></div><div class="bar"><i id="goalBar" style="width:0%"></i></div><span id="longestGoal" hidden></span><div class="small" id="goalReady" style="margin-top:10px"></div><button class="btn" id="editGoalBtn" style="margin-top:12px">Edit target</button></div>
  </section>
  <section class="panel goalsettings" id="goalSettings" style="display:none;margin-bottom:14px">
   <div class="panelhead"><div><h2>Goal settings</h2><p>Choose the event, date and optional finish-time target.</p></div></div>
@@ -239,11 +256,13 @@ html[data-theme="light"] .tabbtn.active,html:not([data-theme="dark"]) .tabbtn.ac
   <div class="card"><div class="klabel">Longest run</div><div class="kvalue" id="longest">—</div><div class="khint" id="longDate">All-time distance</div></div>
   <div class="card"><div class="klabel">Last 7 days</div><div class="kvalue" id="seven">—</div><div class="khint">Kilometres</div></div>
   <div class="card"><div class="klabel">Last 28 days</div><div class="kvalue" id="twentyeight">—</div><div class="khint">Kilometres</div></div>
-  <div class="card"><div class="klabel">Recent avg HR</div><div class="kvalue" id="avgHr">—</div><div class="khint">BPM · where recorded</div></div>
+  <div class="card"><div class="klabel">Easy-run HR</div><div class="kvalue" id="avgHr">—</div><div class="khint">BPM · easy &amp; long runs</div></div>
   <div class="card"><div class="klabel">Recent cadence</div><div class="kvalue" id="avgCad">—</div><div class="khint">Steps/min · where recorded</div></div>
  </section>
  <div class="two">
   <section class="panel"><div class="panelhead"><div><h2>Weekly training volume</h2><p>Distance by week · latest 16 weeks</p></div><span class="pill">KM / WEEK</span></div><svg id="weeklyChart" class="chart" viewBox="0 0 620 220" role="img" aria-label="Weekly running distance"></svg></section>
+  <section class="panel" id="mixCard"></section>
+  <section class="panel" id="effCard"></section>
   <section class="panel"><div class="panelhead"><div><h2>Training signals</h2><p>Recent consistency and effort context</p></div></div><div class="statlist" id="signals"></div><div id="insights"></div></section>
  </div>
  <div class="two">
@@ -1018,6 +1037,79 @@ document.addEventListener('touchend',e=>{
  const rv=$('recapView');if(rv&&rv.classList.contains('open'))return;
  const i=TABS.indexOf(activeTab),n=dx<0?i+1:i-1;if(n<0||n>=TABS.length)return;setActiveTab(TABS[n]);
 });
+
+function mondayOf(d){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+const CAT_COL={Easy:'#30d158',Long:'#64d2ff',Tempo:'#ff9f0a',Intervals:'#ff453a',Race:'#bf5af2',Other:'#8e8e93',Untagged:'#48484a'};
+function catOf(r){const t=runType(r).t;if(!t)return 'Untagged';if(/easy|recovery/i.test(t))return 'Easy';if(/long/i.test(t))return 'Long';if(/tempo/i.test(t))return 'Tempo';if(/interval/i.test(t))return 'Intervals';if(/race/i.test(t))return 'Race';return 'Other'}
+function periodRuns(){const days=Number($('range').value);let rs=allRuns.slice();if(days){const cut=new Date();cut.setDate(cut.getDate()-days);rs=rs.filter(r=>new Date(r.date)>=cut)}return rs}
+function hmsToSec(t){const p=String(t).split(':').map(Number);if(!p.length||p.some(isNaN))return 0;if(p.length===2)return p[0]*3600+p[1]*60;if(p.length===3)return p[0]*3600+p[1]*60+p[2];return 0}
+function renderWeekCard(){
+ const el=$('weekCard');if(!el)return;
+ const mon=mondayOf(new Date()),nextMon=new Date(mon.getTime()+7*864e5);
+ const thisWk=allRuns.filter(r=>new Date(r.date)>=mon).reduce((a,r)=>a+r.distance,0);
+ const d7=allRuns.filter(r=>new Date(r.date)>=new Date(Date.now()-7*864e5)).reduce((a,r)=>a+r.distance,0);
+ const d28=allRuns.filter(r=>new Date(r.date)>=new Date(Date.now()-28*864e5)).reduce((a,r)=>a+r.distance,0);
+ const chronic=d28/4,ratio=chronic?d7/chronic:null;
+ let plan='';const p=activePlan();
+ if(p){const wk=p.workouts.filter(w=>{if(!w.date)return false;const d=new Date(w.date+'T00:00:00');return d>=mon&&d<nextMon&&!/rest|strength/i.test(w.type||'')});
+  if(wk.length){const planned=wk.reduce((a,w)=>a+(Number(w.distanceKm)||0),0),done=wk.filter(w=>w.done===true).length;
+   plan=`<div class="wkrow"><span>Planned this week</span><b>${planned?planned.toFixed(1)+' km · ':''}${done} of ${wk.length} sessions</b></div>`}}
+ const f=ratio===null?['Not enough data yet','Keep logging runs to see how this week compares.','']:ratio>1.3?['Load rising fast','The last 7 days are well above your 4-week average. Consider an easier session.','warn']:ratio<0.8?['Lighter than usual','The last 7 days are below your 4-week average. Fine after a rest week.','']:['Load in range','The last 7 days are close to your 4-week average.','good'];
+ el.innerHTML=`<div class="eyebrow">This week</div><div class="wkbig">${thisWk.toFixed(1)} km</div>${plan}<div class="wkrow"><span>Last 7 days ÷ 4-week average</span><b>${ratio===null?'—':ratio.toFixed(2)}</b></div><div class="wkflag ${f[2]}"><b>${f[0]}</b><span>${f[1]}</span></div><div class="small">A rough guide from distance alone. It ignores pace, effort and sleep.</div>`;
+}
+function renderMixCard(){
+ const el=$('mixCard');if(!el)return;
+ const rs=periodRuns(),tot=rs.reduce((a,r)=>a+r.distance,0);
+ if(!tot){el.innerHTML='<div class="eyebrow">Intensity mix</div><div class="small">No runs in this period.</div>';return}
+ const by={};rs.forEach(r=>{const c=catOf(r);by[c]=(by[c]||0)+r.distance});
+ const order=['Easy','Long','Tempo','Intervals','Race','Other','Untagged'].filter(c=>by[c]);
+ const aer=((by.Easy||0)+(by.Long||0))/tot*100;
+ el.innerHTML=`<div class="eyebrow">Intensity mix</div><div class="cardh">${aer.toFixed(0)}% easy &amp; long</div><div class="small">Share of distance in this period. Many plans aim for most running to feel easy. Tagged runs and plan matches drive this.</div><div class="mixbar">${order.map(c=>`<i style="width:${(by[c]/tot*100).toFixed(1)}%;background:${CAT_COL[c]}"></i>`).join('')}</div><div class="mixlegend">${order.map(c=>`<span><i style="background:${CAT_COL[c]}"></i>${c} ${(by[c]/tot*100).toFixed(0)}% · ${by[c].toFixed(1)} km</span>`).join('')}</div>`;
+}
+function renderEffCard(){
+ const el=$('effCard');if(!el)return;
+ const ea=allRuns.filter(r=>r.hr>0&&r.distance>=3&&['Easy','Long'].includes(catOf(r))).sort((a,b)=>new Date(a.date)-new Date(b.date));
+ if(ea.length<4){el.innerHTML='<div class="eyebrow">Aerobic efficiency</div><div class="small">Needs at least 4 easy or long runs with heart rate. Tag runs or match plan sessions to build this.</div>';return}
+ const last=ea.slice(-4),prev=ea.slice(-8,-4),avgP=a=>a.reduce((s,r)=>s+r.duration/r.distance,0)/a.length,avgH=a=>a.reduce((s,r)=>s+r.hr,0)/a.length;
+ let cmp='';
+ if(prev.length>=2){const dp=Math.round(avgP(last)-avgP(prev)),dh=Math.round(avgH(last)-avgH(prev));
+  cmp=`<div class="wkrow"><span>Versus previous ${prev.length} runs</span><b>${dp<0?Math.abs(dp)+' s/km faster':dp>0?dp+' s/km slower':'same pace'} · HR ${dh>0?'+':''}${dh} bpm</b></div>`}
+ el.innerHTML=`<div class="eyebrow">Aerobic efficiency</div><div class="cardh">${fmtPace(avgP(last))}/km at ${Math.round(avgH(last))} bpm</div>${cmp}<div class="small">Easy and long runs, last 4. Faster pace at the same heart rate means your aerobic base is improving.</div>`;
+}
+function renderGoalReady(){
+ const el=$('goalReady');if(!el)return;
+ const km=goalDistance(),pr=predictedTime(km),longest=allRuns.reduce((m,r)=>Math.max(m,r.distance),0);
+ const parts=String(goal.goalTime||'').split(/[–-]/).map(x=>hmsToSec(x.trim())).filter(Boolean);
+ let txt=pr?`Predicted ${fmtTime(pr.t)}`:'Predicted time needs more recent runs.';
+ if(pr&&parts.length){const lo=parts[0],hi=parts[parts.length-1];
+  txt+=pr.t<lo?' · ahead of your goal range.':pr.t<=hi?' · within your goal range.':` · ${fmtTime(pr.t-hi)} to the top of your goal range.`}
+ el.innerHTML=`${txt}<br>Longest run ${longest.toFixed(1)} km of ${km.toFixed(1)} km.`;
+}
+function renderPhase(){
+ const p=activePlan();if(!p)return;
+ const dates=p.workouts.filter(w=>w.date).map(w=>w.date).sort();if(!dates.length)return;
+ const start=new Date(dates[0]+'T00:00:00'),end=new Date(dates.at(-1)+'T00:00:00'),today=new Date();today.setHours(0,0,0,0);
+ if(today<start||today>end)return;
+ const totalWk=Math.floor((end-start)/(7*864e5))+1,wkNum=Math.floor((today-start)/(7*864e5))+1;
+ const mon=mondayOf(today),nextMon=new Date(mon.getTime()+7*864e5);
+ const first=p.workouts.find(w=>{if(!w.date)return false;const d=new Date(w.date+'T00:00:00');return d>=mon&&d<nextMon});
+ $('phase').textContent=`${p.name||'Plan'} · week ${wkNum} of ${totalWk}`;
+ $('phaseText').textContent=first?`This week: ${first.title||first.type}${first.pace?' · '+first.pace:''}`:'No sessions scheduled this week.';
+}
+function renderSignals(){
+ const el=$('signals');if(!el)return;
+ const untagged=periodRuns().filter(r=>catOf(r)==='Untagged').length;
+ const d28=allRuns.filter(r=>new Date(r.date)>=new Date(Date.now()-28*864e5)).length;
+ const noHr=allRuns.filter(r=>!(r.hr>0)).length,noCad=allRuns.filter(r=>!(r.cad>0)).length;
+ el.innerHTML=[['Runs · 28 days',d28],['Untagged runs · period',untagged],['Missing heart rate · all',noHr],['Missing cadence · all',noCad]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+}
+function renderEasyHr(){
+ const ea=allRuns.filter(r=>r.hr>0&&['Easy','Long'].includes(catOf(r))).slice(-8);
+ $('avgHr').textContent=ea.length?Math.round(ea.reduce((a,r)=>a+r.hr,0)/ea.length)+' bpm':'—';
+ const par=$('avgHr').parentNode,kh=par&&par.querySelector?par.querySelector('.khint'):null;if(kh)kh.textContent=ea.length?`BPM · ${ea.length} easy & long runs`:'BPM · tag runs to see easy HR';
+}
+function renderV2(){renderWeekCard();renderMixCard();renderEffCard();renderGoalReady();renderPhase();renderSignals();renderEasyHr()}
+const _r4=render;render=function(){_r4.apply(this,arguments);try{renderV2()}catch(e){console.error(e)}};
 loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();renderNext();renderStorage();renderShoes();renderPredictor();$('lrDate').value=ld(new Date());if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();$('exportBtn').disabled=!allRuns.length;}catch(e){console.error(e);const b=document.getElementById('status');if(b){b.textContent='Startup error: '+(e&&e.message||e)+'. Tell Claude this message.';b.style.display='block'}}
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Offline support unavailable',e)));
 </script>
