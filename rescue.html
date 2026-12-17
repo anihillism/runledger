@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RunLedger rescue</title>
+<style>
+body{font:16px/1.5 -apple-system,system-ui,sans-serif;background:#000;color:#fff;margin:0;padding:max(20px,env(safe-area-inset-top)) 18px 40px}
+h1{font-size:26px;margin:8px 0}h2{font-size:18px;margin:22px 0 6px}
+p{color:#aeaeb2;font-size:14px}
+button{width:100%;min-height:50px;border:0;border-radius:12px;background:#0a84ff;color:#fff;font:600 17px -apple-system,system-ui,sans-serif;margin:8px 0;cursor:pointer}
+button.alt{background:#2c2c2e}
+pre{background:#1c1c1e;padding:14px;border-radius:12px;white-space:pre-wrap;font-size:13px;line-height:1.5;min-height:40px}
+input[type=file]{width:100%;margin:8px 0;color:#aeaeb2}
+</style></head><body>
+<h1>RunLedger rescue</h1>
+<p>This page works directly with the data saved in this browser. It does not use the app's screens.</p>
+
+<h2>1. See what is saved</h2>
+<button class="alt" id="show">Show saved data</button>
+
+<h2>2. Save a copy of everything</h2>
+<p>Creates a full backup file you can keep in Files.</p>
+<button id="export">Export everything</button>
+
+<h2>3. Put a backup back</h2>
+<p>Choose a backup file. This replaces the saved data in this browser with the file's contents.</p>
+<input type="file" id="file" accept=".json,application/json">
+<button class="alt" id="restore">Restore from file</button>
+
+<h2>4. Tag untagged runs</h2>
+<p>Suggests a type (Long run, Intervals, Tempo or Easy) from distance, pace and splits. Only untagged runs change, and a backup is saved first. Runs the rules can't call confidently stay untagged.</p>
+<button class="alt" id="tagPreview">Preview suggestions</button>
+<button id="tagApply">Apply suggestions</button>
+<pre id="tagList" style="display:none;max-height:340px;overflow:auto;font-size:12px"></pre>
+
+<pre id="out">Tap a button.</pre>
+
+<script>
+const out=document.getElementById('out');
+const log=t=>{out.textContent=t};
+const KEYS={workouts:'runledger_workouts_v1',plans:'runledger_plans_v1',activePlanId:'runledger_active_plan_v1',goal:'runledger_goal_v1',shoes:'runledger_shoes_v1',deleted:'runledger_deleted_v1',targets:'runledger_targets_v1'};
+const JSONKEYS=new Set(['workouts','plans','goal','shoes','deleted','targets']);
+
+function readAll(){
+  const o={app:'runledger',version:2,exportedAt:new Date().toISOString()};
+  for(const [name,key] of Object.entries(KEYS)){
+    const raw=localStorage.getItem(key);
+    if(raw===null)continue;
+    try{o[name]=JSONKEYS.has(name)?JSON.parse(raw):raw}catch(e){o[name]=raw}
+  }
+  return o;
+}
+function summary(o){
+  const runs=Array.isArray(o.workouts)?o.workouts.length:0;
+  const plans=Array.isArray(o.plans)?o.plans.length:0;
+  const shoes=o.shoes&&Array.isArray(o.shoes.list)?o.shoes.list.length:0;
+  return `Runs: ${runs}\nPlans: ${plans}\nShoe pairs: ${shoes}\nGoal saved: ${o.goal?'yes':'no'}\nTargets saved: ${o.targets&&Object.keys(o.targets).length?'yes':'no'}`;
+}
+
+document.getElementById('show').onclick=()=>{
+  const o=readAll();
+  log(summary(o)+'\n\nSaved at: '+new Date().toLocaleString());
+};
+
+document.getElementById('export').onclick=async()=>{
+  const o=readAll();
+  const text=JSON.stringify(o,null,2);
+  const name='runledger-rescue-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.json';
+  try{
+    const f=new File([text],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});log('Shared. Save it to Files.\n\n'+summary(o));return}
+  }catch(e){}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  log('Download started: '+name+'\n\n'+summary(o));
+};
+
+document.getElementById('restore').onclick=async()=>{
+  const f=document.getElementById('file').files[0];
+  if(!f){log('Choose a backup file first.');return}
+  let o;
+  try{o=JSON.parse(await f.text())}catch(e){log('That file is not valid JSON.');return}
+  if(!o||o.app!=='runledger'&&!Array.isArray(o.workouts)){log('That file does not look like a RunLedger backup.');return}
+  const errors=[];
+  for(const [name,key] of Object.entries(KEYS)){
+    if(!(name in o))continue;
+    try{localStorage.setItem(key,JSONKEYS.has(name)?JSON.stringify(o[name]):String(o[name]))}catch(e){errors.push(name)}
+  }
+  const after=readAll();
+  log((errors.length?'Could not save: '+errors.join(', ')+'\n\n':'Restored.\n\n')+summary(after)+'\n\nNow open RunLedger and check the Dashboard.');
+};
+
+function median(a){const b=a.slice().sort((x,y)=>x-y);const n=b.length;return n?(n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2):0}
+function splitCV(r){if(!Array.isArray(r.sp)||r.sp.length<4)return null;const m=r.sp.reduce((a,b)=>a+b,0)/r.sp.length;const sd=Math.sqrt(r.sp.reduce((a,b)=>a+(b-m)*(b-m),0)/r.sp.length);return sd/m}
+function suggestTags(runs){
+ const all=runs.filter(r=>r.distance>=2&&r.duration>0);
+ const medPace=median(all.map(r=>r.duration/r.distance)),medDist=median(all.map(r=>r.distance));
+ const weekKey=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x.getTime()};
+ const longestInWeek={};all.forEach(r=>{const k=weekKey(r.date);if(!longestInWeek[k]||r.distance>longestInWeek[k].distance)longestInWeek[k]=r});
+ // weekly pattern: three runs = two short hard sessions plus a long run last. The earlier short run is intervals unless the later one is clearly more variable (then they swap).
+ const byWeek={};runs.forEach((r,i)=>{if(!(r.distance>=2&&r.duration>0))return;const k=weekKey(r.date);(byWeek[k]=byWeek[k]||[]).push(i)});
+ const pat={};
+ Object.values(byWeek).forEach(ix=>{
+  if(ix.length<3)return;
+  const srt=ix.slice().sort((a,b)=>new Date(runs[a].date)-new Date(runs[b].date));
+  const L=srt.reduce((a,b)=>runs[b].distance>runs[a].distance?b:a);
+  if(runs[L].distance<8)return;
+  const q=srt.filter(i=>i!==L&&runs[i].distance<=7);
+  if(q.length!==2)return;
+  let [A,B]=q;const cA=splitCV(runs[A]),cB=splitCV(runs[B]);
+  if(cA!==null&&cB!==null&&cB-cA>=0.06){[A,B]=[B,A]}
+  pat[A]={tag:'Intervals',conf:'medium',why:'weekly pattern: first short hard session'};
+  pat[B]={tag:'Tempo',conf:'medium',why:'weekly pattern: second short hard session'};
+  pat[L]={tag:'Long run',conf:'high',why:'longest run of the week'};
+ });
+ return runs.map((r,i)=>{
+  if(r.tag||!(r.distance>=2&&r.duration>0))return null;
+  if(pat[i])return {i,...pat[i]};
+  const pace=r.duration/r.distance,cv=splitCV(r),isLongest=longestInWeek[weekKey(r.date)]===r;
+  if(r.distance>=10&&r.distance>=1.25*medDist&&isLongest)return {i,tag:'Long run',conf:'high',why:`${r.distance.toFixed(1)} km, longest of its week`};
+  if(cv!==null){
+   if(cv>=0.10)return {i,tag:'Intervals',conf:'high',why:`splits vary ${(cv*100).toFixed(0)}%`};
+   if(cv<0.05&&pace<=medPace-25&&r.distance>=3)return {i,tag:'Tempo',conf:'medium',why:`steady splits, ${Math.round(medPace-pace)} s/km faster than typical`};
+  }
+  if(cv===null&&pace<=medPace-30)return null;   // fast without splits: could be tempo or intervals, leave it
+  if(pace>=medPace+15&&r.distance<=12)return {i,tag:'Easy',conf:'medium',why:`${Math.round(pace-medPace)} s/km slower than typical`};
+  return null;
+ }).filter(Boolean);
+}
+function loadRuns(){try{return JSON.parse(localStorage.getItem(KEYS.workouts)||'[]')}catch(e){return []}}
+let pending=[];
+document.getElementById('tagPreview').onclick=()=>{
+ const runs=loadRuns();pending=suggestTags(runs);
+ const untagged=runs.filter(r=>!r.tag).length;
+ const count={};pending.forEach(x=>count[x.tag]=(count[x.tag]||0)+1);
+ const lines=[`Untagged runs: ${untagged}`,`Suggestions: ${pending.length}`,...Object.entries(count).map(([k,v])=>`  ${k}: ${v}`),`Left untagged: ${untagged-pending.length}`,''];
+ pending.slice(-40).forEach(x=>{const r=runs[x.i];lines.push(`${new Date(r.date).toLocaleDateString()}  ${r.distance.toFixed(1)} km  -> ${x.tag} (${x.conf}: ${x.why})`)});
+ const el=document.getElementById('tagList');el.style.display='block';el.textContent=lines.join('\n');
+};
+document.getElementById('tagApply').onclick=()=>{
+ if(!pending.length){log('Preview first.');return}
+ if(!confirm(`Apply ${pending.length} tags? A backup file is downloaded first.`))return;
+ document.getElementById('export').click();
+ const runs=loadRuns();
+ pending.forEach(x=>{runs[x.i].tag=x.tag;runs[x.i].tagAuto=true});
+ try{localStorage.setItem(KEYS.workouts,JSON.stringify(runs));log(`Applied ${pending.length} tags. Open RunLedger and check the Dashboard.`)}
+ catch(e){log('Could not save the tags: '+e.message)}
+ pending=[];
+};
+</script></body></html>
