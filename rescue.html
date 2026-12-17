@@ -9,6 +9,7 @@ button{width:100%;min-height:50px;border:0;border-radius:12px;background:#0a84ff
 button.alt{background:#2c2c2e}
 pre{background:#1c1c1e;padding:14px;border-radius:12px;white-space:pre-wrap;font-size:13px;line-height:1.5;min-height:40px}
 input[type=file]{width:100%;margin:8px 0;color:#aeaeb2}
+.mrow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid #2c2c2e;font-size:14px}.mrow>div{flex:1;min-width:0}.mrow select{width:auto;min-width:140px;font-size:15px}
 </style></head><body>
 <h1>RunLedger rescue</h1>
 <p>This page works directly with the data saved in this browser. It does not use the app's screens.</p>
@@ -30,6 +31,12 @@ input[type=file]{width:100%;margin:8px 0;color:#aeaeb2}
 <button class="alt" id="tagPreview">Preview suggestions</button>
 <button id="tagApply">Apply suggestions</button>
 <pre id="tagList" style="display:none;max-height:340px;overflow:auto;font-size:12px"></pre>
+
+<h2>5. Tag by hand</h2>
+<p>Lists every untagged run, newest first. Each one starts on its suggested type. Change any you disagree with, then save. Runs left on "Leave untagged" stay as they are.</p>
+<button class="alt" id="manualShow">Show untagged runs</button>
+<div id="manualList"></div>
+<button id="manualSave" style="display:none">Save tags</button>
 
 <pre id="out">Tap a button.</pre>
 
@@ -113,6 +120,7 @@ function suggestTags(runs){
  });
  return runs.map((r,i)=>{
   if(r.tag||!(r.distance>=2&&r.duration>0))return null;
+  if(r.distance>10)return {i,tag:'Long run',conf:'high',why:`${r.distance.toFixed(1)} km, over 10 km`};
   if(pat[i])return {i,...pat[i]};
   const pace=r.duration/r.distance,cv=splitCV(r),isLongest=longestInWeek[weekKey(r.date)]===r;
   if(r.distance>=10&&r.distance>=1.25*medDist&&isLongest)return {i,tag:'Long run',conf:'high',why:`${r.distance.toFixed(1)} km, longest of its week`};
@@ -144,5 +152,32 @@ document.getElementById('tagApply').onclick=()=>{
  try{localStorage.setItem(KEYS.workouts,JSON.stringify(runs));log(`Applied ${pending.length} tags. Open RunLedger and check the Dashboard.`)}
  catch(e){log('Could not save the tags: '+e.message)}
  pending=[];
+};
+
+const TYPES=['','Easy','Recovery','Long run','Tempo','Intervals','Race','Other'];
+let manualRuns=[],manualSugg={};
+function renderManual(){
+ const runs=loadRuns();
+ const sug=suggestTags(runs);manualSugg={};sug.forEach(x=>manualSugg[x.i]=x.tag);
+ const idx=runs.map((r,i)=>i).filter(i=>!runs[i].tag).sort((a,b)=>new Date(runs[b].date)-new Date(runs[a].date));
+ manualRuns=idx;
+ const list=document.getElementById('manualList');
+ if(!idx.length){list.innerHTML='<p>No untagged runs. Nice work.</p>';document.getElementById('manualSave').style.display='none';return}
+ list.innerHTML=idx.map(i=>{const r=runs[i],p=r.duration/r.distance,pm=Math.floor(p/60)+':'+String(Math.round(p%60)).padStart(2,'0');
+  const sel=manualSugg[i]||'';
+  return `<div class="mrow" data-i="${i}"><div><b>${new Date(r.date).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}</b> · ${r.distance.toFixed(1)} km · ${pm}/km</div><select class="field" data-sel="${i}" data-sugg="${sel}">${[['','Leave untagged'],...TYPES.slice(1).map(t=>[t,t])].map(([v,l])=>`<option value="${v}"${v===sel?' selected':''}>${l}</option>`).join('')}</select></div>`;
+ }).join('');
+ document.getElementById('manualSave').style.display='block';
+}
+document.getElementById('manualShow').onclick=renderManual;
+document.getElementById('manualSave').onclick=()=>{
+ const sels=[...document.querySelectorAll('select[data-sel]')];
+ const changes=sels.filter(x=>x.value);
+ if(!changes.length){log('No runs selected. Choose a type first.');return}
+ document.getElementById('export').click();
+ const runs=loadRuns();let n=0;
+ changes.forEach(x=>{const i=Number(x.dataset.sel);if(!runs[i]||runs[i].tag)return;runs[i].tag=x.value;if(x.value===x.dataset.sugg)runs[i].tagAuto=true;n++});
+ try{localStorage.setItem(KEYS.workouts,JSON.stringify(runs));log(`Saved ${n} tags. Open RunLedger and check the Dashboard.`);renderManual()}
+ catch(e){log('Could not save: '+e.message)}
 };
 </script></body></html>
