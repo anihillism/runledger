@@ -3,7 +3,11 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v36): year recap story
+New in this version (v37): recap fixes
+- Opening the Year recap hides the compact title bar and any status message, and scrolls to the top, so the recap header is no longer stuck under the bar.
+- Pulling down while the recap is open no longer triggers a refresh.
+
+v36 changes:
 - Play your year (top of the Year recap): a full-screen, Wrapped-style story with about 10 slides for the selected year. Tap the right or left side, or swipe, to move; the bars at the top show progress.
 - Slides cover: runs and start date, total distance (marathons and share of the Earth), time on your feet, biggest month, most common day and time of day, longest run, fastest pace over 5 km, longest run of consecutive weeks, running style (easy and long share), favourite shoe pair, and a closing slide with days to your goal.
 - Share my year on the last slide (uses the share sheet where available).

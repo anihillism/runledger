@@ -229,6 +229,8 @@ html:not([data-theme="dark"]) .mixbar{background:#e5e5ea}
 .wr-foot{min-height:70px;display:flex;align-items:center;justify-content:center;position:relative;z-index:3}
 .wr-share{margin-top:24px;background:#fff;color:#000;border:0;border-radius:999px;padding:14px 26px;font:700 17px -apple-system,system-ui,sans-serif;cursor:pointer}
 .wr-tap{position:absolute;left:0;right:0;top:90px;bottom:90px;display:flex;z-index:2}.wr-tap div{flex:1}
+body.recap-open .topbar,body.recap-open #toast{display:none!important}
+.recapview{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
 </style>
 </head>
 <body>
@@ -992,7 +994,7 @@ if('serviceWorker'in navigator){
  });
 }
 let ptr=null;
-addEventListener('touchstart',e=>{ptr=(window.scrollY<=0&&e.touches.length===1&&$('sheet').style.display!=='flex')?{y:e.touches[0].clientY,go:false}:null},{passive:true});
+addEventListener('touchstart',e=>{ptr=(window.scrollY<=0&&e.touches.length===1&&$('sheet').style.display!=='flex'&&!document.body.classList.contains('recap-open'))?{y:e.touches[0].clientY,go:false}:null},{passive:true});
 addEventListener('touchmove',e=>{if(ptr)ptr.go=(e.touches[0].clientY-ptr.y>110&&window.scrollY<=0)},{passive:true});
 addEventListener('touchend',()=>{if(ptr&&ptr.go)refreshApp();ptr=null});
 
@@ -1186,6 +1188,8 @@ document.addEventListener('click',e=>{
  const text=`My ${y} in running: ${sumDist(rs).toFixed(0)} km across ${rs.length} runs. Tracked with RunLedger.`;
  if(navigator.share){navigator.share({text}).catch(()=>{})}else{toast('Sharing is not available here')}
 });
+const _rvObs=new MutationObserver(()=>{const rv=$('recapView');const open=!!rv&&rv.classList.contains('open');document.body.classList.toggle('recap-open',open);if(open)window.scrollTo(0,0)});
+if($('recapView'))_rvObs.observe($('recapView'),{attributes:true,attributeFilter:['class']});
 loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();renderNext();renderStorage();renderShoes();renderPredictor();$('lrDate').value=ld(new Date());if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();$('exportBtn').disabled=!allRuns.length;}catch(e){console.error(e);const b=document.getElementById('status');if(b){b.textContent='Startup error: '+(e&&e.message||e)+'. Tell Claude this message.';b.style.display='block'}}
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Offline support unavailable',e)));
 </script>
