@@ -409,7 +409,7 @@ function normalizeRecord(r){
  const cad=num(pick(r,['averageCadence','avgCadence','avg_cadence','cadence','cad']));
  const elev=num(pick(r,['elevationGain','totalElevationGain','elevation','elevation_gain','totalAscent','elev']));
  const calories=num(pick(r,['totalEnergyBurned','activeEnergyBurned','calories','activeCalories','energy']));
- return {date:start.toISOString(),distance:dist,duration:dur,hr,cad,elev,calories,name:pick(r,['workoutType','activityType','type','name'])||'Running',...(r.shoe?{shoe:String(r.shoe)}:{}),...splitsOf(r),...(r.tag?{tag:String(r.tag)}:{}),...(r.k0?{k0:String(r.k0)}:{})};
+ return {date:start.toISOString(),distance:dist,duration:dur,hr,cad,elev,calories,name:pick(r,['workoutType','activityType','type','name'])||'Running',...(r.shoe?{shoe:String(r.shoe)}:{}),...splitsOf(r),...(r.tag?{tag:String(r.tag),...(r.tagAuto?{tagAuto:true}:{})}:{}),...(r.k0?{k0:String(r.k0)}:{})};
 }
 function findRecords(root){
  if(Array.isArray(root))return root;if(!root||typeof root!=='object')return[];
@@ -421,7 +421,7 @@ function findRecords(root){
 function recordKey(r){return `${new Date(r.date).toISOString().slice(0,19)}|${r.distance.toFixed(3)}|${Math.round(r.duration)}`}
 function mergeRuns(incoming){
  const map=new Map(allRuns.map(r=>[recordKey(r),r]));
- const blocked=new Set([...deletedKeys,...allRuns.map(x=>x.k0).filter(Boolean)]);for(const r of incoming){const k=recordKey(r),old=map.get(k);if(!old&&blocked.has(k))continue;map.set(k,old?{...old,hr:old.hr??r.hr,cad:old.cad??r.cad,elev:old.elev??r.elev,shoe:old.shoe||r.shoe||null,sp:old.sp||r.sp}:{...r,shoe:r.shoe||(skipAutoShoe?null:shoeState.activeId)||null})}
+ const blocked=new Set([...deletedKeys,...allRuns.map(x=>x.k0).filter(Boolean)]);for(const r of incoming){const k=recordKey(r),old=map.get(k);if(!old&&blocked.has(k))continue;map.set(k,old?{...old,hr:old.hr??r.hr,cad:old.cad??r.cad,elev:old.elev??r.elev,shoe:old.shoe||r.shoe||null,sp:old.sp||r.sp,...(!old.tag&&r.tag?{tag:r.tag,...(r.tagAuto?{tagAuto:true}:{})}:{})}:{...r,shoe:r.shoe||(skipAutoShoe?null:shoeState.activeId)||null})}
  allRuns=[...map.values()].sort((a,b)=>new Date(a.date)-new Date(b.date));saveRuns();
 }
 function saveRuns(){try{safeSet(STORAGE_KEY,JSON.stringify(allRuns))}catch(e){setStatus('Browser storage is full or unavailable. Export a backup and free some space.',false)}}
