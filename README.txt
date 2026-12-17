@@ -3,7 +3,16 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v38): tags survive restore
+New in this version (v40): quieter status messages and clearer buttons
+- Status messages are neutral cards. Success messages hide after 5 seconds; warnings stay until replaced.
+- Secondary text is a little lighter in dark mode.
+- Edit target is a tinted text action, so blue stays for the main action.
+
+v39 changes:
+- Training signals: the four tiles are now a grouped list (label left, value right, hairline separators), with no tinted boxes.
+- Shorter subtitle and insight text.
+
+v38 changes:
 - Restoring a backup now fills in run types that are missing in the app. Runs already tagged in the app keep their tag. Auto-tag markers are kept too.
 - Restore message still reports duplicates matched; those runs are updated with any missing tags, shoes or splits.
 

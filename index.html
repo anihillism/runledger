@@ -55,7 +55,7 @@ main{max-width:1260px;margin:22px auto;padding:0 18px 48px}.topline{display:flex
 
 <style>
 /* Apple-style refresh */
-:root{--bg:#000;--panel:#1c1c1e;--line:#38383a;--muted:#8e8e93;--green:#30d158;--radius:14px}
+:root{--bg:#000;--panel:#1c1c1e;--line:#38383a;--muted:#a1a1a6;--green:#30d158;--radius:14px}
 body{background:#000;font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 header{position:sticky;top:0;z-index:15;padding-top:calc(12px + env(safe-area-inset-top));padding-left:max(18px,env(safe-area-inset-left));background:rgba(0,0,0,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--line)}
 main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
@@ -231,6 +231,17 @@ html:not([data-theme="dark"]) .mixbar{background:#e5e5ea}
 .wr-tap{position:absolute;left:0;right:0;top:90px;bottom:90px;display:flex;z-index:2}.wr-tap div{flex:1}
 body.recap-open .topbar,body.recap-open #toast{display:none!important}
 .recapview{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+
+.statlist{display:block;margin-top:8px}
+.stat{display:flex;justify-content:space-between;align-items:center;background:transparent;border:0;border-top:.5px solid var(--line);border-radius:0;padding:12px 0}
+.stat:first-child{border-top:0}
+.stat span{order:-1;font-size:15px;color:var(--ink)}
+.stat b{display:inline;font-size:17px;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--ink)}
+
+.status{background:var(--panel);border:0;box-shadow:none;color:var(--ink);border-radius:12px;padding:12px 14px;font-size:14px;margin:10px 0}
+.status.good{color:var(--green)}
+.status:not(.good){color:var(--amber)}
+.btn.plain{background:none;color:var(--tint);min-height:0;padding:6px 0;font-weight:600}
 </style>
 </head>
 <body>
@@ -251,7 +262,7 @@ body.recap-open .topbar,body.recap-open #toast{display:none!important}
  <section class="race">
   <div class="racebox"><div><div class="eyebrow" id="raceEyebrow">Next goal</div><h2 id="raceNameDisplay">Half marathon</h2><div class="small" id="raceMetaDisplay">Choose your target and date in Goal settings.</div></div><div style="text-align:right"><div class="count" id="countdown">—</div><div class="countlabel" id="countLabel">days to goal</div></div></div>
   <section class="panel" id="weekCard"></section>
-  <div class="racegoal"><div class="eyebrow">Training phase</div><h2 style="margin:3px 0;font-size:16px" id="phase">Base & consistency</h2><div class="small" id="phaseText">Build gradually and protect recovery between sessions.</div><div class="goalrow"><span class="muted">Goal distance</span><b id="goalDistanceLabel">21.1 km</b></div><div class="bar"><i id="goalBar" style="width:0%"></i></div><span id="longestGoal" hidden></span><div class="small" id="goalReady" style="margin-top:10px"></div><button class="btn" id="editGoalBtn" style="margin-top:12px">Edit target</button></div>
+  <div class="racegoal"><div class="eyebrow">Training phase</div><h2 style="margin:3px 0;font-size:16px" id="phase">Base & consistency</h2><div class="small" id="phaseText">Build gradually and protect recovery between sessions.</div><div class="goalrow"><span class="muted">Goal distance</span><b id="goalDistanceLabel">21.1 km</b></div><div class="bar"><i id="goalBar" style="width:0%"></i></div><span id="longestGoal" hidden></span><div class="small" id="goalReady" style="margin-top:10px"></div><button class="btn plain" id="editGoalBtn" style="margin-top:12px">Edit target</button></div>
  </section>
  <section class="panel goalsettings" id="goalSettings" style="display:none;margin-bottom:14px">
   <div class="panelhead"><div><h2>Goal settings</h2><p>Choose the event, date and optional finish-time target.</p></div></div>
@@ -278,7 +289,7 @@ body.recap-open .topbar,body.recap-open #toast{display:none!important}
   <section class="panel"><div class="panelhead"><div><h2>Weekly training volume</h2><p>Distance by week · latest 16 weeks</p></div><span class="pill">KM / WEEK</span></div><svg id="weeklyChart" class="chart" viewBox="0 0 620 220" role="img" aria-label="Weekly running distance"></svg></section>
   <section class="panel" id="mixCard"></section>
   <section class="panel" id="effCard"></section>
-  <section class="panel"><div class="panelhead"><div><h2>Training signals</h2><p>Recent consistency and effort context</p></div></div><div class="statlist" id="signals"></div><div id="insights"></div></section>
+  <section class="panel"><div class="panelhead"><div><h2>Training signals</h2><p>Last 28 days</p></div></div><div class="statlist" id="signals"></div><div id="insights"></div></section>
  </div>
  <div class="two">
   <section class="panel"><div class="panelhead"><div><h2>Long-run progression</h2><p>Longest activity in each week</p></div><span class="pill">KM</span></div><svg id="longChart" class="chart" viewBox="0 0 620 220" role="img" aria-label="Long run progression"></svg></section>
@@ -426,7 +437,7 @@ function mergeRuns(incoming){
 }
 function saveRuns(){try{safeSet(STORAGE_KEY,JSON.stringify(allRuns))}catch(e){setStatus('Browser storage is full or unavailable. Export a backup and free some space.',false)}}
 function loadSaved(){try{const a=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');if(Array.isArray(a)){allRuns=a.filter(r=>r&&r.date&&num(r.distance)>0&&num(r.duration)>0);render();if(allRuns.length){setStatus(`Restored ${allRuns.length} saved activities from this device.`,true);$('exportBtn').disabled=false}}}catch(e){console.warn(e)}}
-function setStatus(s,good){$('status').textContent=s;$('status').className='status'+(good?' good':'')}
+let statusT=null;function setStatus(s,good){const el=$('status');clearTimeout(statusT);el.textContent=s;el.className='status'+(good?' good':'');el.style.display='block';if(good)statusT=setTimeout(()=>{el.style.display='none'},5000)}
 function markImported(){safeSet(LAST_IMPORT_KEY,new Date().toISOString());renderLastUpload()}
 function renderLastUpload(){let v=null;try{v=localStorage.getItem(LAST_IMPORT_KEY)}catch(e){}$('lastUploadTag').textContent='Last upload · '+(v?new Date(v).toLocaleString():'none yet')}
 function parseXML(txt){
@@ -468,9 +479,9 @@ function render(){
  renderGoal();
  const signalItems=[['Runs · 28 days',since(28).length],['Longest · all time',allLong?allLong.toFixed(1)+' km':'—'],['HR samples · last 8',hr.length+'/8'],['Cadence samples · last 8',cad.length+'/8']];
  $('signals').innerHTML=signalItems.map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
- const insight=[];const recentWeeks=weeksOf(allRuns).slice(-8);if(recentWeeks.length>=2){const a=recentWeeks.slice(-4),b=recentWeeks.slice(-8,-4),avg=x=>x.reduce((s,w)=>s+sumDist(w[1]),0)/x.length;if(b.length){const pct=avg(b)?(avg(a)-avg(b))/avg(b)*100:0;insight.push(['Volume trend',`${pct>=0?'Up':'Down'} ${Math.abs(pct).toFixed(0)}% average weekly distance versus the preceding block. Treat this as context, not a target.`])}}
- if(hr.length)insight.push(['Heart-rate context',`Average HR across ${hr.length} of your last ${recent.length} runs. Compare similar routes and effort levels rather than isolated readings.`]);
- if(cad.length)insight.push(['Cadence context',`Average ${Math.round(cad.reduce((a,b)=>a+b,0)/cad.length)} spm across ${cad.length} recent runs. No need to force a cadence change; comfort and symptoms matter.`]);
+ const insight=[];const recentWeeks=weeksOf(allRuns).slice(-8);if(recentWeeks.length>=2){const a=recentWeeks.slice(-4),b=recentWeeks.slice(-8,-4),avg=x=>x.reduce((s,w)=>s+sumDist(w[1]),0)/x.length;if(b.length){const pct=avg(b)?(avg(a)-avg(b))/avg(b)*100:0;insight.push(['Volume trend',`${pct>=0?'Up':'Down'} ${Math.abs(pct).toFixed(0)}% average weekly distance versus the preceding block.`])}}
+ if(hr.length)insight.push(['Heart-rate context',`Average HR across ${hr.length} of your last ${recent.length} runs.`]);
+ if(cad.length)insight.push(['Cadence context',`Average ${Math.round(cad.reduce((a,b)=>a+b,0)/cad.length)} spm across ${cad.length} recent runs.`]);
  if(!insight.length)insight.push(['Build your baseline','A few weeks of consistent imported runs will make the trend summaries more useful.']);
  $('insights').innerHTML=insight.map(x=>`<div class="insight"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
  renderPBs();
