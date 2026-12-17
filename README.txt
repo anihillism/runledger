@@ -3,7 +3,12 @@ RunLedger updated dashboard — workout tracking in training plans
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.
 Keep manifest.json and the icons/ folder unchanged.
 
-New in this version (v35): dashboard review
+New in this version (v36): year recap story
+- Play your year (top of the Year recap): a full-screen, Wrapped-style story with about 10 slides for the selected year. Tap the right or left side, or swipe, to move; the bars at the top show progress.
+- Slides cover: runs and start date, total distance (marathons and share of the Earth), time on your feet, biggest month, most common day and time of day, longest run, fastest pace over 5 km, longest run of consecutive weeks, running style (easy and long share), favourite shoe pair, and a closing slide with days to your goal.
+- Share my year on the last slide (uses the share sheet where available).
+
+v35 changes:
 - This week card (replaces Training focus): distance so far, planned distance and sessions from the active plan, and the last 7 days against your 4-week average with a load flag.
 - Training phase text comes from your active plan (plan name, week X of Y, this week's session).
 - Goal readiness: predicted time against your goal range, and longest run against the goal distance. The duplicate longest-run row is gone.

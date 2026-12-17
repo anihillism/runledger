@@ -216,7 +216,20 @@ html[data-theme="light"] .mixbar{background:#e5e5ea}
 html:not([data-theme="dark"]) .wkflag{background:#e5e5ea}
 html:not([data-theme="dark"]) .wkflag.warn{background:#fff1e0}
 html:not([data-theme="dark"]) .mixbar{background:#e5e5ea}
-}</style>
+}
+.wrapped{position:fixed;inset:0;z-index:80;color:#fff;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 14px) 22px calc(env(safe-area-inset-bottom,0px) + 14px);background:#000;transition:background .5s ease}
+.wr-bars{display:flex;gap:4px;margin-top:6px}.wr-bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}.wr-bars i.on{background:#fff}
+.wr-close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 22px);right:16px;z-index:3;width:36px;height:36px;border-radius:18px;border:0;background:rgba(0,0,0,.3);color:#fff;font-size:16px;cursor:pointer}
+.wr-body{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;z-index:1}
+.wr-slidein{animation:wrIn .45s ease both;max-width:520px}
+@keyframes wrIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.wr-kicker{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;opacity:.9}
+.wr-big{font-size:clamp(48px,16vw,84px);font-weight:900;letter-spacing:-2px;line-height:1.02;margin:14px 0 10px}
+.wr-sub{font-size:20px;line-height:1.35;font-weight:500;opacity:.95}
+.wr-foot{min-height:70px;display:flex;align-items:center;justify-content:center;position:relative;z-index:3}
+.wr-share{margin-top:24px;background:#fff;color:#000;border:0;border-radius:999px;padding:14px 26px;font:700 17px -apple-system,system-ui,sans-serif;cursor:pointer}
+.wr-tap{position:absolute;left:0;right:0;top:90px;bottom:90px;display:flex;z-index:2}.wr-tap div{flex:1}
+</style>
 </head>
 <body>
 <div id="scroller">
@@ -341,6 +354,7 @@ html:not([data-theme="dark"]) .mixbar{background:#e5e5ea}
  </section>
  <section class="recapview" id="recapView">
   <div class="recapnav"><button class="btn" id="backDashboardBtn">← Dashboard</button><span class="eyebrow">Your year in running</span><label class="small">Year&nbsp; <select id="recapYear" class="btn"></select></label><button class="btn primary" id="printRecapBtn">Print / Save PDF</button></div>
+  <button class="btn primary" id="playRecapBtn" style="width:100%;margin:0 0 12px;min-height:50px">Play your year</button>
   <div class="recaphero"><div class="eyebrow">RunLedger · Year in motion</div><h2 id="recapTitle">Your running year</h2><div class="small" id="recapSubtitle">A look back at the miles, moments and consistency.</div></div>
   <div class="recapmetrics">
    <div class="recapmetric"><b id="recapDistance">—</b><span>Distance</span></div>
@@ -364,7 +378,7 @@ html:not([data-theme="dark"]) .mixbar{background:#e5e5ea}
   <button class="tabbtn" id="shoesTabBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.5v-3.2c0-.7.4-1.3 1-1.5l3.8-1.3 2-3.2c.4-.6 1.2-.8 1.8-.4l1.2.8 2-1.2c.6-.4 1.4-.2 1.8.4l2.4 4.3c.3.5.8.8 1.3.9l1.2.3c.9.2 1.5 1 1.5 1.9v1.5z"/><path d="M3 20h18"/></svg><span>Shoes</span></button>
  </nav>
 <div id="toast"></div>
-<div id="menu" class="sheetwrap" style="display:none"><div class="sheet menusheet"><div class="grab"></div><div class="menuinfo"><span class="uploadtag" id="lastUploadTag">Last upload · none yet</span></div><div class="menulist"><button class="btn" id="recapBtn">Year recap ↗</button><button class="btn primary" id="exportBtn" disabled>Export backup</button></div><div class="small menulabel">Appearance</div><div class="seg" id="themeSeg"><button data-v="system" class="on">System</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div><button class="btn menudone" id="menuDone">Done</button></div></div><div id="sheet" class="sheetwrap" style="display:none"><div class="sheet"><div class="grab"></div><div class="sheethead"><button class="sheetlink" id="sheetCancel">Cancel</button><h2 id="sheetTitle"></h2><button class="sheetlink" id="sheetSave">Save</button></div><div id="sheetBody"></div><div class="small" id="sheetErr" style="color:#ff453a;margin-top:8px"></div><button class="btn danger" id="sheetDelete">Delete</button></div></div>
+<div id="wrapped" class="wrapped" style="display:none"><div class="wr-bars" id="wrBars"></div><button class="wr-close" id="wrClose" aria-label="Close">✕</button><div class="wr-body" id="wrBody"></div><div class="wr-foot" id="wrFoot"></div><div class="wr-tap"><div id="wrPrev"></div><div id="wrNext"></div></div></div><div id="menu" class="sheetwrap" style="display:none"><div class="sheet menusheet"><div class="grab"></div><div class="menuinfo"><span class="uploadtag" id="lastUploadTag">Last upload · none yet</span></div><div class="menulist"><button class="btn" id="recapBtn">Year recap ↗</button><button class="btn primary" id="exportBtn" disabled>Export backup</button></div><div class="small menulabel">Appearance</div><div class="seg" id="themeSeg"><button data-v="system" class="on">System</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div><button class="btn menudone" id="menuDone">Done</button></div></div><div id="sheet" class="sheetwrap" style="display:none"><div class="sheet"><div class="grab"></div><div class="sheethead"><button class="sheetlink" id="sheetCancel">Cancel</button><h2 id="sheetTitle"></h2><button class="sheetlink" id="sheetSave">Save</button></div><div id="sheetBody"></div><div class="small" id="sheetErr" style="color:#ff453a;margin-top:8px"></div><button class="btn danger" id="sheetDelete">Delete</button></div></div>
 <script>
 const $=id=>document.getElementById(id), STORAGE_KEY='runledger_workouts_v1', LAST_IMPORT_KEY='runledger_last_import_v1', GOAL_KEY='runledger_goal_v1', PLANS_KEY='runledger_plans_v1', ACTIVE_PLAN_KEY='runledger_active_plan_v1';
 const TGT_KEY='runledger_targets_v1';var pbTargets={};try{pbTargets=JSON.parse(localStorage.getItem(TGT_KEY)||'{}')||{}}catch(e){}
@@ -1029,7 +1043,7 @@ document.addEventListener('click',e=>{
 try{
 const TABS=['dashboard','plans','pace','shoes'];
 let tsx=null,tsy=null,tsIgnore=false;
-document.addEventListener('touchstart',e=>{const t=e.touches[0];tsx=t.clientX;tsy=t.clientY;tsIgnore=e.touches.length>1||!!(e.target.closest&&e.target.closest('.swipe,.tablewrap,.seg,.reftable,.chart,input,select,textarea,#sheet,#menu,#recapView'));},{passive:true});
+document.addEventListener('touchstart',e=>{const t=e.touches[0];tsx=t.clientX;tsy=t.clientY;tsIgnore=e.touches.length>1||!!(e.target.closest&&e.target.closest('.swipe,.tablewrap,.seg,.reftable,.chart,input,select,textarea,#sheet,#menu,#recapView,#wrapped'));},{passive:true});
 document.addEventListener('touchend',e=>{
  if(tsx===null||tsIgnore)return;const t=e.changedTouches[0],dx=t.clientX-tsx,dy=t.clientY-tsy;tsx=null;
  if(Math.abs(dx)<70||Math.abs(dy)>50)return;
@@ -1110,6 +1124,68 @@ function renderEasyHr(){
 }
 function renderV2(){renderWeekCard();renderMixCard();renderEffCard();renderGoalReady();renderPhase();renderSignals();renderEasyHr()}
 const _r4=render;render=function(){_r4.apply(this,arguments);try{renderV2()}catch(e){console.error(e)}};
+
+let WR=[],WI=0;
+function buildWrapped(year){
+ const rs=allRuns.filter(r=>new Date(r.date).getFullYear()===year).sort((a,b)=>new Date(a.date)-new Date(b.date));
+ const G={blue:'linear-gradient(135deg,#0a84ff,#5e5ce6)',warm:'linear-gradient(135deg,#ff375f,#ff9f0a)',green:'linear-gradient(135deg,#30d158,#0a84ff)',purple:'linear-gradient(135deg,#bf5af2,#ff375f)',gold:'linear-gradient(135deg,#ff9f0a,#ffd60a)',teal:'linear-gradient(135deg,#64d2ff,#30d158)',night:'linear-gradient(135deg,#1c1c1e,#3a3a5c)'};
+ const S=(g,kicker,big,sub,extra='')=>({g,h:`<div class="wr-kicker">${kicker}</div><div class="wr-big">${big}</div><div class="wr-sub">${sub}</div>${extra}`});
+ if(!rs.length)return [S(G.blue,year,'No runs yet','Import your activity history and your recap fills in.')];
+ const slides=[],total=sumDist(rs),secs=rs.reduce((a,r)=>a+r.duration,0),hrs=secs/3600;
+ const first=new Date(rs[0].date).toLocaleDateString(undefined,{day:'numeric',month:'long'});
+ slides.push(S(G.blue,`Your ${year} in running`,rs.length,`runs, starting ${first}. Let's look back.`));
+ slides.push(S(G.warm,'Distance',`${total.toFixed(0)} km`,`That's ${(total/42.195).toFixed(1)} marathons, or ${(total/40075*100).toFixed(1)}% of the way around the Earth.`));
+ slides.push(S(G.green,'Time on your feet',`${hrs.toFixed(0)} h`,`About ${(hrs/24).toFixed(1)} days of running. Every minute of it counted.`));
+ const byM=Array.from({length:12},(_,i)=>rs.filter(r=>new Date(r.date).getMonth()===i).reduce((a,r)=>a+r.distance,0));
+ const bm=byM.indexOf(Math.max(...byM));
+ slides.push(S(G.purple,'Your biggest month',new Date(year,bm,1).toLocaleDateString(undefined,{month:'long'}),`${byM[bm].toFixed(0)} km in one month. Your peak.`));
+ const wd=[0,0,0,0,0,0,0],tod={Morning:0,Afternoon:0,Evening:0};
+ rs.forEach(r=>{const d=new Date(r.date);wd[d.getDay()]++;const h=d.getHours();tod[h<12?'Morning':h<17?'Afternoon':'Evening']++});
+ const day=new Date(2024,0,7+wd.indexOf(Math.max(...wd))).toLocaleDateString(undefined,{weekday:'long'});
+ const part=Object.entries(tod).sort((a,b)=>b[1]-a[1])[0][0].toLowerCase();
+ slides.push(S(G.teal,'Your rhythm',day,`Your most common day to run. You ran mostly in the ${part}.`));
+ const long=rs.reduce((a,r)=>r.distance>a.distance?r:a,rs[0]);
+ slides.push(S(G.warm,'Longest run',`${long.distance.toFixed(1)} km`,`On ${new Date(long.date).toLocaleDateString(undefined,{day:'numeric',month:'long'})}. ${long.distance>=21.1?'A half marathon or further in one go.':'A proper effort.'}`));
+ const fast=rs.filter(r=>r.distance>=5).sort((a,b)=>a.duration/a.distance-b.duration/b.distance)[0];
+ if(fast)slides.push(S(G.gold,'Fastest pace',`${pace(fast.duration/fast.distance)}/km`,`Over ${fast.distance.toFixed(1)} km on ${new Date(fast.date).toLocaleDateString(undefined,{day:'numeric',month:'short'})}.`));
+ const weeks=[...new Set(rs.map(r=>mondayOf(r.date).getTime()))].sort((a,b)=>a-b);
+ let best=1,cur=1;for(let i=1;i<weeks.length;i++){cur=(weeks[i]-weeks[i-1])/(7*864e5)===1?cur+1:1;best=Math.max(best,cur)}
+ slides.push(S(G.green,'Consistency',`${best} weeks`,'Your longest run of weeks in a row with at least one run.'));
+ const cats={};rs.forEach(r=>{const c=catOf(r);cats[c]=(cats[c]||0)+r.distance});
+ const topC=Object.entries(cats).sort((a,b)=>b[1]-a[1])[0];
+ const aer=((cats.Easy||0)+(cats.Long||0))/total*100;
+ if(topC[0]==='Untagged')slides.push(S(G.purple,'Your running style','Untagged','Tag your runs by type to reveal your running style.'));else slides.push(S(G.purple,'Your running style',aer>=60?`${aer.toFixed(0)}% easy`:topC[0],aer>=60?'Most of your distance was easy or long. A strong aerobic base.':`Your largest share was ${topC[0].toLowerCase()} running (${(topC[1]/total*100).toFixed(0)}%).`));
+ const shoeKms=(shoeState.list||[]).map(x=>({x,km:rs.filter(r=>r.shoe===x.id).reduce((a,r)=>a+r.distance,0)})).filter(o=>o.km>0).sort((a,b)=>b.km-a.km);
+ if(shoeKms.length)slides.push(S(G.blue,'Your favourite pair',shoeKms[0].x.name,`${shoeKms[0].km.toFixed(0)} km this year.`));
+ const next=goal&&goal.date?Math.ceil((new Date(goal.date+'T00:00:00')-new Date())/864e5):null;
+ slides.push(S(G.blue,`Here's to ${year+1}`,'Keep going',next!==null&&next>0?`${next} days to ${goal.name||goal.type}.`:'Set a new goal and start your next block.',
+  `<button class="wr-share" id="wrShare">Share my year</button>`));
+ return slides;
+}
+function showWr(){
+ const sl=WR[WI];$('wrapped').style.background=sl.g;
+ $('wrBody').innerHTML=`<div class="wr-slidein" key="${WI}">${sl.h}</div>`;
+ $('wrBars').innerHTML=WR.map((_,i)=>`<i class="${i<=WI?'on':''}"></i>`).join('');
+}
+function openWrapped(){
+ const year=Number($('recapYear').value)||new Date().getFullYear();
+ WR=buildWrapped(year);WI=0;$('wrapped').style.display='flex';showWr();
+}
+function closeWrapped(){$('wrapped').style.display='none'}
+function wrStep(d){if(WI+d>=WR.length){closeWrapped();return}WI=Math.max(0,Math.min(WR.length-1,WI+d));showWr()}
+$('playRecapBtn').addEventListener('click',openWrapped);
+$('wrClose').addEventListener('click',closeWrapped);
+$('wrNext').addEventListener('click',()=>wrStep(1));
+$('wrPrev').addEventListener('click',()=>wrStep(-1));
+let wrX=null;
+$('wrapped').addEventListener('touchstart',e=>{wrX=e.touches[0].clientX},{passive:true});
+$('wrapped').addEventListener('touchend',e=>{if(wrX===null)return;const dx=e.changedTouches[0].clientX-wrX;wrX=null;if(Math.abs(dx)>50)wrStep(dx<0?1:-1)});
+document.addEventListener('click',e=>{
+ if(!e.target||e.target.id!=='wrShare')return;
+ const y=Number($('recapYear').value)||new Date().getFullYear(),rs=allRuns.filter(r=>new Date(r.date).getFullYear()===y);
+ const text=`My ${y} in running: ${sumDist(rs).toFixed(0)} km across ${rs.length} runs. Tracked with RunLedger.`;
+ if(navigator.share){navigator.share({text}).catch(()=>{})}else{toast('Sharing is not available here')}
+});
 loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();renderNext();renderStorage();renderShoes();renderPredictor();$('lrDate').value=ld(new Date());if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();$('exportBtn').disabled=!allRuns.length;}catch(e){console.error(e);const b=document.getElementById('status');if(b){b.textContent='Startup error: '+(e&&e.message||e)+'. Tell Claude this message.';b.style.display='block'}}
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Offline support unavailable',e)));
 </script>
