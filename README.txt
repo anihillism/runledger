@@ -1,3 +1,6 @@
+New in this version (v41): distance counts in the year recap
+- Year recap has a Distances covered card: runs counted in the largest distance they reach (5K from 5 km, 10K from 10 km, Half marathon from 21.1 km, Marathon from 42.2 km). Only distances you have run are shown.
+
 RunLedger updated dashboard — workout tracking in training plans
 
 Replace index.html and service-worker.js in the root of your GitHub Pages repository.

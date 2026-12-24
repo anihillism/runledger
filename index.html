@@ -377,7 +377,8 @@ body.recap-open .topbar,body.recap-open #toast{display:none!important}
   </div>
   <div class="two">
    <section class="panel"><div class="panelhead"><div><h2>Your year, month by month</h2><p>Distance recorded in each month</p></div></div><div class="monthbars" id="recapMonths"></div><div class="small" id="recapBestMonth"></div></section>
-   <section class="panel"><div class="panelhead"><div><h2>Standout moments</h2><p>The runs that shaped the year</p></div></div><div class="pbrow"><span>Longest run</span><b id="recapLongest">—</b></div><div class="pbrow"><span>Fastest average pace</span><b id="recapFastest">—</b></div><div class="pbrow"><span>Average recorded HR</span><b id="recapHR">—</b></div><div class="pbrow"><span>Most active weekday</span><b id="recapWeekday">—</b></div></section>
+   <section class="panel" id="distBands"></section>
+  <section class="panel"><div class="panelhead"><div><h2>Standout moments</h2><p>The runs that shaped the year</p></div></div><div class="pbrow"><span>Longest run</span><b id="recapLongest">—</b></div><div class="pbrow"><span>Fastest average pace</span><b id="recapFastest">—</b></div><div class="pbrow"><span>Average recorded HR</span><b id="recapHR">—</b></div><div class="pbrow"><span>Most active weekday</span><b id="recapWeekday">—</b></div></section>
   </div>
   <div class="recaphero"><div class="eyebrow">The important bit</div><h2>You showed up.</h2><div class="small" id="recapClosing">Every run counts. Here's to the next chapter.</div></div>
  </section>
@@ -1201,6 +1202,22 @@ document.addEventListener('click',e=>{
 });
 const _rvObs=new MutationObserver(()=>{const rv=$('recapView');const open=!!rv&&rv.classList.contains('open');document.body.classList.toggle('recap-open',open);if(open)window.scrollTo(0,0)});
 if($('recapView'))_rvObs.observe($('recapView'),{attributes:true,attributeFilter:['class']});
+
+const BANDS=[{min:42.195,label:'Marathon'},{min:21.0975,label:'Half marathon'},{min:10,label:'10K'},{min:5,label:'5K'}];
+function distanceBandCounts(runs){
+ const counts={};
+ runs.forEach(r=>{const b=BANDS.find(x=>r.distance>=x.min);if(b)counts[b.label]=(counts[b.label]||0)+1});
+ return BANDS.filter(b=>counts[b.label]).map(b=>({label:b.label,count:counts[b.label]}));
+}
+function renderBands(){
+ const el=$('distBands');if(!el)return;
+ const year=Number($('recapYear').value)||new Date().getFullYear();
+ const rs=allRuns.filter(r=>new Date(r.date).getFullYear()===year);
+ const rows=distanceBandCounts(rs);
+ el.innerHTML=`<div class="panelhead"><div><h2>Distances covered</h2><p>Each run counts once, in the largest distance it reaches</p></div></div>`+
+  (rows.length?rows.map(x=>`<div class="pbrow"><span>${x.label}</span><b>${x.count} ${x.count===1?'run':'runs'}</b></div>`).join(''):'<div class="small">No runs of 5 km or more this year.</div>');
+}
+const _rrBase=renderRecap;renderRecap=function(){_rrBase.apply(this,arguments);try{renderBands()}catch(e){console.error(e)}};
 loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();renderNext();renderStorage();renderShoes();renderPredictor();$('lrDate').value=ld(new Date());if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();$('exportBtn').disabled=!allRuns.length;}catch(e){console.error(e);const b=document.getElementById('status');if(b){b.textContent='Startup error: '+(e&&e.message||e)+'. Tell Claude this message.';b.style.display='block'}}
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Offline support unavailable',e)));
 </script>
