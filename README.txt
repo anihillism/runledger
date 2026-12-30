@@ -1,3 +1,6 @@
+New in this version (v46): spacing
+- Consistent 14px gaps between cards inside each Dashboard group, and more room under the period selector.
+
 New in this version (v45): dashboard structure
 - The Dashboard is grouped into Today, Goal, Trends, Review and Data. Tap a group heading to open or close it. Trends, Today and Goal start open; Review and Data start closed. Your choice is remembered.
 - Import from clipboard stays at the top of the Dashboard, outside the groups.
