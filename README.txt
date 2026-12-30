@@ -1,3 +1,6 @@
+New in this version (v42): heart rate vs pace chart
+- New Heart rate vs pace card on the Dashboard. Each dot is a run's efficiency (speed in metres per minute divided by average heart rate). A blue line averages the last four runs. Switch between Easy & long and All runs. The headline shows the change from the start to the end of the selected period. Higher means faster for the same heartbeats.
+
 New in this version (v41): distance counts in the year recap
 - Year recap has a Distances covered card: runs counted in the largest distance they reach (5K from 5 km, 10K from 10 km, Half marathon from 21.1 km, Marathon from 42.2 km). Only distances you have run are shown.
 

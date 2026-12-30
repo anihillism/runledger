@@ -289,6 +289,7 @@ body.recap-open .topbar,body.recap-open #toast{display:none!important}
   <section class="panel"><div class="panelhead"><div><h2>Weekly training volume</h2><p>Distance by week · latest 16 weeks</p></div><span class="pill">KM / WEEK</span></div><svg id="weeklyChart" class="chart" viewBox="0 0 620 220" role="img" aria-label="Weekly running distance"></svg></section>
   <section class="panel" id="mixCard"></section>
   <section class="panel" id="effCard"></section>
+  <section class="panel" id="efTrend"><div class="eyebrow">Heart rate vs pace</div><div class="seg" id="efSeg" style="margin-top:10px"><button data-m="easy" class="on">Easy &amp; long</button><button data-m="all">All runs</button></div><div id="efBody"></div></section>
   <section class="panel"><div class="panelhead"><div><h2>Training signals</h2><p>Last 28 days</p></div></div><div class="statlist" id="signals"></div><div id="insights"></div></section>
  </div>
  <div class="two">
@@ -1136,7 +1137,7 @@ function renderEasyHr(){
  $('avgHr').textContent=ea.length?Math.round(ea.reduce((a,r)=>a+r.hr,0)/ea.length)+' bpm':'—';
  const par=$('avgHr').parentNode,kh=par&&par.querySelector?par.querySelector('.khint'):null;if(kh)kh.textContent=ea.length?`BPM · ${ea.length} easy & long runs`:'BPM · tag runs to see easy HR';
 }
-function renderV2(){renderWeekCard();renderMixCard();renderEffCard();renderGoalReady();renderPhase();renderSignals();renderEasyHr()}
+function renderV2(){renderWeekCard();renderMixCard();renderEffCard();renderEfTrend();renderGoalReady();renderPhase();renderSignals();renderEasyHr()}
 const _r4=render;render=function(){_r4.apply(this,arguments);try{renderV2()}catch(e){console.error(e)}};
 
 let WR=[],WI=0;
@@ -1218,6 +1219,40 @@ function renderBands(){
   (rows.length?rows.map(x=>`<div class="pbrow"><span>${x.label}</span><b>${x.count} ${x.count===1?'run':'runs'}</b></div>`).join(''):'<div class="small">No runs of 5 km or more this year.</div>');
 }
 const _rrBase=renderRecap;renderRecap=function(){_rrBase.apply(this,arguments);try{renderBands()}catch(e){console.error(e)}};
+
+let efMode='easy';
+// efficiency factor = speed (metres per minute) / average heart rate. Higher means faster for the same heartbeats.
+function efPoints(runs,mode){
+ return runs.filter(r=>r.hr>0&&r.distance>=3&&r.duration>0&&(mode==='all'||['Easy','Long'].includes(catOf(r))))
+  .sort((a,b)=>new Date(a.date)-new Date(b.date))
+  .map(r=>({t:new Date(r.date).getTime(),ef:(r.distance*1000/(r.duration/60))/r.hr,hr:r.hr,km:r.distance}));
+}
+function renderEfTrend(){
+ const body=$('efBody');if(!body)return;
+ const pts=efPoints(periodRuns(),efMode);
+ if(pts.length<3){body.innerHTML='<div class="small" style="margin-top:12px">Needs at least 3 runs with heart rate in this period.</div>';return}
+ const W=320,H=170,P={l:34,r:10,t:12,b:26};
+ const roll=pts.map((p,i)=>{const w=pts.slice(Math.max(0,i-3),i+1);return w.reduce((a,x)=>a+x.ef,0)/w.length});
+ const ys=pts.map(p=>p.ef),lo=Math.min(...ys)*0.97,hi=Math.max(...ys)*1.03;
+ const t0=pts[0].t,t1=pts[pts.length-1].t||t0+1;
+ const X=t=>P.l+(t1===t0?0:(t-t0)/(t1-t0))*(W-P.l-P.r),Y=v=>P.t+(1-(v-lo)/(hi-lo||1))*(H-P.t-P.b);
+ const dots=pts.map(p=>`<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.ef).toFixed(1)}" r="2.6" fill="#8e8e93" opacity=".75"/>`).join('');
+ const line=roll.map((v,i)=>`${i?'L':'M'}${X(pts[i].t).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+ const first=roll.slice(0,4).reduce((a,b)=>a+b,0)/Math.min(4,roll.length),last=roll.slice(-4).reduce((a,b)=>a+b,0)/Math.min(4,roll.length);
+ const pct=(last-first)/first*100;
+ const fmt=t=>new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+ body.innerHTML=`<div class="cardh" style="margin-top:10px">${pct>=0?'+':''}${pct.toFixed(1)}% <span class="small">efficiency, first to last</span></div>
+ <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Efficiency over time" style="overflow:visible">
+  <line x1="${P.l}" x2="${W-P.r}" y1="${Y(lo)}" y2="${Y(lo)}" stroke="var(--line)"/>
+  <text x="${P.l-4}" y="${Y(hi)+4}" font-size="10" fill="var(--muted)" text-anchor="end">${hi.toFixed(2)}</text>
+  <text x="${P.l-4}" y="${Y(lo)+4}" font-size="10" fill="var(--muted)" text-anchor="end">${lo.toFixed(2)}</text>
+  ${dots}<path d="${line}" fill="none" stroke="var(--tint)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="${P.l}" y="${H-6}" font-size="10" fill="var(--muted)">${fmt(t0)}</text>
+  <text x="${W-P.r}" y="${H-6}" font-size="10" fill="var(--muted)" text-anchor="end">${fmt(t1)}</text>
+ </svg>
+ <div class="small">Each dot is a run. The blue line is the average of the last four. Higher is better: you're covering more ground per heartbeat.</div>`;
+}
+document.querySelectorAll('#efSeg button').forEach(b=>b.addEventListener('click',()=>{efMode=b.dataset.m;document.querySelectorAll('#efSeg button').forEach(x=>x.classList.toggle('on',x===b));renderEfTrend()}));
 loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();renderNext();renderStorage();renderShoes();renderPredictor();$('lrDate').value=ld(new Date());if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();$('exportBtn').disabled=!allRuns.length;}catch(e){console.error(e);const b=document.getElementById('status');if(b){b.textContent='Startup error: '+(e&&e.message||e)+'. Tell Claude this message.';b.style.display='block'}}
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Offline support unavailable',e)));
 </script>
