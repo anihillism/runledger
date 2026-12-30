@@ -1,3 +1,8 @@
+New in this version (v44): look and motion
+- Each Dashboard card has its own accent colour (plan and week green, load orange, heart rate pink, stride teal, prediction blue, mix purple).
+- Progress rings: This week shows plan completion (or distance against your usual), and Training load shows your 7-day ratio.
+- Motion: cards rise in as you scroll, the weekly distance counts up, rings fill, and swiping between tabs slides the page. All of it turns off when Reduce Motion is on.
+
 New in this version (v43): fitness trends
 - Pace at a set heart rate: fitted from your easy and long runs, showing your pace at 140, 150 and 160 bpm. Needs 6 runs and a spread of at least 10 bpm.
 - Stride length: metres per step over time, from distance, time and cadence.

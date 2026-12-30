@@ -242,6 +242,19 @@ body.recap-open .topbar,body.recap-open #toast{display:none!important}
 .status.good{color:var(--green)}
 .status:not(.good){color:var(--amber)}
 .btn.plain{background:none;color:var(--tint);min-height:0;padding:6px 0;font-weight:600}
+
+#weekCard{--acc:#30d158}#loadCard{--acc:#ff9f0a}#paceHr{--acc:#ff375f}#strideCard{--acc:#64d2ff}#predTrend{--acc:#0a84ff}#effCard,#efTrend{--acc:#30d158}#mixCard{--acc:#bf5af2}
+#weekCard .eyebrow,#loadCard .eyebrow,#paceHr .eyebrow,#strideCard .eyebrow,#predTrend .eyebrow,#effCard .eyebrow,#efTrend .eyebrow,#mixCard .eyebrow{color:var(--acc)}
+.panel{position:relative;transition:opacity .45s ease,transform .45s ease}
+.panel.pre{opacity:0;transform:translateY(14px)}
+.panel.pre.in,.panel.in{opacity:1;transform:none}
+.ring{position:absolute;top:16px;right:16px;width:64px;height:64px}
+.ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.ringfg{transition:stroke-dashoffset 1s cubic-bezier(.2,.7,.2,1)}
+.wkbig{font-variant-numeric:tabular-nums}
+@keyframes tabSlide{from{opacity:0;transform:translateX(calc(var(--dir,1) * 24px))}to{opacity:1;transform:none}}
+.tabIn{animation:tabSlide .28s ease both}
+@media (prefers-reduced-motion: reduce){.panel,.panel.pre,.panel.pre.in{transition:none;opacity:1;transform:none}.tabIn{animation:none}.ringfg{transition:none}}
 </style>
 </head>
 <body>
@@ -1143,7 +1156,7 @@ function renderEasyHr(){
  $('avgHr').textContent=ea.length?Math.round(ea.reduce((a,r)=>a+r.hr,0)/ea.length)+' bpm':'—';
  const par=$('avgHr').parentNode,kh=par&&par.querySelector?par.querySelector('.khint'):null;if(kh)kh.textContent=ea.length?`BPM · ${ea.length} easy & long runs`:'BPM · tag runs to see easy HR';
 }
-function renderV2(){renderWeekCard();renderMixCard();renderEffCard();renderEfTrend();renderPaceHr();renderStride();renderPredTrend();renderLoad();renderGoalReady();renderPhase();renderSignals();renderEasyHr()}
+function renderV2(){renderWeekCard();renderMixCard();renderEffCard();renderEfTrend();renderPaceHr();renderStride();renderPredTrend();renderLoad();addRings();renderGoalReady();renderPhase();renderSignals();renderEasyHr()}
 const _r4=render;render=function(){_r4.apply(this,arguments);try{renderV2()}catch(e){console.error(e)}};
 
 let WR=[],WI=0;
@@ -1327,10 +1340,55 @@ function renderLoad(){
  for(let i=7;i>=0;i--){const s0=new Date(mon.getTime()-i*7*864e5),e0=new Date(s0.getTime()+7*864e5);weeks.push({s0,v:allRuns.filter(r=>{const d=new Date(r.date);return d>=s0&&d<e0}).reduce((a,r)=>a+sessionLoad(r),0)})}
  const d7=allRuns.filter(r=>new Date(r.date)>=new Date(Date.now()-7*864e5)).reduce((a,r)=>a+sessionLoad(r),0);
  const d28=allRuns.filter(r=>new Date(r.date)>=new Date(Date.now()-28*864e5)).reduce((a,r)=>a+sessionLoad(r),0);
- const ratio=d28?d7/(d28/4):null;
+ const ratio=d28?d7/(d28/4):null;lastLoadRatio=ratio;
  const W=320,HH=120,bw=W/8,mx=Math.max(...weeks.map(w=>w.v),1);
  const bars=weeks.map((w,i)=>{const h=w.v/mx*(HH-22);return `<rect x="${(i*bw+6).toFixed(1)}" y="${(HH-18-h).toFixed(1)}" width="${(bw-12).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${i===7?'var(--tint)':'#636366'}"/><text x="${(i*bw+bw/2).toFixed(1)}" y="${HH-4}" font-size="10" fill="var(--muted)" text-anchor="middle">${w.s0.toLocaleDateString(undefined,{day:'numeric',month:'short'})}</text>`}).join('');
  el.innerHTML=`<div class="eyebrow">Training load</div><div class="cardh">${d7.toFixed(0)} <span class="small">load in the last 7 days</span></div><div class="wkrow"><span>Last 7 days ÷ usual (28-day average)</span><b>${ratio===null?'—':ratio.toFixed(2)}</b></div><svg viewBox="0 0 ${W} ${HH}" width="100%" style="margin-top:8px">${bars}</svg><div class="small">Load is minutes weighted by how hard each run was, so long and hard runs count more. Runs without heart rate are left out.</div>`;
+}
+
+let lastLoadRatio=null;
+const reduceMotion=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function ringHtml(frac,label){
+ const r=26,c=2*Math.PI*r,f=Math.max(0,Math.min(1,frac||0));
+ return `<div class="ring" aria-label="${label}"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" fill="none" style="stroke:var(--line)" stroke-width="6"/><circle class="ringfg" cx="32" cy="32" r="${r}" fill="none" style="stroke:var(--acc,var(--tint));stroke-dasharray:${c.toFixed(1)};stroke-dashoffset:${c.toFixed(1)}" data-to="${(c*(1-f)).toFixed(1)}" stroke-width="6" stroke-linecap="round" transform="rotate(-90 32 32)"/></svg><span>${label}</span></div>`;
+}
+function addRings(){
+ const wc=$('weekCard');
+ if(wc&&!wc.querySelector('.ring')){
+  const mon=mondayOf(new Date()),nm=new Date(mon.getTime()+7*864e5),p=activePlan();
+  const wk=p?p.workouts.filter(w=>{if(!w.date)return false;const d=new Date(w.date+'T00:00:00');return d>=mon&&d<nm&&!/rest|strength/i.test(w.type||'')}):[];
+  let frac,label;
+  if(wk.length){const done=wk.filter(w=>w.done===true).length;frac=done/wk.length;label=`${done}/${wk.length}`}
+  else{const thisWk=allRuns.filter(r=>new Date(r.date)>=mon).reduce((a,r)=>a+r.distance,0);const usual=allRuns.filter(r=>new Date(r.date)>=new Date(Date.now()-28*864e5)).reduce((a,r)=>a+r.distance,0)/4;frac=usual?Math.min(1,thisWk/usual):0;label=Math.round(frac*100)+'%'}
+  wc.insertAdjacentHTML('beforeend',ringHtml(frac,label));
+ }
+ const lc=$('loadCard');
+ if(lc&&!lc.querySelector('.ring')&&lastLoadRatio!==null){lc.insertAdjacentHTML('beforeend',ringHtml(lastLoadRatio/1.5,lastLoadRatio.toFixed(2)))}
+ requestAnimationFrame(()=>document.querySelectorAll('.ringfg').forEach(c=>{c.style.strokeDashoffset=c.dataset.to}));
+}
+function countUp(el,target,dec,suffix){
+ if(!el)return;
+ if(reduceMotion()||!isFinite(target)){el.textContent=target.toFixed(dec)+suffix;return}
+ const t0=performance.now(),D=700;
+ const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);el.textContent=(target*e).toFixed(dec)+suffix;if(k<1)requestAnimationFrame(step)};
+ requestAnimationFrame(step);
+}
+const _renderWeekBase=renderWeekCard;
+renderWeekCard=function(){_renderWeekBase.apply(this,arguments);const w=$('weekCard')&&$('weekCard').querySelector('.wkbig');if(w){const v=parseFloat(w.textContent)||0;countUp(w,v,1,' km')}};
+// slide between tabs
+const _satMotion=setActiveTab;
+setActiveTab=function(t){
+ const prev=activeTab,dir=TABS.indexOf(t)-TABS.indexOf(prev);
+ _satMotion(t);
+ if(prev===t||reduceMotion())return;
+ const v=$(t==='dashboard'?'dashboardTabView':t==='plans'?'plansTabView':t==='pace'?'paceTabView':'shoesTabView');
+ if(v){v.classList.remove('tabIn');void v.offsetWidth;v.style.setProperty('--dir',dir>=0?'1':'-1');v.classList.add('tabIn')}
+};
+// cards rise in as they scroll into view
+if(!reduceMotion()&&'IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+ document.querySelectorAll('section.panel').forEach(p=>{p.classList.add('pre');io.observe(p)});
+ setTimeout(()=>document.querySelectorAll('.panel.pre').forEach(p=>p.classList.add('in')),4000);
 }
 loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();renderNext();renderStorage();renderShoes();renderPredictor();$('lrDate').value=ld(new Date());if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();$('exportBtn').disabled=!allRuns.length;}catch(e){console.error(e);const b=document.getElementById('status');if(b){b.textContent='Startup error: '+(e&&e.message||e)+'. Tell Claude this message.';b.style.display='block'}}
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Offline support unavailable',e)));
