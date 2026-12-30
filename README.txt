@@ -1,3 +1,11 @@
+New in this version (v45): dashboard structure
+- The Dashboard is grouped into Today, Goal, Trends, Review and Data. Tap a group heading to open or close it. Trends, Today and Goal start open; Review and Data start closed. Your choice is remembered.
+- Import from clipboard stays at the top of the Dashboard, outside the groups.
+- The period selector stays visible at the top as you scroll.
+- Predicted 10K card has 5K, 10K and half marathon buttons.
+- Heart rate vs pace uses the same chart drawing as the other trend cards.
+- Slightly larger small text.
+
 New in this version (v44): look and motion
 - Each Dashboard card has its own accent colour (plan and week green, load orange, heart rate pink, stride teal, prediction blue, mix purple).
 - Progress rings: This week shows plan completion (or distance against your usual), and Training load shows your 7-day ratio.

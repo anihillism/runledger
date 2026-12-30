@@ -255,6 +255,15 @@ body.recap-open .topbar,body.recap-open #toast{display:none!important}
 @keyframes tabSlide{from{opacity:0;transform:translateX(calc(var(--dir,1) * 24px))}to{opacity:1;transform:none}}
 .tabIn{animation:tabSlide .28s ease both}
 @media (prefers-reduced-motion: reduce){.panel,.panel.pre,.panel.pre.in{transition:none;opacity:1;transform:none}.tabIn{animation:none}.ringfg{transition:none}}
+
+#toplineBlock{position:sticky;top:calc(env(safe-area-inset-top,0px) + 46px);z-index:12;background:var(--bg);padding:6px 0 4px}
+.dgroup{margin:10px 0 6px}
+.ghead{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;font:700 13px -apple-system,system-ui,sans-serif;padding:10px 4px;min-height:44px;cursor:pointer;text-align:left}
+.chev2{display:inline-block;font-size:18px;transition:transform .2s ease;text-transform:none}
+.dgroup[data-open="false"] .chev2{transform:rotate(-90deg)}
+.dgroup[data-open="false"] .gbody{display:none}
+.seg button{min-height:36px}
+.small{font-size:13px}
 </style>
 </head>
 <body>
@@ -1250,26 +1259,10 @@ function renderEfTrend(){
  const body=$('efBody');if(!body)return;
  const pts=efPoints(periodRuns(),efMode);
  if(pts.length<3){body.innerHTML='<div class="small" style="margin-top:12px">Needs at least 3 runs with heart rate in this period.</div>';return}
- const W=320,H=170,P={l:34,r:10,t:12,b:26};
- const roll=pts.map((p,i)=>{const w=pts.slice(Math.max(0,i-3),i+1);return w.reduce((a,x)=>a+x.ef,0)/w.length});
- const ys=pts.map(p=>p.ef),lo=Math.min(...ys)*0.97,hi=Math.max(...ys)*1.03;
- const t0=pts[0].t,t1=pts[pts.length-1].t||t0+1;
- const X=t=>P.l+(t1===t0?0:(t-t0)/(t1-t0))*(W-P.l-P.r),Y=v=>P.t+(1-(v-lo)/(hi-lo||1))*(H-P.t-P.b);
- const dots=pts.map(p=>`<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.ef).toFixed(1)}" r="2.6" fill="#8e8e93" opacity=".75"/>`).join('');
- const line=roll.map((v,i)=>`${i?'L':'M'}${X(pts[i].t).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
- const first=roll.slice(0,4).reduce((a,b)=>a+b,0)/Math.min(4,roll.length),last=roll.slice(-4).reduce((a,b)=>a+b,0)/Math.min(4,roll.length);
+ const series=pts.map(p=>({t:p.t,v:p.ef}));
+ const first=series.slice(0,4).reduce((x,y)=>x+y.v,0)/Math.min(4,series.length),last=series.slice(-4).reduce((x,y)=>x+y.v,0)/Math.min(4,series.length);
  const pct=(last-first)/first*100;
- const fmt=t=>new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'});
- body.innerHTML=`<div class="cardh" style="margin-top:10px">${pct>=0?'+':''}${pct.toFixed(1)}% <span class="small">efficiency, first to last</span></div>
- <svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Efficiency over time" style="overflow:visible">
-  <line x1="${P.l}" x2="${W-P.r}" y1="${Y(lo)}" y2="${Y(lo)}" stroke="var(--line)"/>
-  <text x="${P.l-4}" y="${Y(hi)+4}" font-size="10" fill="var(--muted)" text-anchor="end">${hi.toFixed(2)}</text>
-  <text x="${P.l-4}" y="${Y(lo)+4}" font-size="10" fill="var(--muted)" text-anchor="end">${lo.toFixed(2)}</text>
-  ${dots}<path d="${line}" fill="none" stroke="var(--tint)" stroke-width="2.4" stroke-linejoin="round"/>
-  <text x="${P.l}" y="${H-6}" font-size="10" fill="var(--muted)">${fmt(t0)}</text>
-  <text x="${W-P.r}" y="${H-6}" font-size="10" fill="var(--muted)" text-anchor="end">${fmt(t1)}</text>
- </svg>
- <div class="small">Each dot is a run. The blue line is the average of the last four. Higher is better: you're covering more ground per heartbeat.</div>`;
+ body.innerHTML=`<div class="cardh" style="margin-top:10px">${pct>=0?'+':''}${pct.toFixed(1)}% <span class="small">efficiency, first to last</span></div>${trendSvg(series,v=>v.toFixed(2))}<div class="small">Each dot is a run. The blue line is the average of the last four. Higher is better: you're covering more ground per heartbeat.</div>`;
 }
 document.querySelectorAll('#efSeg button').forEach(b=>b.addEventListener('click',()=>{efMode=b.dataset.m;document.querySelectorAll('#efSeg button').forEach(x=>x.classList.toggle('on',x===b));renderEfTrend()}));
 
@@ -1316,20 +1309,25 @@ function renderStride(){
  el.innerHTML=`<div class="eyebrow">Stride length</div><div class="cardh">${b.toFixed(2)} m per step <span class="small">${cm>=0?'+':''}${cm.toFixed(1)} cm vs first runs</span></div>${trendSvg(pts,v=>v.toFixed(2)+' m')}<div class="small">Metres per step, from distance, time and cadence. At the same cadence, a longer stride means more power per step.</div>`;
 }
 // 3. predicted 10K over time (the same estimate the Pace tab uses, recalculated weekly)
-function predSeries(){
+let predDist=10;
+function predSeries(D){
  const rs=allRuns.filter(r=>r.distance>=3);if(!rs.length)return[];
  const first=new Date(rs[0].date).getTime(),now=Date.now(),out=[];
- for(let t=first+7*864e5;t<now;t+=7*864e5){const p=predictedTime(10,t);if(p)out.push({t,v:p.t})}
- const p=predictedTime(10,now);if(p)out.push({t:now,v:p.t});
+ for(let t=first+7*864e5;t<now;t+=7*864e5){const p=predictedTime(D,t);if(p)out.push({t,v:p.t})}
+ const p=predictedTime(D,now);if(p)out.push({t:now,v:p.t});
  return out;
 }
+const PRED_LABEL={5:'5K',10:'10K',21.0975:'Half marathon'};
 function renderPredTrend(){
  const el=$('predTrend');if(!el)return;
- const pts=predSeries();
- if(pts.length<3){el.innerHTML='<div class="eyebrow">Predicted 10K over time</div><div class="small" style="margin-top:8px">Needs a few weeks of runs to show a trend.</div>';return}
+ const D=predDist,pts=predSeries(D),seg=`<div class="seg" id="pdSeg" style="margin-top:10px">${[[5,'5K'],[10,'10K'],[21.0975,'Half']].map(([v,l])=>`<button data-pd="${v}" class="${v===D?'on':''}">${l}</button>`).join('')}</div>`;
+ const head=`<div class="eyebrow">Predicted ${PRED_LABEL[D]} over time</div>${seg}`;
+ if(pts.length<3){el.innerHTML=head+'<div class="small" style="margin-top:8px">Needs a few weeks of runs to show a trend.</div>';return}
  const d=pts[pts.length-1].v-pts[0].v,dir=d<0?'faster':'slower';
- el.innerHTML=`<div class="eyebrow">Predicted 10K over time</div><div class="cardh">${fmtTime(pts[pts.length-1].v)} <span class="small">${fmtTime(Math.abs(d))} ${dir} than the first estimate</span></div>${trendSvg(pts,v=>fmtTime(v))}<div class="small">Lower is faster. Each dot is a weekly estimate from the runs before it, the same method as the Pace tab.</div>`;
+ const note=D>10?' Longer distances lean on your long runs, so treat this as less certain.':'';
+ el.innerHTML=`${head}<div class="cardh">${fmtTime(pts[pts.length-1].v)} <span class="small">${fmtTime(Math.abs(d))} ${dir} than the first estimate</span></div>${trendSvg(pts,v=>fmtTime(v))}<div class="small">Lower is faster. Each dot is a weekly estimate from the runs before it, the same method as the Pace tab.${note}</div>`;
 }
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pd]');if(!b)return;predDist=Number(b.dataset.pd);renderPredTrend()});
 // 4. training load: minutes weighted by heart-rate reserve
 const hrr=hr=>Math.max(0,Math.min(1,(hr-hrCfg.rest)/(hrCfg.max-hrCfg.rest)));
 const sessionLoad=r=>(hrCfg.max&&r.hr>0&&r.duration>0)?(r.duration/60)*hrr(r.hr):0;
@@ -1390,6 +1388,42 @@ if(!reduceMotion()&&'IntersectionObserver' in window){
  document.querySelectorAll('section.panel').forEach(p=>{p.classList.add('pre');io.observe(p)});
  setTimeout(()=>document.querySelectorAll('.panel.pre').forEach(p=>p.classList.add('in')),4000);
 }
+
+// Dashboard groups: existing cards are moved into collapsible sections, ids unchanged.
+(function buildDashGroups(){
+ const view=$('dashboardTabView');if(!view)return;
+ const twos=[...document.querySelectorAll('#dashboardTabView .two')];
+ const sec=el=>el?el.closest('section,.card,.racebox')||el:null;
+ const refs={
+  nextCard:$('nextCard'),weekCard:$('weekCard'),logRunBox:$('logRunBox'),
+  racebox:document.querySelector('#dashboardTabView .racebox'),racegoal:document.querySelector('#dashboardTabView .racegoal'),goalSettings:$('goalSettings'),
+  paceHr:$('paceHr'),strideCard:$('strideCard'),predTrend:$('predTrend'),effCard:$('effCard'),efTrend:$('efTrend'),loadCard:$('loadCard'),
+  weeklyVolume:twos[0]&&twos[0].children[0],signals:sec($('signals')),mixCard:$('mixCard'),
+  stats:document.querySelector('#dashboardTabView section.grid'),
+  longRun:twos[1]&&twos[1].children[0],pbs:sec($('pbs')),recent:sec($('runBadge')),
+  importbar:document.querySelector('#dashboardTabView .importbar'),storage:$('storageNote'),status:$('status'),footer:document.querySelector('#dashboardTabView .footer')
+ };
+ const GROUPS=[
+  {key:'today',title:'Today',open:true,items:[refs.nextCard,refs.weekCard,refs.logRunBox]},
+  {key:'goal',title:'Goal',open:true,items:[refs.racebox,refs.racegoal,refs.goalSettings]},
+  {key:'trends',title:'Trends',open:true,items:[refs.paceHr,refs.strideCard,refs.predTrend,refs.effCard,refs.efTrend,refs.loadCard]},
+  {key:'review',title:'Review',open:false,items:[refs.weeklyVolume,refs.stats,refs.signals,refs.mixCard,refs.longRun,refs.pbs,refs.recent]},
+  {key:'data',title:'Data',open:false,items:[refs.importbar,refs.storage,refs.status,refs.footer]}
+ ];
+ let saved={};try{saved=JSON.parse(localStorage.getItem('runledger_groups_v1')||'{}')||{}}catch(e){}
+ GROUPS.forEach(G=>{
+  const g=document.createElement('div');g.className='dgroup';g.dataset.key=G.key;
+  const open=(G.key in saved)?!!saved[G.key]:G.open;g.dataset.open=String(open);
+  g.innerHTML=`<button class="ghead" aria-expanded="${open}"><span>${G.title}</span><span class="chev2">›</span></button><div class="gbody"></div>`;
+  const body=g.querySelector('.gbody');
+  G.items.forEach(el=>{if(el)body.appendChild(el)});
+  g.querySelector('.ghead').addEventListener('click',()=>{const o=g.dataset.open!=='true';g.dataset.open=String(o);g.querySelector('.ghead').setAttribute('aria-expanded',String(o));saved[G.key]=o;safeSet('runledger_groups_v1',JSON.stringify(saved))});
+  view.appendChild(g);
+ });
+ // tidy the now-empty wrappers left behind by the moves
+ document.querySelectorAll('#dashboardTabView > section.race,#dashboardTabView > .two').forEach(el=>{if(!el.querySelector('*'))el.remove()});
+ document.querySelectorAll('#dashboardTabView .two,#dashboardTabView section.race').forEach(el=>{if(!el.children.length)el.remove()});
+})();
 loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();renderNext();renderStorage();renderShoes();renderPredictor();$('lrDate').value=ld(new Date());if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();$('exportBtn').disabled=!allRuns.length;}catch(e){console.error(e);const b=document.getElementById('status');if(b){b.textContent='Startup error: '+(e&&e.message||e)+'. Tell Claude this message.';b.style.display='block'}}
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Offline support unavailable',e)));
 </script>
