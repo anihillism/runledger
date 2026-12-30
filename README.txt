@@ -1,3 +1,9 @@
+New in this version (v43): fitness trends
+- Pace at a set heart rate: fitted from your easy and long runs, showing your pace at 140, 150 and 160 bpm. Needs 6 runs and a spread of at least 10 bpm.
+- Stride length: metres per step over time, from distance, time and cadence.
+- Predicted 10K over time: a weekly series of the Pace tab's prediction.
+- Training load: minutes weighted by heart-rate reserve, with a weekly chart and a 7-day versus 28-day ratio. Set your resting and maximum heart rate under ⋯ → Heart-rate zones. The values are included in backups.
+
 New in this version (v42): heart rate vs pace chart
 - New Heart rate vs pace card on the Dashboard. Each dot is a run's efficiency (speed in metres per minute divided by average heart rate). A blue line averages the last four runs. Switch between Easy & long and All runs. The headline shows the change from the start to the end of the selected period. Higher means faster for the same heartbeats.
 

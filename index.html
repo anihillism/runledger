@@ -287,6 +287,10 @@ body.recap-open .topbar,body.recap-open #toast{display:none!important}
  </section>
  <div class="two">
   <section class="panel"><div class="panelhead"><div><h2>Weekly training volume</h2><p>Distance by week · latest 16 weeks</p></div><span class="pill">KM / WEEK</span></div><svg id="weeklyChart" class="chart" viewBox="0 0 620 220" role="img" aria-label="Weekly running distance"></svg></section>
+  <section class="panel" id="paceHr"></section>
+  <section class="panel" id="strideCard"></section>
+  <section class="panel" id="predTrend"></section>
+  <section class="panel" id="loadCard"></section>
   <section class="panel" id="mixCard"></section>
   <section class="panel" id="effCard"></section>
   <section class="panel" id="efTrend"><div class="eyebrow">Heart rate vs pace</div><div class="seg" id="efSeg" style="margin-top:10px"><button data-m="easy" class="on">Easy &amp; long</button><button data-m="all">All runs</button></div><div id="efBody"></div></section>
@@ -393,7 +397,8 @@ body.recap-open .topbar,body.recap-open #toast{display:none!important}
   <button class="tabbtn" id="shoesTabBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.5v-3.2c0-.7.4-1.3 1-1.5l3.8-1.3 2-3.2c.4-.6 1.2-.8 1.8-.4l1.2.8 2-1.2c.6-.4 1.4-.2 1.8.4l2.4 4.3c.3.5.8.8 1.3.9l1.2.3c.9.2 1.5 1 1.5 1.9v1.5z"/><path d="M3 20h18"/></svg><span>Shoes</span></button>
  </nav>
 <div id="toast"></div>
-<div id="wrapped" class="wrapped" style="display:none"><div class="wr-bars" id="wrBars"></div><button class="wr-close" id="wrClose" aria-label="Close">✕</button><div class="wr-body" id="wrBody"></div><div class="wr-foot" id="wrFoot"></div><div class="wr-tap"><div id="wrPrev"></div><div id="wrNext"></div></div></div><div id="menu" class="sheetwrap" style="display:none"><div class="sheet menusheet"><div class="grab"></div><div class="menuinfo"><span class="uploadtag" id="lastUploadTag">Last upload · none yet</span></div><div class="menulist"><button class="btn" id="recapBtn">Year recap ↗</button><button class="btn primary" id="exportBtn" disabled>Export backup</button></div><div class="small menulabel">Appearance</div><div class="seg" id="themeSeg"><button data-v="system" class="on">System</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div><button class="btn menudone" id="menuDone">Done</button></div></div><div id="sheet" class="sheetwrap" style="display:none"><div class="sheet"><div class="grab"></div><div class="sheethead"><button class="sheetlink" id="sheetCancel">Cancel</button><h2 id="sheetTitle"></h2><button class="sheetlink" id="sheetSave">Save</button></div><div id="sheetBody"></div><div class="small" id="sheetErr" style="color:#ff453a;margin-top:8px"></div><button class="btn danger" id="sheetDelete">Delete</button></div></div>
+<div id="wrapped" class="wrapped" style="display:none"><div class="wr-bars" id="wrBars"></div><button class="wr-close" id="wrClose" aria-label="Close">✕</button><div class="wr-body" id="wrBody"></div><div class="wr-foot" id="wrFoot"></div><div class="wr-tap"><div id="wrPrev"></div><div id="wrNext"></div></div></div><div id="menu" class="sheetwrap" style="display:none"><div class="sheet menusheet"><div class="grab"></div><div class="menuinfo"><span class="uploadtag" id="lastUploadTag">Last upload · none yet</span></div><div class="menulist"><button class="btn" id="recapBtn">Year recap ↗</button><button class="btn primary" id="exportBtn" disabled>Export backup</button></div><div class="menulist"><button class="btn" id="hrSetBtn">Heart-rate zones</button></div>
+ <div class="small menulabel">Appearance</div><div class="seg" id="themeSeg"><button data-v="system" class="on">System</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div><button class="btn menudone" id="menuDone">Done</button></div></div><div id="sheet" class="sheetwrap" style="display:none"><div class="sheet"><div class="grab"></div><div class="sheethead"><button class="sheetlink" id="sheetCancel">Cancel</button><h2 id="sheetTitle"></h2><button class="sheetlink" id="sheetSave">Save</button></div><div id="sheetBody"></div><div class="small" id="sheetErr" style="color:#ff453a;margin-top:8px"></div><button class="btn danger" id="sheetDelete">Delete</button></div></div>
 <script>
 const $=id=>document.getElementById(id), STORAGE_KEY='runledger_workouts_v1', LAST_IMPORT_KEY='runledger_last_import_v1', GOAL_KEY='runledger_goal_v1', PLANS_KEY='runledger_plans_v1', ACTIVE_PLAN_KEY='runledger_active_plan_v1';
 const TGT_KEY='runledger_targets_v1';var pbTargets={};try{pbTargets=JSON.parse(localStorage.getItem(TGT_KEY)||'{}')||{}}catch(e){}
@@ -461,7 +466,7 @@ function importObject(obj){
 }
 $('fileInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const txt=await f.text();importFile(f.name,txt)}catch(err){setStatus(err.message||'Could not read that file.',false)}e.target.value=''});
 $('range').addEventListener('change',render);
-function doBackup(){saveFile('runledger-backup.json',JSON.stringify({app:'runledger',version:2,workouts:allRuns,plans,activePlanId,goal,shoes:shoeState,deleted:[...deletedKeys],targets:pbTargets},null,2),'application/json',()=>{safeSet(BACKUP_KEY,String(Date.now()));renderStorage()})}
+function doBackup(){saveFile('runledger-backup.json',JSON.stringify({app:'runledger',version:2,workouts:allRuns,plans,activePlanId,goal,shoes:shoeState,deleted:[...deletedKeys],targets:pbTargets,hrZones:hrCfg},null,2),'application/json',()=>{safeSet(BACKUP_KEY,String(Date.now()));renderStorage()})}
 $('exportBtn').addEventListener('click',doBackup);
 function monday(d){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
 function weeksOf(rs){const m=new Map();rs.forEach(r=>{const k=ld(monday(new Date(r.date)));if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return [...m.entries()].sort((a,b)=>a[0].localeCompare(b[0]))}
@@ -675,6 +680,7 @@ function restoreExtras(o){
  if(o.goal&&o.goal.date){goal={...DEFAULT_GOAL,...o.goal};safeSet(GOAL_KEY,JSON.stringify(goal));renderGoal();did=true}
  if(o.shoes&&Array.isArray(o.shoes.list)){shoeState=o.shoes;normShoes();saveShoes();renderShoes();did=true}
  if(Array.isArray(o.deleted)){o.deleted.forEach(k=>deletedKeys.add(k));safeSet(DEL_KEY,JSON.stringify([...deletedKeys]))}
+ if(o.hrZones&&o.hrZones.max){hrCfg=o.hrZones;safeSet(HR_KEY,JSON.stringify(hrCfg));did=true}
  if(o.targets&&typeof o.targets==='object'&&!Array.isArray(o.targets)){pbTargets={...pbTargets,...o.targets};saveTargets();renderPBs();did=true}
  return did;
 }
@@ -1137,7 +1143,7 @@ function renderEasyHr(){
  $('avgHr').textContent=ea.length?Math.round(ea.reduce((a,r)=>a+r.hr,0)/ea.length)+' bpm':'—';
  const par=$('avgHr').parentNode,kh=par&&par.querySelector?par.querySelector('.khint'):null;if(kh)kh.textContent=ea.length?`BPM · ${ea.length} easy & long runs`:'BPM · tag runs to see easy HR';
 }
-function renderV2(){renderWeekCard();renderMixCard();renderEffCard();renderEfTrend();renderGoalReady();renderPhase();renderSignals();renderEasyHr()}
+function renderV2(){renderWeekCard();renderMixCard();renderEffCard();renderEfTrend();renderPaceHr();renderStride();renderPredTrend();renderLoad();renderGoalReady();renderPhase();renderSignals();renderEasyHr()}
 const _r4=render;render=function(){_r4.apply(this,arguments);try{renderV2()}catch(e){console.error(e)}};
 
 let WR=[],WI=0;
@@ -1253,6 +1259,79 @@ function renderEfTrend(){
  <div class="small">Each dot is a run. The blue line is the average of the last four. Higher is better: you're covering more ground per heartbeat.</div>`;
 }
 document.querySelectorAll('#efSeg button').forEach(b=>b.addEventListener('click',()=>{efMode=b.dataset.m;document.querySelectorAll('#efSeg button').forEach(x=>x.classList.toggle('on',x===b));renderEfTrend()}));
+
+const HR_KEY='runledger_hr_v1';
+var hrCfg={};try{hrCfg=JSON.parse(localStorage.getItem(HR_KEY)||'{}')||{}}catch(e){}
+function openHrSheet(){
+ openSheet('Heart-rate zones',[
+  {id:'rest',label:'Resting heart rate (bpm)',type:'number',step:'1',value:hrCfg.rest||'',ph:'e.g. 55'},
+  {id:'max',label:'Maximum heart rate (bpm)',type:'number',step:'1',value:hrCfg.max||'',ph:'e.g. 190'}],
+ v=>{const rest=Number(v.rest),max=Number(v.max);if(!(rest>30&&max>rest+30&&max<230))return 'Enter a resting and a maximum heart rate, with the maximum above the resting.';
+  hrCfg={rest,max};safeSet(HR_KEY,JSON.stringify(hrCfg));renderV2()});
+}
+$('hrSetBtn').addEventListener('click',()=>{$('menu').style.display='none';openHrSheet()});
+function trendSvg(pts,fmtY){
+ const W=320,HH=150,P={l:44,r:10,t:10,b:24};
+ const roll=pts.map((p,i)=>{const w=pts.slice(Math.max(0,i-3),i+1);return w.reduce((a,x)=>a+x.v,0)/w.length});
+ const ys=pts.map(p=>p.v),lo=Math.min(...ys),hi=Math.max(...ys),pad=(hi-lo)*0.08||0.01,L=lo-pad,U=hi+pad;
+ const t0=pts[0].t,t1=pts[pts.length-1].t||t0+1;
+ const X=t=>P.l+(t1===t0?0:(t-t0)/(t1-t0))*(W-P.l-P.r),Y=v=>P.t+(1-(v-L)/((U-L)||1))*(HH-P.t-P.b);
+ const dots=pts.map(p=>`<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="2.6" fill="#8e8e93" opacity=".75"/>`).join('');
+ const line=roll.map((v,i)=>`${i?'L':'M'}${X(pts[i].t).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+ const fmt=t=>new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+ return `<svg viewBox="0 0 ${W} ${HH}" width="100%" role="img" style="overflow:visible;margin-top:8px"><text x="${P.l-6}" y="${Y(U)+4}" font-size="10" fill="var(--muted)" text-anchor="end">${fmtY(U)}</text><text x="${P.l-6}" y="${Y(L)+4}" font-size="10" fill="var(--muted)" text-anchor="end">${fmtY(L)}</text>${dots}<path d="${line}" fill="none" stroke="var(--tint)" stroke-width="2.4" stroke-linejoin="round"/><text x="${P.l}" y="${HH-6}" font-size="10" fill="var(--muted)">${fmt(t0)}</text><text x="${W-P.r}" y="${HH-6}" font-size="10" fill="var(--muted)" text-anchor="end">${fmt(t1)}</text></svg>`;
+}
+// 1. pace at a set heart rate: least-squares fit of pace against heart rate on easy and long runs
+function renderPaceHr(){
+ const el=$('paceHr');if(!el)return;
+ const pts=periodRuns().filter(r=>r.hr>0&&r.distance>=3&&r.duration>0&&['Easy','Long'].includes(catOf(r))).map(r=>({x:r.hr,y:r.duration/r.distance}));
+ if(pts.length<6){el.innerHTML='<div class="eyebrow">Pace at a set heart rate</div><div class="small" style="margin-top:8px">Needs at least 6 easy or long runs with heart rate in this period.</div>';return}
+ const n=pts.length,mx=pts.reduce((a,p)=>a+p.x,0)/n,my=pts.reduce((a,p)=>a+p.y,0)/n;
+ const sxx=pts.reduce((a,p)=>a+(p.x-mx)**2,0),slope=sxx?pts.reduce((a,p)=>a+(p.x-mx)*(p.y-my),0)/sxx:0,icpt=my-slope*mx;
+ const xs=pts.map(p=>p.x),lo=Math.min(...xs),hi=Math.max(...xs);
+ if(hi-lo<10){el.innerHTML=`<div class="eyebrow">Pace at a set heart rate</div><div class="small" style="margin-top:8px">Your easy runs sit in a narrow heart-rate range (${lo}–${hi} bpm), so an estimate would be a guess. A wider mix of efforts helps.</div>`;return}
+ const rows=[140,150,160].map(h=>{const p=icpt+slope*h,out=h<lo||h>hi;return `<div class="wkrow"><span>At ${h} bpm${out?' (outside your data)':''}</span><b>${fmtPace(p)}/km · ${(3600/p).toFixed(1)} km/h</b></div>`}).join('');
+ el.innerHTML=`<div class="eyebrow">Pace at a set heart rate</div>${rows}<div class="small" style="margin-top:8px">Fitted from ${n} easy and long runs between ${lo} and ${hi} bpm. Estimates outside that range are less reliable.</div>`;
+}
+// 2. stride length (metres per step) from speed and cadence
+function renderStride(){
+ const el=$('strideCard');if(!el)return;
+ const pts=periodRuns().filter(r=>r.cad>0&&r.distance>=3&&r.duration>0).sort((a,b)=>new Date(a.date)-new Date(b.date)).map(r=>({t:new Date(r.date).getTime(),v:(r.distance*1000)/(r.cad*r.duration/60)}));
+ if(pts.length<4){el.innerHTML='<div class="eyebrow">Stride length</div><div class="small" style="margin-top:8px">Needs at least 4 runs with cadence in this period.</div>';return}
+ const a=pts.slice(0,4).reduce((s,p)=>s+p.v,0)/4,b=pts.slice(-4).reduce((s,p)=>s+p.v,0)/4;
+ const cm=(b-a)*100;
+ el.innerHTML=`<div class="eyebrow">Stride length</div><div class="cardh">${b.toFixed(2)} m per step <span class="small">${cm>=0?'+':''}${cm.toFixed(1)} cm vs first runs</span></div>${trendSvg(pts,v=>v.toFixed(2)+' m')}<div class="small">Metres per step, from distance, time and cadence. At the same cadence, a longer stride means more power per step.</div>`;
+}
+// 3. predicted 10K over time (the same estimate the Pace tab uses, recalculated weekly)
+function predSeries(){
+ const rs=allRuns.filter(r=>r.distance>=3);if(!rs.length)return[];
+ const first=new Date(rs[0].date).getTime(),now=Date.now(),out=[];
+ for(let t=first+7*864e5;t<now;t+=7*864e5){const p=predictedTime(10,t);if(p)out.push({t,v:p.t})}
+ const p=predictedTime(10,now);if(p)out.push({t:now,v:p.t});
+ return out;
+}
+function renderPredTrend(){
+ const el=$('predTrend');if(!el)return;
+ const pts=predSeries();
+ if(pts.length<3){el.innerHTML='<div class="eyebrow">Predicted 10K over time</div><div class="small" style="margin-top:8px">Needs a few weeks of runs to show a trend.</div>';return}
+ const d=pts[pts.length-1].v-pts[0].v,dir=d<0?'faster':'slower';
+ el.innerHTML=`<div class="eyebrow">Predicted 10K over time</div><div class="cardh">${fmtTime(pts[pts.length-1].v)} <span class="small">${fmtTime(Math.abs(d))} ${dir} than the first estimate</span></div>${trendSvg(pts,v=>fmtTime(v))}<div class="small">Lower is faster. Each dot is a weekly estimate from the runs before it, the same method as the Pace tab.</div>`;
+}
+// 4. training load: minutes weighted by heart-rate reserve
+const hrr=hr=>Math.max(0,Math.min(1,(hr-hrCfg.rest)/(hrCfg.max-hrCfg.rest)));
+const sessionLoad=r=>(hrCfg.max&&r.hr>0&&r.duration>0)?(r.duration/60)*hrr(r.hr):0;
+function renderLoad(){
+ const el=$('loadCard');if(!el)return;
+ if(!hrCfg.max){el.innerHTML='<div class="eyebrow">Training load</div><div class="small" style="margin-top:8px">Set your resting and maximum heart rate under ⋯ → Heart-rate zones to see your training load.</div>';return}
+ const mon=mondayOf(new Date()),weeks=[];
+ for(let i=7;i>=0;i--){const s0=new Date(mon.getTime()-i*7*864e5),e0=new Date(s0.getTime()+7*864e5);weeks.push({s0,v:allRuns.filter(r=>{const d=new Date(r.date);return d>=s0&&d<e0}).reduce((a,r)=>a+sessionLoad(r),0)})}
+ const d7=allRuns.filter(r=>new Date(r.date)>=new Date(Date.now()-7*864e5)).reduce((a,r)=>a+sessionLoad(r),0);
+ const d28=allRuns.filter(r=>new Date(r.date)>=new Date(Date.now()-28*864e5)).reduce((a,r)=>a+sessionLoad(r),0);
+ const ratio=d28?d7/(d28/4):null;
+ const W=320,HH=120,bw=W/8,mx=Math.max(...weeks.map(w=>w.v),1);
+ const bars=weeks.map((w,i)=>{const h=w.v/mx*(HH-22);return `<rect x="${(i*bw+6).toFixed(1)}" y="${(HH-18-h).toFixed(1)}" width="${(bw-12).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${i===7?'var(--tint)':'#636366'}"/><text x="${(i*bw+bw/2).toFixed(1)}" y="${HH-4}" font-size="10" fill="var(--muted)" text-anchor="middle">${w.s0.toLocaleDateString(undefined,{day:'numeric',month:'short'})}</text>`}).join('');
+ el.innerHTML=`<div class="eyebrow">Training load</div><div class="cardh">${d7.toFixed(0)} <span class="small">load in the last 7 days</span></div><div class="wkrow"><span>Last 7 days ÷ usual (28-day average)</span><b>${ratio===null?'—':ratio.toFixed(2)}</b></div><svg viewBox="0 0 ${W} ${HH}" width="100%" style="margin-top:8px">${bars}</svg><div class="small">Load is minutes weighted by how hard each run was, so long and hard runs count more. Runs without heart rate are left out.</div>`;
+}
 loadSaved();loadGoalAndPlans();renderLastUpload();renderGoal();renderPlans();renderNext();renderStorage();renderShoes();renderPredictor();$('lrDate').value=ld(new Date());if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();$('exportBtn').disabled=!allRuns.length;}catch(e){console.error(e);const b=document.getElementById('status');if(b){b.textContent='Startup error: '+(e&&e.message||e)+'. Tell Claude this message.';b.style.display='block'}}
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Offline support unavailable',e)));
 </script>
